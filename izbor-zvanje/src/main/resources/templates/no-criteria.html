@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}"
+      xmlns:layout="http://www.w3.org/1999/xhtml">>
     <head>
         <meta charset="UTF-8">
         <title>Title</title>
@@ -12,6 +13,7 @@
         </style>
     </head>
     <body>
+    <div  layout:fragment="content">
         <div class="col-md-7 col-lg-8 content">
             <form th:method="get" th:action="@{'/criteria/details'}">
                 <label for="form-select">Select Your Criteria</label><br/>
@@ -43,5 +45,6 @@
     <!--        </table>-->
     <!--    </div>-->
         </div>
+    </div>
     </body>
 </html>

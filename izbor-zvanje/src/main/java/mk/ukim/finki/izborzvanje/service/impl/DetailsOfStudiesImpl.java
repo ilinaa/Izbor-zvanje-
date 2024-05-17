@@ -2,8 +2,10 @@ package mk.ukim.finki.izborzvanje.service.impl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.DetailsOfStudies;
-import mk.ukim.finki.izborzvanje.model.enumarations.Semester;
-import mk.ukim.finki.izborzvanje.model.enumarations.TypeOfClass;
+
+import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
+import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
+
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.model.exceptions.InvalidDetailsOfStudiesIdException;
 import mk.ukim.finki.izborzvanje.repository.DetailsOfStudiesRepository;

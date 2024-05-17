@@ -1,8 +1,10 @@
 package mk.ukim.finki.izborzvanje.web;
 import mk.ukim.finki.izborzvanje.model.Criteria;
+
+import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
+import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
+
 import mk.ukim.finki.izborzvanje.model.User;
-import mk.ukim.finki.izborzvanje.model.enumarations.Semester;
-import mk.ukim.finki.izborzvanje.model.enumarations.TypeOfClass;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.DetailsOfStudiesService;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;

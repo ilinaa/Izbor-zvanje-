@@ -1,4 +1,5 @@
-package mk.ukim.finki.izborzvanje.model.enumarations;
+
+package mk.ukim.finki.izborzvanje.model.Enumerations;
 
 public enum CycleOfStudies {
     FIRST,
