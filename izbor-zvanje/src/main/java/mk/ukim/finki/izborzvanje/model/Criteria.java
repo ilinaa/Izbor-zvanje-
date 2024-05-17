@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
 
+
 @Entity
 @Data
 @NoArgsConstructor

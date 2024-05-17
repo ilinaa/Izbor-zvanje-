@@ -1,7 +1,7 @@
 package mk.ukim.finki.izborzvanje.config;
 
-
 import mk.ukim.finki.izborzvanje.model.Enumerations.AppRole;
+
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;

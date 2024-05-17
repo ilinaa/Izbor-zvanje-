@@ -3,6 +3,7 @@ package mk.ukim.finki.izborzvanje.model;
 import jakarta.persistence.*;
 import lombok.*;
 import mk.ukim.finki.izborzvanje.model.Enumerations.StudyCycle;
+
 import org.hibernate.Hibernate;
 
 import java.time.LocalDate;
