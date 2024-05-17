@@ -3,9 +3,7 @@ package mk.ukim.finki.izborzvanje.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import mk.ukim.finki.izborzvanje.model.Enum.Field;
-
-import java.util.List;
+import mk.ukim.finki.izborzvanje.model.enumarations.Field;
 
 @Entity
 @Data

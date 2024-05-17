@@ -1,4 +1,4 @@
-package mk.ukim.finki.izborzvanje.model.Enum;
+package mk.ukim.finki.izborzvanje.model.enumarations;
 
 public enum StudyCycle {
 

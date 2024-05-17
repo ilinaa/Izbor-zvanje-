@@ -2,9 +2,8 @@ package mk.ukim.finki.izborzvanje.service;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.DetailsOfStudies;
-import mk.ukim.finki.izborzvanje.model.Enum.CycleOfStudies;
-import mk.ukim.finki.izborzvanje.model.Enum.Semester;
-import mk.ukim.finki.izborzvanje.model.Enum.TypeOfClass;
+import mk.ukim.finki.izborzvanje.model.enumarations.Semester;
+import mk.ukim.finki.izborzvanje.model.enumarations.TypeOfClass;
 import mk.ukim.finki.izborzvanje.model.User;
 import org.springframework.stereotype.Service;
 

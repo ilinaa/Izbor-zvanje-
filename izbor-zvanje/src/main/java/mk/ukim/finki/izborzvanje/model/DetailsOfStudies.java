@@ -3,9 +3,8 @@ package mk.ukim.finki.izborzvanje.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import mk.ukim.finki.izborzvanje.model.Enum.CycleOfStudies;
-import mk.ukim.finki.izborzvanje.model.Enum.Semester;
-import mk.ukim.finki.izborzvanje.model.Enum.TypeOfClass;
+import mk.ukim.finki.izborzvanje.model.enumarations.Semester;
+import mk.ukim.finki.izborzvanje.model.enumarations.TypeOfClass;
 
 @Entity
 @Data
