@@ -1,8 +1,8 @@
 package mk.ukim.finki.izborzvanje.web;
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.model.enumarations.Semester;
 import mk.ukim.finki.izborzvanje.model.enumarations.TypeOfClass;
-import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.DetailsOfStudiesService;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
@@ -14,29 +14,29 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("/criteria")
-public class CriteriaController {
+@RequestMapping("/no-criteria")
+public class NOCriteriaController {
 
     private final CriteriaService criteriaService;
     private final DetailsOfStudiesService detailsOfStudiesService;
     private final NOCriteriaService noCriteriaService;
     private final UserService userService;
 
-    public CriteriaController(CriteriaService criteriaService, DetailsOfStudiesService detailsOfStudiesService, NOCriteriaService noCriteriaService, UserService userService) {
+    public NOCriteriaController(CriteriaService criteriaService, DetailsOfStudiesService detailsOfStudiesService, NOCriteriaService noCriteriaService, UserService userService) {
         this.criteriaService = criteriaService;
         this.detailsOfStudiesService = detailsOfStudiesService;
         this.noCriteriaService = noCriteriaService;
         this.userService = userService;
     }
 
-    // for home.html
-    @GetMapping
+    // for no-criteria.html
+    @GetMapping()
     public String showCriteria(Model model) {
         List<Criteria> criteriaList = criteriaService.listAllCriteria();
 
         model.addAttribute("criteria", criteriaList);
 
-        return "home";
+        return "no-criteria";
     }
 
     // post method for sending the id to the details.html
@@ -70,4 +70,4 @@ public class CriteriaController {
     }
 
 
-    }
+}
