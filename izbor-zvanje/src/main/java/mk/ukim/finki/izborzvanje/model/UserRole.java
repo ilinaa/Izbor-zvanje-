@@ -1,7 +1,7 @@
 package mk.ukim.finki.izborzvanje.model;
 
 import lombok.Getter;
-import mk.ukim.finki.izborzvanje.model.Enum.AppRole;
+import mk.ukim.finki.izborzvanje.model.Enumerations.AppRole;
 ;
 
 public enum UserRole {
