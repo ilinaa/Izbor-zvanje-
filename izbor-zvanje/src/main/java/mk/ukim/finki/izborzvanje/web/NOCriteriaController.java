@@ -38,7 +38,7 @@ public class NOCriteriaController {
 
         model.addAttribute("criteria", criteriaList);
 
-        return "no-criteria";
+        return "no-criteria/no-criteria";
     }
 
     // post method for sending the id to the details.html
@@ -49,7 +49,7 @@ public class NOCriteriaController {
         model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
         model.addAttribute("semester", Semester.values());
         model.addAttribute("typeOfClass", TypeOfClass.values());
-        return "details";
+        return "no-criteria/details";
     }
 
     @PostMapping("/{id}")
