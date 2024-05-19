@@ -1,6 +1,7 @@
 package mk.ukim.finki.izborzvanje.service.impl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
 import mk.ukim.finki.izborzvanje.model.exceptions.InvalidCriteriaIdException;
 import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
@@ -20,6 +21,21 @@ public class CriteriaServiceImpl implements CriteriaService {
     @Override
     public List<Criteria> listAllCriteria() {
         return criteriaRepository.findAll();
+    }
+
+    @Override
+    public List<Criteria> listAllSPCriteria() {
+        return criteriaRepository.findCriteriaByField(Field.SP);
+    }
+
+    @Override
+    public List<Criteria> listAllNOCriteria() {
+        return criteriaRepository.findCriteriaByField(Field.NO);
+    }
+
+    @Override
+    public List<Criteria> listAllNICriteria() {
+        return criteriaRepository.findCriteriaByField(Field.NI);
     }
 
     @Override

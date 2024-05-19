@@ -7,5 +7,8 @@ import java.util.List;
 public interface CriteriaService {
 
     List<Criteria> listAllCriteria();
+    List<Criteria> listAllSPCriteria();
+    List<Criteria> listAllNOCriteria();
+    List<Criteria> listAllNICriteria();
     Criteria findById(Long id);
 }

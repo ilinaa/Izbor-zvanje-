@@ -31,14 +31,14 @@ public class NOCriteriaController {
         this.userService = userService;
     }
 
-    // for no-criteria.html
+    // for criteria.html
     @GetMapping()
     public String showCriteria(Model model) {
-        List<Criteria> criteriaList = criteriaService.listAllCriteria();
+        List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
 
         model.addAttribute("criteria", criteriaList);
 
-        return "no-criteria";
+        return "criteria";
     }
 
     // post method for sending the id to the details.html
