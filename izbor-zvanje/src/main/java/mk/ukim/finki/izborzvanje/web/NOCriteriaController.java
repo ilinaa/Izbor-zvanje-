@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("/no-criteria")
+@RequestMapping("/Criteria/NO")
 public class NOCriteriaController {
 
     private final CriteriaService criteriaService;
@@ -33,10 +33,21 @@ public class NOCriteriaController {
 
     // for criteria.html
     @GetMapping()
-    public String showCriteria(Model model) {
+    public String showNOCriteria(@RequestParam(required = false) Long criteriaId, Model model) {
         List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
 
-        model.addAttribute("criteria", criteriaList);
+        if(criteriaId!= null)
+        {
+            model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
+            model.addAttribute("semester", Semester.values());
+            model.addAttribute("typeOfClass", TypeOfClass.values());
+            model.addAttribute("showDetails", true);
+        }
+        else {
+            model.addAttribute("showDetails", false);
+        }
+        model.addAttribute("criteriaList", criteriaList);
+        model.addAttribute("field", "NO");
 
         return "criteria";
     }
@@ -44,13 +55,13 @@ public class NOCriteriaController {
     // post method for sending the id to the details.html
 
 
-    @GetMapping("/details")
-    public String showEdit(@RequestParam Long criteriaId,Model model) {
-        model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
-        model.addAttribute("semester", Semester.values());
-        model.addAttribute("typeOfClass", TypeOfClass.values());
-        return "details";
-    }
+//    @GetMapping("/details")
+//    public String showEdit(@RequestParam Long criteriaId,Model model) {
+//        model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
+//        model.addAttribute("semester", Semester.values());
+//        model.addAttribute("typeOfClass", TypeOfClass.values());
+//        return "details";
+//    }
 
     @PostMapping("/{id}")
     public String update(@PathVariable Long id,//criteriaID
