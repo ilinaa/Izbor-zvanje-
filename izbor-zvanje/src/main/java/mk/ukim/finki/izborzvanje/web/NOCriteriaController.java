@@ -49,7 +49,7 @@ public class NOCriteriaController {
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "NO");
 
-        return "criteria";
+        return "no-criteria/no-criteria";
     }
 
     // post method for sending the id to the details.html
@@ -62,6 +62,7 @@ public class NOCriteriaController {
 //        model.addAttribute("typeOfClass", TypeOfClass.values());
 //        return "details";
 //    }
+
 
     @PostMapping("/{id}")
     public String update(@PathVariable Long id,//criteriaID

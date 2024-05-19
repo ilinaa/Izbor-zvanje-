@@ -1,7 +1,6 @@
 package mk.ukim.finki.izborzvanje.service;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
-import mk.ukim.finki.izborzvanje.model.NOCriteria;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
 import mk.ukim.finki.izborzvanje.model.User;
 
@@ -13,5 +12,5 @@ public interface SPCriteriaService {
     SPCriteria findById(Long id);
 
     SPCriteria create(Criteria criteria, User user, String name, int points);
-    SPCriteria findByCriteriaIdAndUser (Long id, User user);
+    List<SPCriteria> findByCriteriaIdAndUser (Long id, User user);
 }

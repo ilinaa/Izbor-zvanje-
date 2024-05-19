@@ -1,7 +1,6 @@
 package mk.ukim.finki.izborzvanje.service.impl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
-import mk.ukim.finki.izborzvanje.model.NOCriteria;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
 import mk.ukim.finki.izborzvanje.model.exceptions.SPCriteriaNotFoundException;
 import mk.ukim.finki.izborzvanje.repository.SPCriteriaRepository;
@@ -36,7 +35,7 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
     }
 
     @Override
-    public SPCriteria findByCriteriaIdAndUser(Long id, User user) {
+    public List<SPCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return this.spCriteriaRepository.findByIdAndUser(id,user);
     }
 }
