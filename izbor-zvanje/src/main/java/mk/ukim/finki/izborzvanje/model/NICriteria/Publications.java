@@ -19,6 +19,8 @@ public class Publications {
     private  Long id;
 
     private String  authors;
+    @ManyToOne
+    private NICriteria NIcriteria;
 
     private  String  Title;
 

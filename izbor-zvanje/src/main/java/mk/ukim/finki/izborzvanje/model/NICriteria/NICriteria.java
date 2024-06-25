@@ -26,7 +26,7 @@ public class NICriteria {
     @ManyToOne
     private User user;
 
-    public NICriteria(Criteria criteria, User user) {
+    public NICriteria(Criteria criteria, User user, String name, int points) {
         this.criteria = criteria;
         this.user = user;
     }
