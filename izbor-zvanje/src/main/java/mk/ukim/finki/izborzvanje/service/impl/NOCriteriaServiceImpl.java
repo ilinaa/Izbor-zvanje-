@@ -2,8 +2,12 @@ package mk.ukim.finki.izborzvanje.service.impl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.NOCriteria;
+
+import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
+import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
+
 import mk.ukim.finki.izborzvanje.model.User;
-import mk.ukim.finki.izborzvanje.model.exceptions.InvalidNOCriteriaIdException;
+import mk.ukim.finki.izborzvanje.model.exceptions.InvalidDetailsOfStudiesIdException;
 import mk.ukim.finki.izborzvanje.repository.NOCriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
 import org.springframework.stereotype.Service;
@@ -12,7 +16,6 @@ import java.util.List;
 
 @Service
 public class NOCriteriaServiceImpl implements NOCriteriaService {
-
     private final NOCriteriaRepository noCriteriaRepository;
 
     public NOCriteriaServiceImpl(NOCriteriaRepository noCriteriaRepository) {
@@ -20,20 +23,34 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
-    public List<NOCriteria> listAllNoCriteria() {
+    public List<NOCriteria> listAllCriteria() {
         return noCriteriaRepository.findAll();
     }
 
     @Override
     public NOCriteria findById(Long id) {
-        return noCriteriaRepository.findById(id).orElseThrow(InvalidNOCriteriaIdException::new);
+        return noCriteriaRepository.findById(id).orElseThrow(InvalidDetailsOfStudiesIdException::new);
     }
 
-
-
     @Override
-    public NOCriteria create(Criteria criteria, User user) {
-        return noCriteriaRepository.save(new NOCriteria(criteria, user));
+    public NOCriteria create(Criteria criteria,
+                             String schoolYear,
+                             Semester semester,
+                             String subject,
+                             TypeOfClass typeOfClass,
+                             int numberOfClasses,
+                             int students,
+                             User user) {
+        return noCriteriaRepository.save(
+                new NOCriteria(criteria,
+                schoolYear,
+                semester,
+                subject,
+                typeOfClass,
+                numberOfClasses,
+                students,
+                user));
+
     }
 
     @Override

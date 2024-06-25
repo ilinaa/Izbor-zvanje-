@@ -22,9 +22,9 @@ public class Projects {
 
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
-    @ManyToOne
-    private NICriteria NIcriteria;
-    private String fundedBy;
+//    @ManyToOne
+//    private NICriteria NIcriteria;
+//    private String fundedBy;
 
     private int yearStart;
 
