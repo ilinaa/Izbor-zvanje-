@@ -24,7 +24,8 @@ public class SPCriteriaController {
     public String getSPCriteriaPage(Model model){
 
        /* model.addAttribute("spCriteria", spCriteriaService.findByCriteriaIdAndUser());*/
-        return "sp-criteria/index";
+        model.addAttribute("criteriaDetails", "2.html");
+        return "criteria";
     }
 
 
