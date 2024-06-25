@@ -31,13 +31,17 @@ public class SPCriteriaController {
     @GetMapping
     public String getSPCriteriaPage(@RequestParam(required = false) Long criteriaId, Model model){
 
+
+
         List<Criteria> criteriaList = criteriaService.listAllSPCriteria();
 
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "SP");
         if(criteriaId!= null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
+            model.addAttribute("criteriaDetails", "2.html");
         }
+
         return "criteria";
     }
 
