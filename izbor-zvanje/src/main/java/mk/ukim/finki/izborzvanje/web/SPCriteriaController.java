@@ -2,6 +2,7 @@ package mk.ukim.finki.izborzvanje.web;
 
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.SPCriteria;
 import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.SPCriteriaService;
@@ -29,10 +30,9 @@ public class SPCriteriaController {
     }
 
     @GetMapping
-    public String getSPCriteriaPage(@RequestParam(required = false) Long criteriaId, Model model){
-
-
-
+    public String getSPCriteriaPage(HttpServletRequest req,
+                                    @RequestParam(required = false) Long criteriaId,
+                                    Model model){
         List<Criteria> criteriaList = criteriaService.listAllSPCriteria();
 
         model.addAttribute("criteriaList", criteriaList);
@@ -40,22 +40,42 @@ public class SPCriteriaController {
         if(criteriaId!= null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("criteriaDetails", "2.html");
+            model.addAttribute("showDetails", "true");
+
+            String username = req.getRemoteUser();
+            User user = userService.findById(username);
+            List<SPCriteria> spCriteriaList = spCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
+
+            if (!spCriteriaList.isEmpty()) {
+                model.addAttribute("spShow", "true");
+                model.addAttribute("spCriteriaList", spCriteriaList);
+            }
+
+        }
+        else{
+            model.addAttribute("showDetails", "false");
         }
 
         return "criteria";
     }
 
-    @PostMapping("/{id}")
+    @PostMapping("/{criteriaId}")
     public String addCriteria(HttpServletRequest req,
-                              @PathVariable Long id,
+                              @PathVariable Long criteriaId,
                               String name,
-                              int points, int year){
-        Criteria criteria = this.criteriaService.findById(id);
+                              Integer points, int year){
+        Criteria criteria = this.criteriaService.findById(criteriaId);
         String username = req.getRemoteUser();
         User user = userService.findById(username);
+        if(points == null){
+            points=0;
+        }
         //Criteria criteria, User user, String name, int points,int year
-        spCriteriaService.create(criteria,user, name,points, year);
-        return "redirect:/Criteria/SP";
+        spCriteriaService.create(criteria,user, name, year);
+        return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
+
+
+
 
 }
