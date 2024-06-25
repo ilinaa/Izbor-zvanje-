@@ -15,6 +15,11 @@ public class Projects {
 
     private String Title;
 
+    private String fundedBy;
+
+    @ManyToOne
+    private NICriteria NIcriteria;
+
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
 
@@ -22,7 +27,13 @@ public class Projects {
 
     private int yearEnd;
 
-
-
-
+    public Projects(String title, String fundedBy, NICriteria NIcriteria,
+                    TypeOfWork typeOfWork, int yearStart, int yearEnd) {
+        Title = title;
+        this.fundedBy = fundedBy;
+        this.NIcriteria = NIcriteria;
+        TypeOfWork = typeOfWork;
+        this.yearStart = yearStart;
+        this.yearEnd = yearEnd;
+    }
 }
