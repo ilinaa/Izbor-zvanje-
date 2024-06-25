@@ -17,7 +17,7 @@ public class Mentoring {
 
     @OneToOne
     private Student student ;
-    //check
+
     @ManyToOne
     private NICriteria NIcriteria;
 

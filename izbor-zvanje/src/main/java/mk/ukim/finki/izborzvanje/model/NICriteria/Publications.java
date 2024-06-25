@@ -30,11 +30,26 @@ public class Publications {
 
     private String locationName;
 
-    private String WhereName;
+    private String publicationMedium;
+
+    @ManyToOne
+    private NICriteria NIcriteria;
 
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
 
-
     private int NoOfAuthors;
+
+    public Publications(String authors, String title, int year, TypeOfThesis typeOfThesis, String locationName,
+                        String publicationMedium, NICriteria NIcriteria, TypeOfWork typeOfWork, int noOfAuthors) {
+        this.authors = authors;
+        Title = title;
+        this.year = year;
+        TypeOfThesis = typeOfThesis;
+        this.locationName = locationName;
+        this.publicationMedium = publicationMedium;
+        this.NIcriteria = NIcriteria;
+        TypeOfWork = typeOfWork;
+        NoOfAuthors = noOfAuthors;
+    }
 }
