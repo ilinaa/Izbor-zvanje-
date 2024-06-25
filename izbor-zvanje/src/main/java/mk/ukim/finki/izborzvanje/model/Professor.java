@@ -2,6 +2,7 @@ package mk.ukim.finki.izborzvanje.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import org.hibernate.Hibernate;
 
 import java.util.Objects;
@@ -20,6 +21,7 @@ public class Professor {
 
     @Column(name = "name", nullable = false)
     private String name;
+
 
     @Column(name = "email", nullable = false, unique = true)
     private String email;
