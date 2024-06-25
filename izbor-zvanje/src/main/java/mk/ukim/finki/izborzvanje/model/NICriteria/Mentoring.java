@@ -17,6 +17,8 @@ public class Mentoring {
     @OneToOne
     private Student student ;
 
+    @ManyToOne
+    private NICriteria NIcriteria;
 
     private  String  Title;
     private Boolean IsMentor;
