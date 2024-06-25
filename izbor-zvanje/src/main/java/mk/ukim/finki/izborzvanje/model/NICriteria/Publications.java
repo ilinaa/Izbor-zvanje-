@@ -33,7 +33,7 @@ public class Publications {
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
 
-
+    // kkk
     //mozhe i da ne treba ova
     private int NoOfAuthors;
 }
