@@ -49,7 +49,7 @@ public class NOCriteriaController {
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "NO");
 
-        return "no-criteria/no-criteria";
+        return "criteria";
     }
 
     // post method for sending the id to the details.html

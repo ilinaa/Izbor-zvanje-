@@ -1,0 +1,33 @@
+package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
+
+import mk.ukim.finki.izborzvanje.model.Enumerations.StudyCycle;
+import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
+import mk.ukim.finki.izborzvanje.model.NICriteria.NICriteria;
+import mk.ukim.finki.izborzvanje.model.Student;
+import mk.ukim.finki.izborzvanje.repository.NI.MentoringRepository;
+import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
+
+import java.util.List;
+
+public class MentoringServiceImpl implements MentoringService {
+    private  final MentoringRepository mentoringRepository;
+
+    public MentoringServiceImpl(MentoringRepository mentoringRepository) {
+        this.mentoringRepository = mentoringRepository;
+    }
+
+    @Override
+    public List<Mentoring> findAll() {
+        return mentoringRepository.findAll();
+    }
+
+    @Override
+    public Mentoring create(Student student, NICriteria NIcriteria, String title, Boolean isMentor, StudyCycle studyCycle) {
+        return this.mentoringRepository.save(new Mentoring(student,NIcriteria,title,isMentor,studyCycle));
+    }
+
+    @Override
+    public Mentoring findById(Long id) {
+        return mentoringRepository.findById(id).orElseThrow(RuntimeException::new);
+    }
+}

@@ -30,8 +30,8 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
     }
 
     @Override
-    public SPCriteria create(Criteria criteria, User user, String name, int points) {
-        return this.spCriteriaRepository.save(new SPCriteria(criteria,user,name,points));
+    public SPCriteria create(Criteria criteria, User user, String name, int points,int year) {
+        return this.spCriteriaRepository.save(new SPCriteria(criteria,user,name,points,year));
     }
 
     @Override
