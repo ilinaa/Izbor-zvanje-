@@ -1,5 +1,29 @@
-<div >
-    // Imeto na kriteriumot
-    // name, year
-    Bojana
+<div>
+    <table class="table" id="tbl">
+
+        <thead>
+        <tr>
+            <th scope="col">Име</th>
+            <th scope="col">Година</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        <div th:if="${spShow}">
+            <tr th:each = "item : ${spCriteriaList}">
+                <td th:text="${item.getName()}"></td>
+                <td th:text="${item.getYear()}"></td>
+            </tr>
+        </div>
+        <tr>
+        <form th:method="post" th:action="@{'/Criteria/SP/' + ${criteria.getId()}}" >
+            <td><input type="text" id="name" name="name"></td>
+            <td><input type="text" id="year" name="year"></td>
+            <input type="submit" value="submit">
+        </form>
+        </tr>
+
+        </tbody>
+    </table>
+
 </div>
