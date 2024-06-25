@@ -19,6 +19,8 @@ public class Publications {
     private  Long id;
 
     private String  authors;
+    @ManyToOne
+    private NICriteria NIcriteria;
 
     private  String  Title;
 
@@ -33,7 +35,6 @@ public class Publications {
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
 
-    // kkk
-    //mozhe i da ne treba ova
+
     private int NoOfAuthors;
 }
