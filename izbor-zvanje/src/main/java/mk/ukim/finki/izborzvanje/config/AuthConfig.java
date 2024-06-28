@@ -21,6 +21,10 @@ public class AuthConfig {
 
                         .anyRequest().authenticated()
                 )
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .permitAll()
+                )
                 .logout(LogoutConfigurer::permitAll);
     }
 
