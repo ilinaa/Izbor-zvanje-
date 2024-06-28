@@ -32,11 +32,6 @@ public class Publications {
 
     private String publicationMedium;
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> 6cd682306a38e64df54318b81d9a501da05b4290
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
 
