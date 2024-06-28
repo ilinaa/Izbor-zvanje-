@@ -1,4 +1,4 @@
-package mk.ukim.finki.izborzvanje.service.impl.NI;
+package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
 import mk.ukim.finki.izborzvanje.model.NICriteria.NICriteria;
