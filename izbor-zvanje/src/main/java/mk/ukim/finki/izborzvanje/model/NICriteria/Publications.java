@@ -32,8 +32,7 @@ public class Publications {
 
     private String publicationMedium;
 
-    @ManyToOne
-    private NICriteria NIcriteria;
+
 
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;

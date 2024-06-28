@@ -40,6 +40,7 @@ public class SPCriteriaController {
         if(criteriaId!= null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("criteriaDetails", "2.html");
+            model.addAttribute("showDetails", true);
         }
 
         return "criteria";
