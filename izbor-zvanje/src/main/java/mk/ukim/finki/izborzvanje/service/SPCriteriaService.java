@@ -11,6 +11,6 @@ public interface SPCriteriaService {
     List<SPCriteria> listAllSPCriteria();
     SPCriteria findById(Long id);
 
-    SPCriteria create(Criteria criteria, User user, String name, int points,int year);
+    SPCriteria create(Criteria criteria, User user, String name, int year);
     List<SPCriteria> findByCriteriaIdAndUser (Long id, User user);
 }
