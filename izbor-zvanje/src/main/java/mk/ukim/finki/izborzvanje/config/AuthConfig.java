@@ -18,7 +18,6 @@ public class AuthConfig {
                                 AppRole.PROFESSOR.name(),
                                 AppRole.ADMIN.name()
                         )
-
                         .anyRequest().authenticated()
                 )
 //                .formLogin(form -> form

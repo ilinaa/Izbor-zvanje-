@@ -5,25 +5,103 @@
         <tr>
             <th scope="col">Име</th>
             <th scope="col">Година</th>
-
+            <th></th>
         </tr>
         </thead>
         <tbody>
-        <div th:if="${spShow}">
-            <tr th:each = "item : ${spCriteriaList}">
-                <td th:text="${item.getName()}"></td>
-                <td th:text="${item.getYear()}"></td>
-            </tr>
-        </div>
+
         <tr>
         <form th:method="post" th:action="@{'/Criteria/SP/' + ${criteria.getId()}}" >
             <td><input type="text" id="name" name="name"></td>
             <td><input type="text" id="year" name="year"></td>
-            <input type="submit" value="submit">
+            <td><input type="submit" value="submit" class="btn btn-outline-secondary"></td>
+
         </form>
+        </tr>
+        <tr>
+            <div th:if="${spShow}">
+                <tr th:each = "item : ${spCriteriaList}">
+                    <td th:text="${item.getName()}"></td>
+                    <td th:text="${item.getYear()}"></td>
+                    <td>
+                        <input type="button" value="Edit"
+                               class="btn btn-outline-secondary"
+                               onclick="editRow(this)"
+                               th:data-id="${item.getId()}" >
+                                <!--th:authToken="${authToken}"
+                                th:cookieToken="${cookieToken}"--></td>
+                </tr>
+            </div>
         </tr>
 
         </tbody>
     </table>
 
 </div>
+
+<script>
+    function editRow(button){
+        const row = button.parentNode.parentNode;
+        const nameCell = row.cells[0];
+        const yearCell = row.cells[1];
+
+        nameCell.innerHTML = `<input type="text" value="${nameCell.innerText}" />`;
+        yearCell.innerHTML = `<input type="text" value="${yearCell.innerText}" />`;
+
+        const itemId = button.getAttribute('data-id');
+
+        console.log('Item ID:', itemId);
+
+        button.value = 'Save';
+        button.onclick = function () {saveRow(this);};
+    }
+
+
+    function saveRow(button){
+        const row = button.parentNode.parentNode;
+        const nameCell = row.children[0].getElementsByTagName('input')[0];
+        const yearCell = row.children[1].getElementsByTagName('input')[0];
+
+        row.children[0].innerHTML = `<td>${nameCell.value}</td>`;
+        row.children[1].innerHTML = `<td>${yearCell.value}</td>`;
+
+        button.value = 'Edit';
+        button.onclick = function () {editRow(this);};
+
+        // saving data to database
+        const data = {
+            "name" : nameCell.value,
+            "year" : yearCell.value
+        }
+
+        // JavaScript Post Method sho nekje da raboti
+       /* const authToken = button.getAttribute('authToken')
+        const cookieToken = button.getAttribute('cookieToken')
+        const csrftoken = document.cookie.split('; ').find(row => row.startsWith('csrftoken')).split('=')[1];
+        fetch('http://localhost:9999/Criteria/SP/Edit',{
+            method : 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': "application/json",
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify(data),
+            credentials: 'include' // Ensures cookies are sent with the request
+        }).then(result => result.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Data saved successfully');
+                } else {
+                    alert('Failed to save data');
+                }
+            })
+            .catch(error => console.log(error));
+*/
+
+
+
+
+
+    }
+
+</script>
