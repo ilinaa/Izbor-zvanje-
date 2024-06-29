@@ -34,27 +34,38 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
 
     @Override
     public NOCriteria create(Criteria criteria,
+                             User user,
                              String schoolYear,
-                             Semester semester,
                              String subject,
+                             String semester,
                              TypeOfClass typeOfClass,
                              int numberOfClasses,
-                             int students,
-                             User user) {
+                             int students) {
         return noCriteriaRepository.save(
                 new NOCriteria(criteria,
+                user,
                 schoolYear,
-                semester,
                 subject,
+                semester,
                 typeOfClass,
                 numberOfClasses,
-                students,
-                user));
-
+                students));
     }
 
     @Override
-    public NOCriteria findByCriteriaIdAndUser(Long id, User user) {
+    public NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students) {
+        NOCriteria criteria = this.findById(criteriaId);
+        criteria.setSchoolYear(schoolYear);
+        criteria.setSubject(subject);
+        criteria.setTypeOfClass(typeOfClass);
+        criteria.setNumberOfClasses(numberOfClasses);
+        criteria.setStudents(students);
+
+        return noCriteriaRepository.save(criteria);
+    }
+
+    @Override
+    public List<NOCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return noCriteriaRepository.findByCriteria_IdAndUser(id,user);
     }
 }

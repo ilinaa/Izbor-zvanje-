@@ -16,7 +16,8 @@ public interface NOCriteriaService {
     List<NOCriteria> listAllCriteria();
     NOCriteria findById(Long id);
 
-    NOCriteria create(Criteria cycleOfStudies, String schoolYear, Semester semester, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students, User user);
+    NOCriteria create(Criteria criteria, User user, String schoolYear, String subject, String semester, TypeOfClass typeOfClass, int numberOfClasses, int students);
+    NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students);
 
-    NOCriteria findByCriteriaIdAndUser (Long id, User user);
+    List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);
 }
