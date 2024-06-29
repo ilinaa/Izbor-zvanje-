@@ -8,11 +8,18 @@ import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.SPCriteriaService;
 import mk.ukim.finki.izborzvanje.service.UserService;
 import mk.ukim.finki.izborzvanje.model.User;
+import org.springframework.security.core.Authentication;
+import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/Criteria/SP")
@@ -32,11 +39,13 @@ public class SPCriteriaController {
     @GetMapping
     public String getSPCriteriaPage(HttpServletRequest req,
                                     @RequestParam(required = false) Long criteriaId,
-                                    Model model){
+                                    Model model,
+                                    Authentication token){
         List<Criteria> criteriaList = criteriaService.listAllSPCriteria();
 
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "SP");
+        model.addAttribute("specifics", "/sp-criteria/sp-specifics.html");
         if(criteriaId!= null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("criteriaDetails", "2.html");
@@ -45,11 +54,16 @@ public class SPCriteriaController {
 
             String username = req.getRemoteUser();
             User user = userService.findById(username);
+            /*String authToken = req.getHeader("Authorization");
+            String cookieToken = req.getHeader("Cookie");*/
+
             List<SPCriteria> spCriteriaList = spCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
 
             if (!spCriteriaList.isEmpty()) {
                 model.addAttribute("spShow", "true");
                 model.addAttribute("spCriteriaList", spCriteriaList);
+              /*  model.addAttribute("authToken", authToken);
+                model.addAttribute("cookieToken", cookieToken);*/
             }
 
         }
@@ -76,7 +90,17 @@ public class SPCriteriaController {
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 
+    @PostMapping("/Edit")
+    @ResponseBody
+    public Map<String, Object> editCriteria(@RequestBody AbstractReadWriteAccess.Item item){
+        boolean success = true;
 
+       /* if (success)
+            return Collections.singletonMap("success",true);
+        else
+            return Collections.singletonMap("success",false);*/
+        return Collections.singletonMap("success",true);
+    }
 
 
 }

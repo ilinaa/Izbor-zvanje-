@@ -39,13 +39,14 @@ public class NOCriteriaController {
         if (criteriaList.size() > 3) {
             teachingCriteriaList = criteriaList.subList(0, 3);
             memberCriteriaList = criteriaList.subList(9,15);
-            workCriteriaList = criteriaList.subList(15,30);
+            workCriteriaList = criteriaList.subList(15,29);
         }
 
         if (criteriaId != null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("semesterOptions", Semester.values()); // Pass Semester enum values
             model.addAttribute("typeOfClassOptions", TypeOfClass.values());
+            model.addAttribute("criteriaDetails", "1.html");
             model.addAttribute("showDetails", true);
         } else {
             model.addAttribute("showDetails", false);
@@ -54,6 +55,7 @@ public class NOCriteriaController {
         model.addAttribute("field", "NO");
         model.addAttribute("memberCriteriaList", memberCriteriaList);
         model.addAttribute("workCriteriaList", workCriteriaList);
+        model.addAttribute("specifics", "/no-criteria/no-specifics.html");
 
         return "criteria";
     }

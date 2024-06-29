@@ -32,7 +32,6 @@ public class Publications {
 
     private String publicationMedium;
 
-
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
 
