@@ -7,7 +7,6 @@ import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
 import mk.ukim.finki.izborzvanje.service.UserService;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,11 +21,12 @@ public class NOCriteriaController {
     private final NOCriteriaService noCriteriaService;
     private final UserService userService;
 
-    public NOCriteriaController(CriteriaService criteriaService, @Qualifier("NOCriteriaServiceImpl") NOCriteriaService noCriteriaService, UserService userService) {
+    public NOCriteriaController(CriteriaService criteriaService, NOCriteriaService noCriteriaService, UserService userService) {
         this.criteriaService = criteriaService;
         this.noCriteriaService = noCriteriaService;
         this.userService = userService;
     }
+
 
     @GetMapping()
     public String showNOCriteria(@RequestParam(required = false) Long criteriaId, Model model) {
