@@ -6,9 +6,10 @@ import mk.ukim.finki.izborzvanje.model.NICriteria.NICriteria;
 import mk.ukim.finki.izborzvanje.model.Student;
 import mk.ukim.finki.izborzvanje.repository.NI.MentoringRepository;
 import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@Service
 public class MentoringServiceImpl implements MentoringService {
     private  final MentoringRepository mentoringRepository;
 

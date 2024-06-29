@@ -27,6 +27,7 @@ public class NOCriteriaController {
         this.userService = userService;
     }
 
+
     @GetMapping()
     public String showNOCriteria(@RequestParam(required = false) Long criteriaId, Model model) {
         List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
