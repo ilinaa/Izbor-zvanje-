@@ -3,35 +3,50 @@ package mk.ukim.finki.izborzvanje.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.boot.autoconfigure.web.WebProperties;
-import org.springframework.data.jpa.repository.Query;
 
-import java.util.List;
+import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
+import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
 
-// ---------------------------------- GLAVNA TABELA NO --------------------------------------------
 @Entity
 @Data
 @NoArgsConstructor
 public class NOCriteria {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long Id;
+    private long id;
 
     @ManyToOne
     private Criteria criteria;
 
-   // @Query("SELECT SUM(ds.students*15*nc.criteria.points) FROM DetailsOfStudies ds, NOCriteria nc WHERE nc.criteria.id IN (1, 2, 3) GROUP BY ds.user, ds.cycleOfStudies")
-    private double points;
+    private String schoolYear;
 
-    private double students;
+    @Enumerated(EnumType.STRING)
+    private Semester semester;
+
+    private String subject;
+
+    @Enumerated(EnumType.STRING)
+    private TypeOfClass typeOfClass;
+    private int numberOfClasses;
+    private int students;
+    private int consultations;//will be calculated with query, no.Students*0.002
+    private int points;//also query
+    private double studentsForMentorship;
     private String nameOfWorkTitle; // delo
     private String nameOfSubject;
 
     @ManyToOne
     private User user;
 
-    public NOCriteria(Criteria criteria, User user) {
+    public NOCriteria(Criteria criteria, String schoolYear, Semester semester, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students, User user) {
         this.criteria = criteria;
+        this.schoolYear = schoolYear;
+        this.semester = semester;
+        this.subject = subject;
+        this.typeOfClass = typeOfClass;
+        this.numberOfClasses = numberOfClasses;
+        this.students = students;
         this.user = user;
     }
 }

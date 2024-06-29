@@ -23,7 +23,6 @@ public class Projects {
     @Enumerated(EnumType.STRING)
     private TypeOfWork TypeOfWork;
 
-
     private int yearStart;
 
     private int yearEnd;

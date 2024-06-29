@@ -1,108 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="UTF-8">
+  <title>Form Table</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    .content {
+      padding: 20px; /* Adjust the padding as needed */
+    }
+    table {
+      width: 100%;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+  </style>
 </head>
 <body>
-<style>
-  .content {
-    padding: 20px; /* Adjust the padding as needed */
-  }
-</style>
-<div th:fragment="criteria-details" class="col-md-7 col-lg-8 content">
-<h4 class="mb-5">Fill out the form</h4>
-
-<form class="needs-validation" th:method="post" th:action="@{'/criteria/' + ${criteria.getId()}}">
-  <div class="row g-3">
-
-    <div class="row">
-      <div class="col-3 mb-2">
-        <label for="username" class="form-label">Username</label>
-        <input type="text"
-               class="form-control"
-               id="username"
-               name="username"
-               placeholder=""
-               required>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-3 mb-2">
-        <label for="yearOfStudies" class="form-label">Year of Studies</label>
-        <input type="text"
-               class="form-control"
-               id="yearOfStudies"
-               name="yearOfStudies"
-               placeholder=""
-               required>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-3 mb-2">
-        <label for="semester" class="form-label">Semester</label>
-        <select class="form-select" id="semester" name="semester" required>
-          <option th:each="s:${semester}"
-                  th:value="${s.name()}"
-                  th:text="${s.name()}"> </option>
-        </select>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-3 mb-2">
-        <label for="subject" class="form-label">Subject</label>
-        <input type="text"
-               class="form-control"
-               id="subject"
-               name="subject"
-               placeholder=""
-               value=""
-               required>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-3 mb-2">
-        <label for="typeOfClass" class="form-label">Type Of Class</label>
-        <select class="form-select" id="typeOfClass" name="typeOfClass" required>
-          <option th:each="t:${typeOfClass}"
-                  th:value="${t.name()}"
-                  th:text="${t.name()}"> </option>
-        </select>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-3 mb-2">
-        <label for="numberOfClasses" class="form-label">Number of Classes</label>
-        <input type="number"
-               class="form-control"
-               id="numberOfClasses"
-               name="numberOfClasses"
-               placeholder=""
-               required>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-3 mb-5">
-        <label for="numberOfStudents" class="form-label">Number of Students</label>
-        <input type="number"
-               class="form-control"
-               id="numberOfStudents"
-               name="numberOfSubjects"
-               placeholder=""
-               required="">
-      </div>
-    </div>
-
-  </div>
-
-  <button type="submit" class="btn btn-success">Save</button>
-</form>
+<div class="content">
+  <h4 class="mb-5">Fill out the form</h4>
+  <button id="addRowBtn" class="btn btn-primary mb-3">Add Row</button>
+  <form id="formTable" method="post" action="/Criteria/NO/add">
+    <table id="formTable">
+      <thead>
+      <tr>
+        <th>Username</th>
+        <th>Year of Studies</th>
+        <th>Semester</th>
+        <th>Subject</th>
+        <th>Type Of Class</th>
+        <th>Number of Classes</th>
+        <th>Number of Students</th>
+      </tr>
+      </thead>
+      <tbody>
+      <!-- Rows will be added here -->
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-success mt-3">Save</button>
+  </form>
 </div>
+<script th:inline="javascript">
+  /*<![CDATA[*/ // This is used to prevent Thymeleaf from interpreting JavaScript comments
+  document.getElementById('addRowBtn').addEventListener('click', function () {
+    const table = document.getElementById('formTable').getElementsByTagName('tbody')[0];
+    const newRow = table.insertRow();
+
+    const fields = ['username', 'yearOfStudies', 'semester', 'subject', 'typeOfClass', 'numberOfClasses', 'numberOfStudents'];
+    const types = ['text', 'text', 'select', 'text', 'select', 'number', 'number'];
+
+    // Function to populate select options dynamically
+    function populateSelect(select, options) {
+      options.forEach(optionText => {
+        const option = document.createElement('option');
+        option.value = optionText;
+        option.text = optionText;
+        select.appendChild(option);
+      });
+    }
+
+    fields.forEach((field, index) => {
+      const newCell = newRow.insertCell();
+      if (types[index] === 'select') {
+        const select = document.createElement('select');
+        select.className = 'form-control';
+        select.name = field;
+
+        // Populate options dynamically based on field name
+        if (field === 'semester') {
+          const semesterOptions = /*[[${semesterOptions}]]*/ [];
+          populateSelect(select, semesterOptions);
+        } else if (field === 'typeOfClass') {
+          const typeOfClassOptions = /*[[${typeOfClassOptions}]]*/ [];
+          populateSelect(select, typeOfClassOptions);
+        }
+
+        newCell.appendChild(select);
+      } else {
+        const input = document.createElement('input');
+        input.type = types[index];
+        input.className = 'form-control';
+        input.name = field;
+        newCell.appendChild(input);
+      }
+    });
+  });
+  /*]]>*/
+</script>
 </body>
 </html>

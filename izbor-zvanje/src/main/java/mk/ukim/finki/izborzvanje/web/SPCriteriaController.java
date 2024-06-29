@@ -45,10 +45,12 @@ public class SPCriteriaController {
 
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "SP");
+        model.addAttribute("specifics", "/sp-criteria/sp-specifics.html");
         if(criteriaId!= null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("criteriaDetails", "2.html");
-            model.addAttribute("showDetails", "true");
+            model.addAttribute("showDetails", true);
+
 
             String username = req.getRemoteUser();
             User user = userService.findById(username);
