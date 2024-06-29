@@ -27,7 +27,8 @@ public class AuthConfig {
                                 "/admin/course-preferences/add",
                                 "/admin/course-preferences/edit/**",
                                 "/admin/course-preferences/save",
-                                "/admin/course-preferences").hasAnyRole(
+                                "/admin/course-preferences",
+                                "/Criteria/SP/Edit").hasAnyRole(
                                 AppRole.PROFESSOR.name(),
                                 AppRole.ADMIN.name()
                         )
@@ -40,7 +41,7 @@ public class AuthConfig {
                         .requestMatchers("/admin/**", "/api/**", "/build/**", "/engagement/init").hasAnyRole(
                                 AppRole.ADMIN.name()
                         )
-                        .requestMatchers("/active-subjects", "io.png", "/allocation/*").permitAll()
+                        .requestMatchers("/active-subjects", "io.png", "/allocation/*","/Criteria/SP/Edit").permitAll()
                         .anyRequest().authenticated()
                 )
                 .logout(LogoutConfigurer::permitAll);
