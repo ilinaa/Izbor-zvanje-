@@ -38,7 +38,7 @@ public class NOCriteriaController {
         if (criteriaList.size() > 3) {
             teachingCriteriaList = criteriaList.subList(0, 3);
             memberCriteriaList = criteriaList.subList(9,15);
-            workCriteriaList = criteriaList.subList(15,30);
+            workCriteriaList = criteriaList.subList(15,29);
         }
 
         if (criteriaId != null) {
