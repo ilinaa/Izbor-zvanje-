@@ -2,9 +2,11 @@ package mk.ukim.finki.izborzvanje.service;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
+import mk.ukim.finki.izborzvanje.model.SpCriteriaDto;
 import mk.ukim.finki.izborzvanje.model.User;
 
 import java.util.List;
+import java.util.Map;
 
 public interface SPCriteriaService {
 
@@ -13,4 +15,5 @@ public interface SPCriteriaService {
 
     SPCriteria create(Criteria criteria, User user, String name, int year);
     List<SPCriteria> findByCriteriaIdAndUser (Long id, User user);
+    List<SpCriteriaDto> calculateCriteriaPointsByUser(String userId);
 }
