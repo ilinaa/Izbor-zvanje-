@@ -40,8 +40,9 @@ public class SPCriteriaController {
     public String getSPCriteriaPage(HttpServletRequest req,
                                     @RequestParam(required = false) Long criteriaId,
                                     @RequestParam(required = false) Long spCriteriaId,
-                                    Model model,
-                                    Authentication token){
+                                    Model model
+                                    ){
+
         List<Criteria> criteriaList = criteriaService.listAllSPCriteria();
 
         model.addAttribute("criteriaList", criteriaList);
