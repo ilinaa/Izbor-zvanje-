@@ -5,9 +5,10 @@ import mk.ukim.finki.izborzvanje.model.NICriteria.NICriteria;
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.repository.NI.NiCriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.NI.NICriteriaService;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@Service
 public class NICriteriaServiceImpl implements NICriteriaService {
     private final NiCriteriaRepository niCriteriaRepository;
 
