@@ -5,6 +5,7 @@ import mk.ukim.finki.izborzvanje.model.SPCriteria;
 import mk.ukim.finki.izborzvanje.model.User;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface SPCriteriaService {
 
@@ -13,4 +14,6 @@ public interface SPCriteriaService {
 
     SPCriteria create(Criteria criteria, User user, String name, int year);
     List<SPCriteria> findByCriteriaIdAndUser (Long id, User user);
+    Optional<SPCriteria> edit(Long id, String name, int year);
+
 }

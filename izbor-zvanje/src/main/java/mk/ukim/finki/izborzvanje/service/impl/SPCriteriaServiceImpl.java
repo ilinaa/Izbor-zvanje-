@@ -9,6 +9,7 @@ import mk.ukim.finki.izborzvanje.model.User;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SPCriteriaServiceImpl implements SPCriteriaService {
@@ -37,5 +38,14 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
     @Override
     public List<SPCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return this.spCriteriaRepository.findByCriteriaIdAndUser(id,user);
+    }
+
+    @Override
+    public Optional<SPCriteria> edit(Long id, String name, int year) {
+        SPCriteria c = this.findById(id);
+        c.setName(name);
+        c.setYear(year);
+        this.spCriteriaRepository.save(c);
+        return Optional.of(c);
     }
 }
