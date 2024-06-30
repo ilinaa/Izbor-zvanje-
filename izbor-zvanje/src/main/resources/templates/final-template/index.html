@@ -19,8 +19,26 @@
             КОН ИЗВЕШТАЈОТ ЗА ИЗБОР ВО НАСТАВНО-НАУЧНО, НАУЧНО,
             НАСТАВНО-СТРУЧНО И СОРАБОТНИЧКО ЗВАЊЕ
         </p>
+        <div id="no">
+            <p class="display-4">НАСТАВНО-ОБРАЗОВНА  ДЕЈНОСТ</p>
+            <table class="table">
+                <thead>
+                    <th scope="col">Ред. број</th>
+                    <th scope="col">Назив на активноста:</th>
+                    <th scope="col">Поени</th>
+                </thead>
+                <tbody>
+                <tr th:each="criteria: ${noCriteriaListCycleOfStudies}">
+                    <td th:text="${criteria.index}"></td>
+                    <td  th:text="${criteria.name}"></td>
+                    <td th:text="${criteria.points}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
         <div id="sp">
-            <p>СТРУЧНО-ПРИМЕНУВАЧКА ДЕЈНОСТ</p>
+            <p class="display-4">СТРУЧНО-ПРИМЕНУВАЧКА ДЕЈНОСТ</p>
             <table class="table">
                 <thead>
                 <tr>
@@ -29,13 +47,23 @@
                     <th scope="col">Поени</th>
                 </tr>
                 </thead>
+
                 <tbody>
-                <tr th:each="criteria : ${spCriteriaList}">
+                <tr th:each="criteria : ${spCriteriaListFalse}">
                     <td th:text="${criteria.index}"></td>
                     <td  th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
                 </tbody>
+            </table>
+
+            <p>Дејности од поширок интерес</p>
+            <table class="table">
+                <tr th:each="criteria : ${spCriteriaListTrue}">
+                    <td th:text="${criteria.index}"></td>
+                    <td  th:text="${criteria.name}"></td>
+                    <td th:text="${criteria.points}"></td>
+                </tr>
             </table>
         </div>
     </div>

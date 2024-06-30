@@ -1,17 +1,16 @@
 package mk.ukim.finki.izborzvanje.service.impl;
 
-import mk.ukim.finki.izborzvanje.model.Criteria;
-import mk.ukim.finki.izborzvanje.model.NOCriteria;
+import mk.ukim.finki.izborzvanje.model.*;
 
 import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
 
-import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.model.exceptions.InvalidDetailsOfStudiesIdException;
 import mk.ukim.finki.izborzvanje.repository.NOCriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -67,5 +66,17 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     @Override
     public List<NOCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return noCriteriaRepository.findByCriteria_IdAndUser(id,user);
+    }
+
+    @Override
+    public List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId) {
+        List<NOCriteriaDto> dtos = new ArrayList<>();
+        int i = noCriteriaRepository.calculateCycleOfStudiesPoints(userId).size();
+        for (Object[] o : this.noCriteriaRepository.calculateCycleOfStudiesPoints(userId)) {
+            NOCriteriaDto dto = new NOCriteriaDto(i,(String) o[0], (Double) o[1]);
+            i--;
+            dtos.add(dto);
+        }
+        return dtos;
     }
 }

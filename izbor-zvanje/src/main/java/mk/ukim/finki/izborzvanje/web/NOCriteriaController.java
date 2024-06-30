@@ -117,4 +117,6 @@ public class NOCriteriaController {
         noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
+
+
 }

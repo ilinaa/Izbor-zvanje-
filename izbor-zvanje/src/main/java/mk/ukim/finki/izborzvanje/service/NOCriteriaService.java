@@ -6,12 +6,14 @@ import mk.ukim.finki.izborzvanje.model.NOCriteria;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
 
+import mk.ukim.finki.izborzvanje.model.NOCriteriaDto;
 import mk.ukim.finki.izborzvanje.model.User;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
-@Service
+
 public interface NOCriteriaService {
     List<NOCriteria> listAllCriteria();
     NOCriteria findById(Long id);
@@ -20,4 +22,6 @@ public interface NOCriteriaService {
     NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students);
 
     List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);
+
+    List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId);
 }
