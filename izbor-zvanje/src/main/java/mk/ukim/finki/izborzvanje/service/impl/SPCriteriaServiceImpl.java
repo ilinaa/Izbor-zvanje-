@@ -50,10 +50,10 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
 
     public List<SpCriteriaDto> calculateCriteriaPointsByUser(String userId) {
         List<SpCriteriaDto> dtos = new ArrayList<>();
-        int i = 1;
+        int i = this.spCriteriaRepository.calculateCriteriaPointsByUser(userId).size();
         for (Object[] o : this.spCriteriaRepository.calculateCriteriaPointsByUser(userId)) {
             SpCriteriaDto spCriteriaDto = new SpCriteriaDto(i, (String) o[0], (Double) o[1], (boolean) o[2]);
-            i++;
+            i--;
             dtos.add(spCriteriaDto);
         }
         return dtos;
