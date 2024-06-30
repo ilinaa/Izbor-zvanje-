@@ -14,6 +14,7 @@ public class Criteria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long Id; // 1
+    @Column(length = 600)
     private String name; // prv ciklus
     @Getter
     private double points; //2

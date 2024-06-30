@@ -14,11 +14,11 @@ import java.util.Objects;
 public interface SPCriteriaRepository extends JpaRepository<SPCriteria, Long> {
     List<SPCriteria> findByCriteriaIdAndUser(Long id, User user);
 
-    @Query(value = "SELECT c.name AS name, COUNT(*) * c.points AS points " +
+    @Query(value = "SELECT c.name AS name, COUNT(*) * c.points AS points , c.activities_of_wider_interest AS activitiesOfWiderInterest " +
             "FROM SPCriteria sp " +
             "JOIN Criteria c ON sp.criteria_id = c.id " +
             "WHERE sp.user_id = :userId " +
-            "GROUP BY sp.user_id, c.name, c.points",
+            "GROUP BY sp.user_id, c.name, c.points, c.activities_of_wider_interest",
             nativeQuery = true)
     List<Object[]> calculateCriteriaPointsByUser(@Param("userId") String userId);
 }
