@@ -10,7 +10,7 @@ import java.util.List;
 
 public interface MentoringService {
     List<Mentoring> findAll();
-    Mentoring create(Student student, NICriteria NIcriteria, String title, Boolean isMentor, StudyCycle studyCycle);
+    Mentoring create(Student student, NICriteria NIcriteria, String title);
     Mentoring findById(Long id);
 
 }
