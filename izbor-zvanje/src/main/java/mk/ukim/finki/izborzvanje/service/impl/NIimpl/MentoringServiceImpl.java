@@ -23,8 +23,8 @@ public class MentoringServiceImpl implements MentoringService {
     }
 
     @Override
-    public Mentoring create(Student student, NICriteria NIcriteria, String title, Boolean isMentor, StudyCycle studyCycle) {
-        return this.mentoringRepository.save(new Mentoring(student,NIcriteria,title,isMentor,studyCycle));
+    public Mentoring create(Student student, NICriteria NIcriteria, String title) {
+        return this.mentoringRepository.save(new Mentoring(student,NIcriteria,title));
     }
 
     @Override

@@ -22,16 +22,14 @@ public class Mentoring {
     private NICriteria NIcriteria;
 
     private  String  Title;
-    private Boolean IsMentor;
 
-    @Enumerated(EnumType.STRING)
-    private StudyCycle studyCycle;
 
-    public Mentoring(Student student, NICriteria NIcriteria, String title, Boolean isMentor, StudyCycle studyCycle) {
+
+
+    public Mentoring(Student student, NICriteria NIcriteria, String title) {
         this.student = student;
         this.NIcriteria = NIcriteria;
         Title = title;
-        IsMentor = isMentor;
-        this.studyCycle = studyCycle;
+
     }
 }

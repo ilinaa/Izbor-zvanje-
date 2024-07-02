@@ -15,9 +15,7 @@ import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
 import mk.ukim.finki.izborzvanje.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -47,11 +45,47 @@ public class NICriteriaController {
         List<Criteria> criteriaList = criteriaService.listAllNICriteria();
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "NI");
+        model.addAttribute("specifics", "/ni-criteria/ni-specifics.html");
         if (criteriaId != null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("showDetails", true);
+
         }
+
+        if(criteriaId != null){
+            if(criteriaId == 33 ) {
+//                if (mentoringService.findById(criteriaId) != null) {
+//                    Mentoring mentoring = mentoringService.findById(criteriaId);
+//                    if (mentoring != null) {
+//                        model.addAttribute("mentoring", mentoring);
+//                    }
+
+                    model.addAttribute("criteriaDetails", "/ni-criteria/mentoring.html");
+                }
+            }
+
         System.out.println("Returning criteria page");
         return "criteria";
     }
+//    @PostMapping("{selectedCriteriaId}")
+//    public String selectCriteria(@PathVariable Long selectedCriteriaId, Model model) {
+//        Criteria selectedCriteria = criteriaService.findById(selectedCriteriaId);
+//        model.addAttribute("criteria", selectedCriteria);
+//
+//
+//        if (selectedCriteriaId >=1 ) {
+//
+//            model.addAttribute("mentoring", mentoring);
+//            return "ni-criteria/mentoring";
+//        } else if(selectedCriteriaId >=5 || selectedCriteriaId <=9){
+//
+//            model.addAttribute("projects", projects);
+//            return "ni-criteria/projects";
+//        }
+//        else {
+//
+//            model.addAttribute("publications", publications);
+//            return "ni-criteria/publications";
+//        }
+ //   }
 }
