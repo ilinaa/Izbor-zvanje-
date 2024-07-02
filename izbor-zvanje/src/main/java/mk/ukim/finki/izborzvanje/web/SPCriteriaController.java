@@ -39,11 +39,14 @@ public class SPCriteriaController {
     @GetMapping
     public String getSPCriteriaPage(HttpServletRequest req,
                                     @RequestParam(required = false) Long criteriaId,
-                                    Model model,
-                                    Authentication token){
+                                    @RequestParam(required = false) Long spCriteriaId,
+                                    Model model
+                                    ){
+
         List<Criteria> criteriaList = criteriaService.listAllSPCriteria();
 
         model.addAttribute("criteriaList", criteriaList);
+        model.addAttribute("spCriteriaId", spCriteriaId);
         model.addAttribute("field", "SP");
         model.addAttribute("specifics", "/sp-criteria/sp-specifics.html");
         if(criteriaId!= null) {
@@ -90,17 +93,15 @@ public class SPCriteriaController {
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 
-    @PostMapping("/Edit")
-    @ResponseBody
-    public Map<String, Object> editCriteria(@RequestBody AbstractReadWriteAccess.Item item){
-        boolean success = true;
+    @PostMapping("/{criteriaId}/{spCriteriaId}")
+    public String editCriteria(HttpServletRequest req,
+                              @PathVariable Long criteriaId,
+                              @PathVariable Long spCriteriaId,
+                              String name,
+                              int year){
+        spCriteriaService.edit(spCriteriaId,name,year);
+        return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
 
-       /* if (success)
-            return Collections.singletonMap("success",true);
-        else
-            return Collections.singletonMap("success",false);*/
-        return Collections.singletonMap("success",true);
     }
-
 
 }

@@ -1,11 +1,12 @@
 package mk.ukim.finki.izborzvanje.web;
 
-import mk.ukim.finki.izborzvanje.model.Criteria;
+import jakarta.servlet.http.HttpServletRequest;
+import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
-import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
+import mk.ukim.finki.izborzvanje.service.SubjectService;
 import mk.ukim.finki.izborzvanje.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,20 +21,27 @@ public class NOCriteriaController {
     private final CriteriaService criteriaService;
     private final NOCriteriaService noCriteriaService;
     private final UserService userService;
+    private final SubjectService subjectService;
 
-    public NOCriteriaController(CriteriaService criteriaService, NOCriteriaService noCriteriaService, UserService userService) {
+    public NOCriteriaController(CriteriaService criteriaService, NOCriteriaService noCriteriaService, UserService userService, SubjectService subjectService) {
         this.criteriaService = criteriaService;
         this.noCriteriaService = noCriteriaService;
         this.userService = userService;
+        this.subjectService = subjectService;
     }
 
 
     @GetMapping()
-    public String showNOCriteria(@RequestParam(required = false) Long criteriaId, Model model) {
+    public String showNOCriteria(HttpServletRequest req,
+                                 @RequestParam(required = false) Long criteriaId,
+                                 @RequestParam(required = false) Long noCriteriaId,
+                                 Model model) {
         List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
         List<Criteria> memberCriteriaList = null;
         List<Criteria> teachingCriteriaList = null;
         List<Criteria> workCriteriaList = null;
+        List<Subject> subjectList = subjectService.getAllSubjects();
+
 
         // Limit the criteria list to the first three elements
         if (criteriaList.size() > 3) {
@@ -44,10 +52,24 @@ public class NOCriteriaController {
 
         if (criteriaId != null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
-            model.addAttribute("semesterOptions", Semester.values()); // Pass Semester enum values
             model.addAttribute("typeOfClassOptions", TypeOfClass.values());
             model.addAttribute("criteriaDetails", "1.html");
             model.addAttribute("showDetails", true);
+            model.addAttribute("subjects", subjectList);
+
+            String username = req.getRemoteUser();
+            User user = userService.findById(username);
+            /*String authToken = req.getHeader("Authorization");
+            String cookieToken = req.getHeader("Cookie");*/
+
+            List<NOCriteria> noCriteriaList = noCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
+
+            if (!noCriteriaList.isEmpty()) {
+                model.addAttribute("noShow", "true");
+                model.addAttribute("noCriteriaList", noCriteriaList);
+              /*  model.addAttribute("authToken", authToken);
+                model.addAttribute("cookieToken", cookieToken);*/
+            }
         } else {
             model.addAttribute("showDetails", false);
         }
@@ -57,34 +79,44 @@ public class NOCriteriaController {
         model.addAttribute("workCriteriaList", workCriteriaList);
         model.addAttribute("specifics", "/no-criteria/no-specifics.html");
 
+
+
+
         return "criteria";
     }
 
-    @PostMapping("/add")
-    public String saveCriteria(
-            @RequestParam("username") List<String> usernames,
-            @RequestParam("yearOfStudies") List<String> yearOfStudiesList,
-            @RequestParam("semester") List<Semester> semesters,
-            @RequestParam("subject") List<String> subjects,
-            @RequestParam("typeOfClass") List<TypeOfClass> typeOfClasses,
-            @RequestParam("numberOfClasses") List<Integer> numberOfClassesList,
-            @RequestParam("numberOfStudents") List<Integer> numberOfStudentsList) {
+    @PostMapping("/{criteriaId}")
+    public String addCriteria(HttpServletRequest req,
+                              @PathVariable Long criteriaId,
+                              @RequestParam String yearOfStudies,
+                              @RequestParam String subjectId,
+                              @RequestParam TypeOfClass typeOfClass,
+                              @RequestParam Integer numberOfClasses,
+                              @RequestParam Integer numberOfStudents){
+        Criteria criteria = this.criteriaService.findById(criteriaId);
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
 
-        for (int i = 0; i < usernames.size(); i++) {
-            String username = usernames.get(i);
-            String yearOfStudies = yearOfStudiesList.get(i);
-            Semester semester = semesters.get(i);
-            String subject = subjects.get(i);
-            TypeOfClass typeOfClass = typeOfClasses.get(i);
-            int numberOfClasses = numberOfClassesList.get(i);
-            int numberOfStudents = numberOfStudentsList.get(i);
+        Subject subject = subjectService.getSubjectById(subjectId);
+        String subjectName = subject.getName();
+        String semester = subject.getSemester().toString();
 
-            Criteria criteria = criteriaService.findById(i + 1L); // Assuming criteria ID is generated
-            User user = userService.create(new User(username));
-
-            this.noCriteriaService.create(criteria, yearOfStudies, semester, subject, typeOfClass, numberOfClasses, numberOfStudents, user);
-        }
-
-        return "redirect:/";
+        //Criteria criteria, User user, String name, int points,int year
+        noCriteriaService.create(criteria, user, yearOfStudies, subjectName, semester, typeOfClass, numberOfClasses, numberOfStudents);
+        return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
+
+    @PostMapping("/{criteriaId}/{noCriteriaId}")
+    public String editCriteria(@PathVariable Long criteriaId,
+                               @PathVariable Long noCriteriaId,
+                               @RequestParam String yearOfStudies,
+                               @RequestParam String subjectId,
+                               @RequestParam TypeOfClass typeOfClass,
+                               @RequestParam Integer numberOfClasses,
+                               @RequestParam Integer numberOfStudents){
+        noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
+        return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+    }
+
+
 }

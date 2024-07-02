@@ -21,8 +21,7 @@ public class NOCriteria {
 
     private String schoolYear;
 
-    @Enumerated(EnumType.STRING)
-    private Semester semester;
+    private String semester;
 
     private String subject;
 
@@ -39,14 +38,16 @@ public class NOCriteria {
     @ManyToOne
     private User user;
 
-    public NOCriteria(Criteria criteria, String schoolYear, Semester semester, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students, User user) {
+    public NOCriteria(Criteria criteria, User user, String schoolYear, String subject, String semester, TypeOfClass typeOfClass, int numberOfClasses, int students) {
         this.criteria = criteria;
         this.schoolYear = schoolYear;
-        this.semester = semester;
         this.subject = subject;
+        this.semester = semester;
         this.typeOfClass = typeOfClass;
         this.numberOfClasses = numberOfClasses;
         this.students = students;
         this.user = user;
     }
+
+
 }

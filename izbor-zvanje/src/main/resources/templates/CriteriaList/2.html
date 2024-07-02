@@ -1,6 +1,6 @@
 <div>
+    <div th:if="${spCriteriaId != null}"> Ths works </div>
     <table class="table" id="tbl">
-
         <thead>
         <tr>
             <th scope="col">Име</th>
@@ -9,34 +9,32 @@
         </tr>
         </thead>
         <tbody>
-
         <tr>
-        <form th:method="post" th:action="@{'/Criteria/SP/' + ${criteria.getId()}}" >
-            <td><input type="text" id="name" name="name"></td>
-            <td><input type="text" id="year" name="year"></td>
-            <td><input type="submit" value="submit" class="btn btn-outline-secondary"></td>
-
-        </form>
+            <form th:method="post" th:action="@{'/Criteria/SP/' + ${criteria.getId()}}">
+                <td><input type="text" id="name" name="name"></td>
+                <td><input type="text" id="year" name="year"></td>
+                <td><input type="submit" value="submit" class="btn btn-outline-secondary"></td>
+            </form>
         </tr>
-        <tr>
-            <div th:if="${spShow}">
-                <tr th:each = "item : ${spCriteriaList}">
-                    <td th:text="${item.getName()}"></td>
-                    <td th:text="${item.getYear()}"></td>
-                    <td>
-                        <input type="button" value="Edit"
-                               class="btn btn-outline-secondary"
-                               onclick="editRow(this)"
-                               th:data-id="${item.getId()}" >
-                                <!--th:authToken="${authToken}"
-                                th:cookieToken="${cookieToken}"--></td>
-                </tr>
-            </div>
-        </tr>
+        <div th:if="${spShow}">
+            <tr th:each="item : ${spCriteriaList}">
+                <td th:if="${spCriteriaId != item.getId()}" th:text="${item.getName()}"></td>
+                <td th:if="${spCriteriaId != item.getId()}" th:text="${item.getYear()}"></td>
+                <td th:if="${spCriteriaId != item.getId()}">
+                    <a class="btn btn-outline-secondary"
+                       th:href="@{/Criteria/SP(spCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">Edit</a>
+                </td>
+                <form th:method="POST" th:action="@{'/Criteria/SP/' +${criteria.getId()} + '/' + ${spCriteriaId}}">
+                <td th:if="${spCriteriaId == item.getId()}"><input type="text" name="name" th:value="${item.getName()}"></td>
 
+             <td th:if="${spCriteriaId == item.getId()}"><input type="text" name="year" th:value="${item.getYear()}"></td>
+                <td th:if="${spCriteriaId == item.getId()}" ><input type="submit" value="Save" class="btn btn-outline-secondary"></td>
+                </form>
+            </tr>
+
+        </div>
         </tbody>
     </table>
-
 </div>
 
 <script>

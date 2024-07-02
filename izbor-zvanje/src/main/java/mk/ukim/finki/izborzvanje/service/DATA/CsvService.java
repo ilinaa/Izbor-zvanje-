@@ -28,11 +28,15 @@ public class CsvService {
             String[] nextLine;
             while ((nextLine = reader.readNext()) != null) {
                 Criteria criteria = new Criteria();
-                criteria.setId(Long.parseLong(nextLine[0]));
+                long id = Long.parseLong(nextLine[0]);
+                criteria.setId(id);
                 criteria.setField(Field.valueOf(nextLine[1]));
                 criteria.setName(nextLine[2]);
                 criteria.setPoints(Double.parseDouble(nextLine[3]));
+                if (id>=107 && id<=153)
+                    criteria.setActivitiesOfWiderInterest(true);
                 criteriaRepository.save(criteria);
+
             }
         } catch (IOException | CsvValidationException e) {
             e.printStackTrace();

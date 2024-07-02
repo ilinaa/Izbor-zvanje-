@@ -22,72 +22,81 @@
 <div class="content">
   <h4 class="mb-5">Fill out the form</h4>
   <button id="addRowBtn" class="btn btn-primary mb-3">Add Row</button>
-  <form id="formTable" method="post" action="/Criteria/NO/add">
-    <table id="formTable">
-      <thead>
-      <tr>
-        <th>Username</th>
-        <th>Year of Studies</th>
-        <th>Semester</th>
-        <th>Subject</th>
-        <th>Type Of Class</th>
-        <th>Number of Classes</th>
-        <th>Number of Students</th>
-      </tr>
-      </thead>
-      <tbody>
-      <!-- Rows will be added here -->
-      </tbody>
-    </table>
-    <button type="submit" class="btn btn-success mt-3">Save</button>
-  </form>
+  <table class="table" id="tbl">
+
+    <thead>
+    <tr>
+      <th scope="col">Година</th>
+      <th scope="col">Предмет</th>
+      <th scope="col">Тип (П/А/Л)</th>
+      <th scope="col">Број на часови</th>
+      <th scope="col">Број на студенти</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <tr>
+      <form th:method="post" th:action="@{'/Criteria/NO/' + ${criteria.getId()}}" >
+        <td><input type="text" id="yearOfStudies" name="yearOfStudies"></td>
+        <td>
+          <select id="select-subject" name="subjectId" class="form-select" aria-label="Default select example">
+            <option th:each="s : ${subjects}"
+                    th:value="${s.id}"
+                    th:text="${s.name}">
+            </option>
+          </select>
+        </td>
+        <td>
+          <select id="select-type" name="typeOfClass" class="form-select" aria-label="Default select example">
+            <option th:each="type : ${typeOfClassOptions}"
+                    th:value="${type.name}"
+                    th:text="${type.name}">
+            </option>
+          </select>
+        </td>
+        <td><input type="number" id="numberOfClasses" name="numberOfClasses"></td>
+        <td><input type="number" id="numberOfStudents" name="numberOfStudents"></td>
+        <td><input type="submit" value="submit" class="btn btn-outline-secondary"></td>
+      </form>
+    </tr>
+
+    <div th:if="${noShow}">
+      <table>
+        <tr th:each="item : ${noCriteriaList}">
+          <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSchoolYear()}"></td>
+          <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSubject()}"></td>
+          <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSemester()}"></td>
+          <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getTypeOfClass()}"></td>
+          <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getNumberOfClasses()}"></td>
+          <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudents()}"></td>
+          <td th:if="${noCriteriaId != item.getId()}">
+            <a class="btn btn-outline-secondary"
+               th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">Edit</a>
+          </td>
+        </tr>
+
+        <tr th:each="item : ${noCriteriaList}" th:if="${noCriteriaId == item.getId()}">
+          <form th:method="POST" th:action="@{'/Criteria/NO/' +${criteria.getId()} + '/' + ${noCriteriaId}}">
+            <td th:text="${item.getSchoolYear()}"></td>
+            <td th:text="${item.getSubject()}"></td>
+            <td th:text="${item.getSemester()}"></td>
+            <td th:text="${item.getTypeOfClass()}"></td>
+            <td th:text="${item.getNumberOfClasses()}"></td>
+            <td th:text="${item.getStudents()}"></td>
+            <td>
+              <input type="submit" value="Save" class="btn btn-outline-secondary">
+            </td>
+          </form>
+        </tr>
+      </table>
+    </div>
+
+
 </div>
-<script th:inline="javascript">
-  /*<![CDATA[*/ // This is used to prevent Thymeleaf from interpreting JavaScript comments
-  document.getElementById('addRowBtn').addEventListener('click', function () {
-    const table = document.getElementById('formTable').getElementsByTagName('tbody')[0];
-    const newRow = table.insertRow();
 
-    const fields = ['username', 'yearOfStudies', 'semester', 'subject', 'typeOfClass', 'numberOfClasses', 'numberOfStudents'];
-    const types = ['text', 'text', 'select', 'text', 'select', 'number', 'number'];
-
-    // Function to populate select options dynamically
-    function populateSelect(select, options) {
-      options.forEach(optionText => {
-        const option = document.createElement('option');
-        option.value = optionText;
-        option.text = optionText;
-        select.appendChild(option);
-      });
-    }
-
-    fields.forEach((field, index) => {
-      const newCell = newRow.insertCell();
-      if (types[index] === 'select') {
-        const select = document.createElement('select');
-        select.className = 'form-control';
-        select.name = field;
-
-        // Populate options dynamically based on field name
-        if (field === 'semester') {
-          const semesterOptions = /*[[${semesterOptions}]]*/ [];
-          populateSelect(select, semesterOptions);
-        } else if (field === 'typeOfClass') {
-          const typeOfClassOptions = /*[[${typeOfClassOptions}]]*/ [];
-          populateSelect(select, typeOfClassOptions);
-        }
-
-        newCell.appendChild(select);
-      } else {
-        const input = document.createElement('input');
-        input.type = types[index];
-        input.className = 'form-control';
-        input.name = field;
-        newCell.appendChild(input);
-      }
-    });
-  });
-  /*]]>*/
-</script>
+    </tbody>
+  </table>
+</div>
 </body>
 </html>

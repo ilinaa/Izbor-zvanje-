@@ -2,6 +2,7 @@ package mk.ukim.finki.izborzvanje.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
 
@@ -13,7 +14,9 @@ public class Criteria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long Id; // 1
+    @Column(length = 600)
     private String name; // prv ciklus
+    @Getter
     private double points; //2
 
 //    @OneToMany(mappedBy = "criteria")
@@ -21,11 +24,13 @@ public class Criteria {
 
     @Enumerated(EnumType.STRING)
     private Field field; // NO, NI, SP
+    private boolean ActivitiesOfWiderInterest;
 
     public Criteria(String name, double points, Field field) {
         this.name = name;
         this.points = points;
         this.field = field;
+        this.ActivitiesOfWiderInterest = false;
     }
 
 }
