@@ -31,4 +31,10 @@ public class MentoringServiceImpl implements MentoringService {
     public Mentoring findById(Long id) {
         return mentoringRepository.findById(id).orElseThrow(RuntimeException::new);
     }
+
+    @Override
+    public List<Mentoring> findByCriteriaId(Long criteriaId) {
+        return mentoringRepository.findByNIcriteria_Id(criteriaId);
+    }
+
 }

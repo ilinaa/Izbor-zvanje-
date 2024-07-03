@@ -8,4 +8,5 @@ import java.util.List;
 
 public interface NiCriteriaRepository extends JpaRepository<NICriteria, Long> {
      List<NICriteria> findByIdAndUser(Long id, User user);
+     NICriteria findByCriteria_IdAndUser(Long id, User user);
 }

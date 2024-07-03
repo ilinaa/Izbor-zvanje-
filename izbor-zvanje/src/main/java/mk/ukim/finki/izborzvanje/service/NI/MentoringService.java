@@ -13,4 +13,6 @@ public interface MentoringService {
     Mentoring create(Student student, NICriteria NIcriteria, String title);
     Mentoring findById(Long id);
 
+    List<Mentoring> findByCriteriaId(Long criteriaId);
+
 }

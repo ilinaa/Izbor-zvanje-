@@ -1,11 +1,13 @@
 package mk.ukim.finki.izborzvanje.web;
 
+import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
+import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import mk.ukim.finki.izborzvanje.service.NI.NICriteriaService;
@@ -41,7 +43,7 @@ public class NICriteriaController {
     }
 
     @GetMapping()
-    public String showNICriteria(@RequestParam(required = false) Long criteriaId, Model model) {
+    public String showNICriteria(HttpServletRequest req, @RequestParam(required = false) Long criteriaId, Model model) {
         List<Criteria> criteriaList = criteriaService.listAllNICriteria();
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "NI");
@@ -52,19 +54,23 @@ public class NICriteriaController {
 
         }
 
-        if(criteriaId != null){
-            if(criteriaId == 33 ) {
-//                if (mentoringService.findById(criteriaId) != null) {
-//                    Mentoring mentoring = mentoringService.findById(criteriaId);
-//                    if (mentoring != null) {
-//                        model.addAttribute("mentoring", mentoring);
-//                    }
+        if(criteriaId != null) {
+            if (criteriaId == 31) {
+                String username = req.getRemoteUser();
+                User user = userService.findById(username);
+                Long niId = niCriteriaService.findByCriteriaAndUser(criteriaId,user).getId();
+                if (mentoringService.findByCriteriaId(niId) != null) {
+                    List<Mentoring> mentoring = mentoringService.findByCriteriaId(niId);
+                    if (mentoring != null) {
+                        model.addAttribute("mentoring", mentoring);
+                    }
 
                     model.addAttribute("criteriaDetails", "/ni-criteria/mentoring.html");
                 }
             }
 
-        System.out.println("Returning criteria page");
+            System.out.println("Returning criteria page");
+        }
         return "criteria";
     }
 //    @PostMapping("{selectedCriteriaId}")

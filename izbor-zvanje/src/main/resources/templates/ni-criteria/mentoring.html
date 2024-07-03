@@ -1,11 +1,12 @@
-
+<div th:fragment="fragment">
 <h1>Details for Mentoring criteria</h1>
 <div th:if = "${mentoring !=null}">
-
-    <p><span th:text="${mentoring.id}">ID</span></p>
-    <p><span th:text="${mentoring.student}">Student</span></p>
-    <p><span th:text="${mentoring.title}">Title</span></p>
+<div th:each="item : ${mentoring}">
+    <p><span th:text="${item.id}">ID</span></p>
+    <p><span th:text="${item.student}">Student</span></p>
+    <p><span th:text="${item.title}">Title</span></p>
+</div>
     <!-- Add other fields as needed -->
 </div>
-
+</div>
 
