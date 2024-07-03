@@ -36,4 +36,9 @@ public class NICriteriaServiceImpl implements NICriteriaService {
     public List<NICriteria> findByCriteriaIdAndUser(Long id, User user) {
         return this.niCriteriaRepository.findByIdAndUser(id, user);
     }
+
+    @Override
+    public NICriteria findByCriteriaAndUser(Long id, User user) {
+        return this.niCriteriaRepository.findByCriteria_IdAndUser(id,user);
+    }
 }

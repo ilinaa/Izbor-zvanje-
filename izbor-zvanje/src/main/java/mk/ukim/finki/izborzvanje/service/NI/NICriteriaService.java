@@ -15,5 +15,5 @@ public interface NICriteriaService {
     NICriteria create(Criteria criteria, User user, String name, int points);
     List<NICriteria> findByCriteriaIdAndUser (Long id, User user);
 
-
+    NICriteria findByCriteriaAndUser(Long id, User user);
  }
