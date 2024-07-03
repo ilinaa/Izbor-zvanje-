@@ -49,10 +49,13 @@ public class SPCriteriaController {
         model.addAttribute("spCriteriaId", spCriteriaId);
         model.addAttribute("field", "SP");
         model.addAttribute("specifics", "/sp-criteria/sp-specifics.html");
+
         if(criteriaId!= null) {
-            model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
-            model.addAttribute("criteriaDetails", "2.html");
             model.addAttribute("showDetails", true);
+            model.addAttribute("criteriaId", criteriaId);
+            model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
+            model.addAttribute("criteriaDetails", "/sp-criteria/2.html");
+
 
 
             String username = req.getRemoteUser();
@@ -80,15 +83,12 @@ public class SPCriteriaController {
     @PostMapping("/{criteriaId}")
     public String addCriteria(HttpServletRequest req,
                               @PathVariable Long criteriaId,
-                              String name,
-                              Integer points, int year){
+                              @RequestParam String name,
+                              @RequestParam int year){
         Criteria criteria = this.criteriaService.findById(criteriaId);
         String username = req.getRemoteUser();
         User user = userService.findById(username);
-        if(points == null){
-            points=0;
-        }
-        //Criteria criteria, User user, String name, int points,int year
+
         spCriteriaService.create(criteria,user, name, year);
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }

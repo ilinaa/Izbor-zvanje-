@@ -18,7 +18,7 @@
         <br/>
 
 
-            <div th:replace="${specifics}"></div>
+            <div th:replace="~{${specifics}}"></div>
 
         <br/>
         <form th:method="get" th:action="@{'/Criteria/' + ${field}}">
@@ -35,7 +35,8 @@
     </div>
 
     <div th:if="${showDetails}">
-        <div th:replace="'CriteriaList/' + ${criteriaDetails}"></div>
+
+        <div th:replace="~{${criteriaDetails} :: fragment }"></div>
     </div>
 </div>
 </body>

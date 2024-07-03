@@ -15,64 +15,11 @@
 <body>
 <div layout:fragment="content">
     <div class="col-md-7 col-lg-8 content">
-
         <br/>
 
-        <form th:method="get" th:action="@{'/Criteria/NO/nastava'}">
-            <div class="mb-3">
-                <label>Настава во школи и работилници</label>
-                <br>
-                <div class="form-check">
-                    <input type="checkbox" name="includeSemester" class="form-check-input" id="semester1" value="true">
-                    <label class="form-check-label" for="semester1">Раководител</label>
-                </div>
-                <div class="form-check">
-                    <input type="checkbox" name="includeTypeOfClass" class="form-check-input" id="typeOfClass1" value="true">
-                    <label class="form-check-label" for="typeOfClass1">Учесник</label>
-                </div>
-            </div>
-            <div class="mb-3">
-                <label>Подготовка на нов предмет</label>
-                <br>
-                <div class="form-check">
-                    <input type="checkbox" name="includeSemester" class="form-check-input" id="semester2" value="true">
-                    <label class="form-check-label" for="semester2">Предавање</label>
-                </div>
-                <div class="form-check">
-                    <input type="checkbox" name="includeTypeOfClass" class="form-check-input" id="typeOfClass2" value="true">
-                    <label class="form-check-label" for="typeOfClass2">Вежби</label>
-                </div>
-            </div>
-            <button type="submit" class="btn btn-success">Submit</button>
-        </form>
-        <br/>
-        <form th:method="get" th:action="@{'/Criteria/' + ${field}}">
-            <label for="form-select-role">Select Your Role</label><br/>
-            <select id="form-select-role" name="criteriaId" class="form-select" aria-label="Default select example">
-                <option th:each="cr : ${memberCriteriaList}"
-                        th:value="${cr.id}"
-                        th:text="${cr.name}">
-                </option>
-            </select>
-            <br/>
-            <label for="form-select-role">Број на студенти: </label>
-            <input type="text" name="numberOfStudents" class="form-text-input" id="numberOfStudents">
-            <button type="submit" class="btn btn-success">Submit</button>
-        </form>
-        <br/>
-        <form th:method="get" th:action="@{'/Criteria/' + ${field}}">
-            <label for="form-select-work">Select Your Work</label><br/>
-            <select id="form-select-work" name="criteriaId" class="form-select" aria-label="Default select example">
-                <option th:each="cr : ${workCriteriaList}"
-                        th:value="${cr.id}"
-                        th:text="${cr.name}">
-                </option>
-            </select>
-            <br/>
-            <label for="form-select-role">Наслов: </label>
-            <input type="text" name="titleOfWork" class="form-text-input" id="titleOfWork">
-            <button type="submit" class="btn btn-success">Submit</button>
-        </form>
+
+        <div th:replace="~{${specifics}}"></div>
+
         <br/>
         <form th:method="get" th:action="@{'/Criteria/' + ${field}}">
             <label for="form-select">Select Your Criteria</label><br/>
@@ -88,7 +35,81 @@
     </div>
 
     <div th:if="${showDetails}">
-        <div th:replace="'CriteriaList/' + ${criteria.getId()}"></div>
+
+        <div class="content">
+        <h4 class="mb-5">Fill out the form</h4>
+        <button id="addRowBtn" class="btn btn-primary mb-3">Add Row</button>
+        <table class="table" id="tbl">
+
+            <thead>
+            <tr>
+                <th scope="col">Година</th>
+                <th scope="col">Предмет</th>
+                <th scope="col">Тип (П/А/Л)</th>
+                <th scope="col">Број на часови</th>
+                <th scope="col">Број на студенти</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <tr>
+                <form name="add-form-no" th:method="post" th:action="@{'/Criteria/NO/' + ${criteria.getId()}}" >
+                    <td><input type="text" id="yearOfStudies" name="yearOfStudies"></td>
+                    <td>
+                        <select id="select-subject" name="subjectId" class="form-select" aria-label="Default select example">
+                            <option th:each="s : ${subjects}"
+                                    th:value="${s.id}"
+                                    th:text="${s.name}">
+                            </option>
+                        </select>
+                    </td>
+                    <td>
+                        <select id="select-type" name="typeOfClass" class="form-select" aria-label="Default select example">
+                            <option th:each="type : ${typeOfClassOptions}"
+                                    th:value="${type.name}"
+                                    th:text="${type.name}">
+                            </option>
+                        </select>
+                    </td>
+                    <td><input type="number" id="numberOfClasses" name="numberOfClasses"></td>
+                    <td><input type="number" id="numberOfStudents" name="numberOfStudents"></td>
+                    <td><input type="submit" value="submit" class="btn btn-outline-secondary"></td>
+                </form>
+            </tr>
+
+            <div th:if="${noShow}">
+                <table>
+                    <tr th:each="item : ${noCriteriaList}">
+                        <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSchoolYear()}"></td>
+                        <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSubject()}"></td>
+                        <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSemester()}"></td>
+                        <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getTypeOfClass()}"></td>
+                        <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getNumberOfClasses()}"></td>
+                        <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudents()}"></td>
+                        <td th:if="${noCriteriaId != item.getId()}">
+                            <a class="btn btn-outline-secondary"
+                               th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">Edit</a>
+                        </td>
+                    </tr>
+
+                    <tr th:each="item : ${noCriteriaList}" th:if="${noCriteriaId == item.getId()}">
+                        <form name="edit-form-no" th:method="POST" th:action="@{'/Criteria/NO/' +${criteria.getId()} + '/' + ${noCriteriaId}}">
+                            <td th:text="${item.getSchoolYear()}"></td>
+                            <td th:text="${item.getSubject()}"></td>
+                            <td th:text="${item.getSemester()}"></td>
+                            <td th:text="${item.getTypeOfClass()}"></td>
+                            <td th:text="${item.getNumberOfClasses()}"></td>
+                            <td th:text="${item.getStudents()}"></td>
+                            <td>
+                                <input type="submit" value="Save" class="btn btn-outline-secondary">
+                            </td>
+                        </form>
+                    </tr>
+                </table>
+            </div>
+
+
     </div>
 </div>
 </body>

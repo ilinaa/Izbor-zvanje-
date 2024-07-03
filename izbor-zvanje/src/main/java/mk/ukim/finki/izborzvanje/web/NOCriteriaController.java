@@ -53,7 +53,7 @@ public class NOCriteriaController {
         if (criteriaId != null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("typeOfClassOptions", TypeOfClass.values());
-            model.addAttribute("criteriaDetails", "1.html");
+            model.addAttribute("criteriaDetails", "/no-criteria/1.html");
             model.addAttribute("showDetails", true);
             model.addAttribute("subjects", subjectList);
 

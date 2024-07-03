@@ -36,7 +36,7 @@ public class FinalTemplateController {
         String username = req.getRemoteUser();
         User user = userService.findById(username);
 
-        List<NOCriteriaDto> noCriteriaListCycleOfStudies = noCriteriaService.calculateCriteriaPointsByUser(username).reversed();
+        List<NOCriteriaDto> noCriteriaListCycleOfStudies = noCriteriaService.calculateCriteriaPointsByUser(username); //.reversed();
 
         List<SpCriteriaDto> spCriteriaListFalse = spCriteriaService.calculateCriteriaPointsByUser(username)
                 .stream().filter(s -> !s.activitiesOfWiderInterest).toList();

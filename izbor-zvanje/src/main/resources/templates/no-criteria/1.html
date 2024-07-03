@@ -19,7 +19,7 @@
   </style>
 </head>
 <body>
-<div class="content">
+<div class="content"  th:fragment="fragment">
   <h4 class="mb-5">Fill out the form</h4>
   <button id="addRowBtn" class="btn btn-primary mb-3">Add Row</button>
   <table class="table" id="tbl">
@@ -37,7 +37,7 @@
     <tbody>
 
     <tr>
-      <form th:method="post" th:action="@{'/Criteria/NO/' + ${criteria.getId()}}" >
+     <form name="add-form-no" th:method="post" th:action="@{'/Criteria/NO/' + ${criteria.getId()}}" >
         <td><input type="text" id="yearOfStudies" name="yearOfStudies"></td>
         <td>
           <select id="select-subject" name="subjectId" class="form-select" aria-label="Default select example">
@@ -77,7 +77,7 @@
         </tr>
 
         <tr th:each="item : ${noCriteriaList}" th:if="${noCriteriaId == item.getId()}">
-          <form th:method="POST" th:action="@{'/Criteria/NO/' +${criteria.getId()} + '/' + ${noCriteriaId}}">
+          <form name="edit-form-no" th:method="POST" th:action="@{'/Criteria/NO/' +${criteria.getId()} + '/' + ${noCriteriaId}}">
             <td th:text="${item.getSchoolYear()}"></td>
             <td th:text="${item.getSubject()}"></td>
             <td th:text="${item.getSemester()}"></td>
