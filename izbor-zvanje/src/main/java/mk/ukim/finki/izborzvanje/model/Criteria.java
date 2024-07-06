@@ -25,6 +25,7 @@ public class Criteria {
     @Enumerated(EnumType.STRING)
     private Field field; // NO, NI, SP
     private boolean ActivitiesOfWiderInterest;
+    //bool mentoring, bool project , bool publ
 
     public Criteria(String name, double points, Field field) {
         this.name = name;
