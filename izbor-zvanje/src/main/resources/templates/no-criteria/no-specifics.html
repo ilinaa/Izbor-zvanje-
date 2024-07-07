@@ -30,7 +30,7 @@
 
 
 <br/>
-<form th:method="get" th:action="@{'/Criteria/' + ${field}}">
+<form th:method="post" th:action="@{'/Criteria/NO/membership'}">
     <label for="form-select-role">Select Your Role</label><br/>
     <select id="form-select-role" name="criteriaId" class="form-select" aria-label="Default select example">
         <option th:each="cr : ${memberCriteriaList}"
@@ -40,11 +40,11 @@
     </select>
     <br/>
     <label for="form-select-role">Број на студенти: </label>
-    <input type="text" name="numberOfStudents" class="form-text-input" id="numberOfStudents">
+    <input type="text" name="numberOfStudentsForMentorship" class="form-text-input" id="numberOfStudentsForMentorship">
     <button type="submit" class="btn btn-success">Submit</button>
 </form>
 <br/>
-<form th:method="get" th:action="@{'/Criteria/' + ${field}}">
+<form th:method="post" th:action="@{'/Criteria/NO/work'}">
     <label for="form-select-work">Select Your Work</label><br/>
     <select id="form-select-work" name="criteriaId" class="form-select" aria-label="Default select example">
         <option th:each="cr : ${workCriteriaList}"

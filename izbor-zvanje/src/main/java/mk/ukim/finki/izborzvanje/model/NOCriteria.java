@@ -31,7 +31,7 @@ public class NOCriteria {
     private int students;
     private int consultations;//will be calculated with query, no.Students*0.002
     private int points;//also query
-    private double studentsForMentorship;
+    private int studentsForMentorship;
     private String nameOfWorkTitle; // delo
     private String nameOfSubject;
 
@@ -48,6 +48,17 @@ public class NOCriteria {
         this.students = students;
         this.user = user;
     }
+    public NOCriteria(Criteria criteria, User user, int studentsForMentorship){
+        this.criteria= criteria;
+        this.user = user;
+        this.studentsForMentorship=studentsForMentorship;
+    }
+    public NOCriteria(Criteria criteria, User user, String nameOfWorkTitle){
+        this.criteria= criteria;
+        this.user = user;
+        this.nameOfWorkTitle=nameOfWorkTitle;
+    }
+
 
 
 }
