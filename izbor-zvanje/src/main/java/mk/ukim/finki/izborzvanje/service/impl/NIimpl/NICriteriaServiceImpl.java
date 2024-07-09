@@ -2,7 +2,9 @@ package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.NICriteria.NICriteria;
+import mk.ukim.finki.izborzvanje.model.Subject;
 import mk.ukim.finki.izborzvanje.model.User;
+import mk.ukim.finki.izborzvanje.model.exceptions.SubjectNotFoundException;
 import mk.ukim.finki.izborzvanje.repository.NI.NiCriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.NI.NICriteriaService;
 import org.springframework.stereotype.Service;
@@ -41,4 +43,6 @@ public class NICriteriaServiceImpl implements NICriteriaService {
     public NICriteria findByCriteriaAndUser(Long id, User user) {
         return this.niCriteriaRepository.findByCriteria_IdAndUser(id,user);
     }
+
+
 }

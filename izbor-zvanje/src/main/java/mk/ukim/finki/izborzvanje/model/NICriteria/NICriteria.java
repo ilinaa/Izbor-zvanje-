@@ -12,7 +12,7 @@ import mk.ukim.finki.izborzvanje.model.User;
 @NoArgsConstructor
 @Data
 public class NICriteria {
-   @Id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long Id;
 

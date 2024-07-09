@@ -36,5 +36,9 @@ public class MentoringServiceImpl implements MentoringService {
     public List<Mentoring> findByCriteriaId(Long criteriaId) {
         return mentoringRepository.findByNIcriteria_Id(criteriaId);
     }
+    @Override
+    public void save(Mentoring mentoring) {
+        mentoringRepository.save(mentoring);
+    }
 
 }
