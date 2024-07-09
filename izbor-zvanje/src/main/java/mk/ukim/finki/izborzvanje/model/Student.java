@@ -48,4 +48,9 @@ public class Student {
         return String.format("%s %s %s", index, lastName, name);
     }
 
+    public Student(String index, String name, String lastName) {
+        this.index = index;
+        this.name = name;
+        this.lastName = lastName;
+    }
 }
