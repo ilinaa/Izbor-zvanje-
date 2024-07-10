@@ -67,4 +67,11 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
         return Optional.of(c);
 
     }
+
+    @Override
+    public SPCriteria delete(Long id) {
+        SPCriteria c = this.findById(id);
+        this.spCriteriaRepository.delete(c);
+        return c;
+    }
 }
