@@ -1,6 +1,7 @@
 package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfThesis;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
+import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.NICriteria.NICriteria;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
@@ -27,9 +28,10 @@ public class PublicationsServiceImpl implements PublicationsService {
     }
 
     @Override
-    public Publications findPublicationById(Long id) {
-        return publicationsRepository.findById(id).orElseThrow(InvalidPublicationIdException::new);
+    public List<Publications> findByCriteriaId(Long criteriaId) {
+        return publicationsRepository.findByNIcriteria_Id(criteriaId);
     }
+
 
     @Override
     public Publications createPublication(String authors, String title, int year, TypeOfThesis typeOfThesis, String locationName,
@@ -48,7 +50,25 @@ public class PublicationsServiceImpl implements PublicationsService {
     }
 
     @Override
+    public Publications create(String authors, String Title, int year, String locationName, int NoOfAuthors, NICriteria NIcriteria) {
+        return this.publicationsRepository.save(new Publications(
+                authors,
+                Title,
+                year,
+                locationName,
+                NoOfAuthors,
+                NIcriteria
+        ));
+    }
+
+
+    @Override
     public Publications savePublications(Publications publications) {
         return publicationsRepository.save(publications);
+    }
+
+    @Override
+    public Publications findById(Long id) {
+        return publicationsRepository.findById(id).orElseThrow(RuntimeException::new);
     }
 }
