@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 @Service
 public class ProjectsServiceImpl implements ProjectsService {
 
+
     private final ProjectsRepository projectsRepository;
 
     public ProjectsServiceImpl(ProjectsRepository projectsRepository) {
@@ -28,11 +29,10 @@ public class ProjectsServiceImpl implements ProjectsService {
     }
 
     @Override
-    public Projects findProjectById(Long id) {
-
-        return projectsRepository.findById(id).orElseThrow(() ->
-                new InvalidProjectIdException("Project with id " + id + " doesn't exist"));
+    public List<Projects> findByCriteriaId(Long criteriaId) {
+        return projectsRepository.findByNIcriteria_Id(criteriaId);
     }
+
 
     @Override
     public Projects createProject(String title, String fundedBy, NICriteria NIcriteria,

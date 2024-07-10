@@ -61,7 +61,7 @@ public class NICriteriaController {
         }
 
         if(criteriaId != null) {
-            if (criteriaId == 31) {
+            if (criteriaId >= 31 || criteriaId <=34) {
                 String username = req.getRemoteUser();
                 User user = userService.findById(username);
                 Long niId = niCriteriaService.findByCriteriaAndUser(criteriaId,user).getId();
@@ -75,11 +75,25 @@ public class NICriteriaController {
                 }
             }
 
+            if (criteriaId == 40 ) {
+                String username = req.getRemoteUser();
+                User user = userService.findById(username);
+                Long niId = niCriteriaService.findByCriteriaAndUser(criteriaId,user).getId();
+                if (publicationsService.findByCriteriaId(niId) != null) {
+                    List<Publications> publications = publicationsService.findByCriteriaId(niId);
+                    if (publications != null) {
+                        model.addAttribute("publications", publications);
+                    }
+
+                    model.addAttribute("criteriaDetails", "/ni-criteria/publications.html");
+                }
+            }
+
             System.out.println("Returning criteria page");
         }
         return "criteria";
     }
-    @PostMapping("/{criteriaId}")
+    @PostMapping("/mentoring/{criteriaId}")
     public String addMentoring(HttpServletRequest req,
                                @PathVariable Long criteriaId,
                                @RequestParam String index,
@@ -114,7 +128,7 @@ public class NICriteriaController {
     }
 
 
-    @PostMapping("/edit/{criteriaId}/{niCriteriaId}")
+    @PostMapping("/edit/mentoring/{criteriaId}/{niCriteriaId}")
     public String editMentoring(@PathVariable Long criteriaId,
                                 @PathVariable Long niCriteriaId,
                                 @RequestParam String name,
@@ -140,5 +154,67 @@ public class NICriteriaController {
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
     }
 
+
+    @PostMapping("/publications/{criteriaId}")
+    public String addPublications(HttpServletRequest req,
+                               @PathVariable Long criteriaId,
+                               @RequestParam String authors,
+                               @RequestParam String Title,
+                               @RequestParam Integer year,
+                               @RequestParam String locationName,
+                               @RequestParam Integer NoOfAuthors) {
+
+
+        // Retrieve the logged-in user
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+
+        // Find or create the corresponding NI Criteria object
+
+        NICriteria niCriteria = niCriteriaService.findByCriteriaAndUser(criteriaId, user);
+        if (niCriteria == null) {
+            // Handle case where NI Criteria is not found
+            // You may want to redirect to an error page or handle it based on your application logic
+            return "redirect:/error";
+        }
+
+        // Create a new Mentoring object
+        Publications publications = new Publications(authors, Title, year, locationName, NoOfAuthors, niCriteria);
+        // Save the Mentoring object
+        publicationsService.savePublications(publications);
+
+        // Redirect back to the mentoring details page with updated data
+        return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
+    }
+
+
+    @PostMapping("/edit/publications/{criteriaId}/{niCriteriaId}")
+    public String editPublications(@PathVariable Long criteriaId,
+                                   @PathVariable Long niCriteriaId,
+                                   @RequestParam String authors,
+                                   @RequestParam String Title,
+                                   @RequestParam Integer year,
+                                   @RequestParam String locationName,
+                                   @RequestParam Integer NoOfAuthors,
+                                   RedirectAttributes redirectAttributes) {
+
+        Publications publications = publicationsService.findById(niCriteriaId);
+        if (publications == null) {
+            return "redirect:/error";
+        }
+
+        publications.setAuthors(authors);
+        publications.setTitle(Title);
+        publications.setYear(year);
+        publications.setLocationName(locationName);
+        publications.setNoOfAuthors(NoOfAuthors);
+
+        publicationsService.savePublications(publications);
+
+
+        redirectAttributes.addFlashAttribute("message", "Mentoring details successfully saved!");
+
+        return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
+    }
 
 }

@@ -49,4 +49,15 @@ public class Publications {
         TypeOfWork = typeOfWork;
         NoOfAuthors = noOfAuthors;
     }
+
+    public Publications(String authors, String Title, int year, String locationName, int NoOfAuthors, NICriteria NIcriteria) {
+        this.authors = authors;
+        this.Title = Title;
+        this.year = year;
+        this.locationName = locationName;
+
+        this.NIcriteria = NIcriteria;
+
+        this.NoOfAuthors = NoOfAuthors;
+    }
 }
