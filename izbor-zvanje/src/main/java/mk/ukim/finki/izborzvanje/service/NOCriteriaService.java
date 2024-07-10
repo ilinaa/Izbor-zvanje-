@@ -21,6 +21,7 @@ public interface NOCriteriaService {
     NOCriteria create(Criteria criteria, User user, String schoolYear, String subject, String semester, TypeOfClass typeOfClass, int numberOfClasses, int students);
     NOCriteria createMentorshipNOCriteria(Criteria criteria, User user, int studentsForMentorship);
     NOCriteria createWorkNOCriteria(Criteria criteria, User user, String titleOfWork);
+    NOCriteria createTeachingNOCriteria(Criteria criteria, User user);
 
     NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students);
 

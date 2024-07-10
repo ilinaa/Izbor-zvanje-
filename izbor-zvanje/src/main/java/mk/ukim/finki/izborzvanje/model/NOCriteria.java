@@ -58,6 +58,10 @@ public class NOCriteria {
         this.user = user;
         this.nameOfWorkTitle=nameOfWorkTitle;
     }
+    public NOCriteria (Criteria criteria, User user){
+        this.criteria=criteria;
+        this.user=user;
+    }
 
 
 
