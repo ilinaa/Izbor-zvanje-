@@ -15,4 +15,7 @@ public interface MentoringService {
 
     List<Mentoring> findByCriteriaId(Long criteriaId);
 
+
+    void save(Mentoring mentoring);
 }
+

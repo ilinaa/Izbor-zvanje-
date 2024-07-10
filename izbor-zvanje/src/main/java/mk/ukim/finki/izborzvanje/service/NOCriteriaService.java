@@ -19,6 +19,9 @@ public interface NOCriteriaService {
     NOCriteria findById(Long id);
 
     NOCriteria create(Criteria criteria, User user, String schoolYear, String subject, String semester, TypeOfClass typeOfClass, int numberOfClasses, int students);
+    NOCriteria createMentorshipNOCriteria(Criteria criteria, User user, int studentsForMentorship);
+    NOCriteria createWorkNOCriteria(Criteria criteria, User user, String titleOfWork);
+
     NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students);
 
     List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);

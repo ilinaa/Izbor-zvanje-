@@ -37,6 +37,7 @@ public class NOCriteriaController {
                                  @RequestParam(required = false) Long noCriteriaId,
                                  Model model) {
         List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
+        model.addAttribute("noCriteriaId", noCriteriaId);
         List<Criteria> memberCriteriaList = null;
         List<Criteria> teachingCriteriaList = null;
         List<Criteria> workCriteriaList = null;
@@ -115,6 +116,26 @@ public class NOCriteriaController {
                                @RequestParam Integer numberOfClasses,
                                @RequestParam Integer numberOfStudents){
         noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
+        return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+    }
+    @PostMapping("/membership")
+    public String addCriteriaMembership(HttpServletRequest req,
+                               @RequestParam Long criteriaId,
+                               @RequestParam Integer numberOfStudentsForMentorship){
+        Criteria criteria = this.criteriaService.findById(criteriaId);
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+        noCriteriaService.createMentorshipNOCriteria(criteria, user, numberOfStudentsForMentorship);
+        return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+    }
+    @PostMapping("/work")
+    public String addCriteriaWork(HttpServletRequest req,
+                                        @RequestParam Long criteriaId,
+                                        @RequestParam String titleOfWork){
+        Criteria criteria = this.criteriaService.findById(criteriaId);
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+        noCriteriaService.createWorkNOCriteria(criteria, user, titleOfWork);
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
 

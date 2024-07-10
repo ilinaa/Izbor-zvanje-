@@ -32,4 +32,13 @@ public class Mentoring {
         Title = title;
 
     }
+
+
+    public NICriteria getNiCriteria() {
+        return NIcriteria;
+    }
+
+
+
+
 }
