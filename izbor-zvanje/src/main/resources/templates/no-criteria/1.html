@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <title>Form Table</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+</head>
+<body>
+<div  th:if="${criteria.getId()<4}" class="content" th:fragment="fragment">
     <style>
         .content {
             padding: 20px; /* Adjust the padding as needed */
@@ -18,10 +22,13 @@
             text-align: left;
             border: 1px solid #ddd;
         }
+
+        .space-between {
+            margin-left: 7px;
+            margin-right: 10px;
+        }
+
     </style>
-</head>
-<body>
-<div  th:if="${criteria.getId()<4}" class="content" th:fragment="fragment">
     <h4 class="mb-5" th:text="${criteria.getName()}"></h4>
     <table class="table" id="tbl">
 
@@ -100,8 +107,9 @@
             <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getNumberOfClasses()}"></td>
             <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudents()}"></td>
             <td th:if="${noCriteriaId != item.getId()}">
-                <a class="btn btn-outline-secondary"
-                   th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">Edit</a>
+                <a
+                   th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
+                <a><i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i></a>
             </td>
         </tr>
 
