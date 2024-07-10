@@ -1,5 +1,11 @@
 <html>
 <div  th:fragment="fragment">
+    <style>
+        .space-between {
+            margin-left: 7px;
+            margin-right: 10px;
+        }
+    </style>
     <h3 th:text="${criteria.getName()}"></h3>
     <table class="table" id="tbl">
         <thead>
@@ -23,7 +29,7 @@
         <tr th:each="item : ${spCriteriaList}">
             <!-- Edit Form -->
             <form name="sp-edit-form" th:if="${spCriteriaId == item.getId()}" th:method="POST"
-                  th:action="@{'/Criteria/SP/' + ${criteria.getId()} + '/' + ${spCriteriaId}}">
+                  th:action="@{'/Criteria/SP/edit/' + ${criteria.getId()} + '/' + ${spCriteriaId}}">
                 <td><input type="text" name="name" th:value="${item.getName()}"></td>
                 <td><input type="text" name="year" th:value="${item.getYear()}"></td>
                 <td><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
@@ -33,8 +39,13 @@
             <td th:if="${spCriteriaId != item.getId()}" th:text="${item.getName()}"></td>
             <td th:if="${spCriteriaId != item.getId()}" th:text="${item.getYear()}"></td>
             <td th:if="${spCriteriaId != item.getId()}">
-                <a class="btn btn-outline-secondary"
-                   th:href="@{/Criteria/SP(spCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">Edit</a>
+                <a th:href="@{/Criteria/SP(spCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
+                <form th:action="@{'/Criteria/SP/delete/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                    <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
+                        <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
+                    </button>
+                </form>
+
             </td>
         </tr>
         </tbody>
@@ -42,71 +53,3 @@
 </div>
 
 </html>
-
-
-<script>
-    // function editRow(button){
-    //     const row = button.parentNode.parentNode;
-    //     const nameCell = row.cells[0];
-    //     const yearCell = row.cells[1];
-    //
-    //     nameCell.innerHTML = `<input type="text" value="${nameCell.innerText}" />`;
-    //     yearCell.innerHTML = `<input type="text" value="${yearCell.innerText}" />`;
-    //
-    //     const itemId = button.getAttribute('data-id');
-    //
-    //     console.log('Item ID:', itemId);
-    //
-    //     button.value = 'Save';
-    //     button.onclick = function () {saveRow(this);};
-    // }
-    //
-    //
-    // function saveRow(button){
-    //     const row = button.parentNode.parentNode;
-    //     const nameCell = row.children[0].getElementsByTagName('input')[0];
-    //     const yearCell = row.children[1].getElementsByTagName('input')[0];
-    //
-    //     row.children[0].innerHTML = `<td>${nameCell.value}</td>`;
-    //     row.children[1].innerHTML = `<td>${yearCell.value}</td>`;
-    //
-    //     button.value = 'Edit';
-    //     button.onclick = function () {editRow(this);};
-    //
-    //     // saving data to database
-    //     const data = {
-    //         "name" : nameCell.value,
-    //         "year" : yearCell.value
-    //     }
-
-        // JavaScript Post Method sho nekje da raboti
-       /* const authToken = button.getAttribute('authToken')
-        const cookieToken = button.getAttribute('cookieToken')
-        const csrftoken = document.cookie.split('; ').find(row => row.startsWith('csrftoken')).split('=')[1];
-        fetch('http://localhost:9999/Criteria/SP/Edit',{
-            method : 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': "application/json",
-                'X-Requested-With': 'XMLHttpRequest',
-            },
-            body: JSON.stringify(data),
-            credentials: 'include' // Ensures cookies are sent with the request
-        }).then(result => result.json())
-            .then(data => {
-                if (data.success) {
-                    console.log('Data saved successfully');
-                } else {
-                    alert('Failed to save data');
-                }
-            })
-            .catch(error => console.log(error));
-*/
-
-
-
-
-
-    <!--}-->
-
-</script>

@@ -138,6 +138,28 @@ public class NOCriteriaController {
         noCriteriaService.createWorkNOCriteria(criteria, user, titleOfWork);
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
+    @PostMapping("/nastava")
+    public String saveCriteria(HttpServletRequest req,
+                               @RequestParam(name = "role", required = false) String role,
+                               @RequestParam(name = "type", required = false) String type) {
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+
+        if ("manager".equals(role)){
+            noCriteriaService.createTeachingNOCriteria(criteriaService.findById(4L),user);
+        }
+        else if ("participant".equals(role)){
+            noCriteriaService.createTeachingNOCriteria(criteriaService.findById(5L),user);
+        }
+        if ("lecture".equals(type)){
+            noCriteriaService.createTeachingNOCriteria(criteriaService.findById(7L),user);
+        }
+        else if ("exercises".equals(type)){
+            noCriteriaService.createTeachingNOCriteria(criteriaService.findById(8L),user);
+        }
+
+        return "redirect:/Criteria/NO"; // redirect to a success page or any other page
+    }
 
 
 }

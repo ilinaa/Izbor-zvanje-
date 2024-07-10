@@ -93,7 +93,7 @@ public class SPCriteriaController {
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 
-    @PostMapping("/{criteriaId}/{spCriteriaId}")
+    @PostMapping("/edit/{criteriaId}/{spCriteriaId}")
     public String editCriteria(HttpServletRequest req,
                               @PathVariable Long criteriaId,
                               @PathVariable Long spCriteriaId,
@@ -102,6 +102,14 @@ public class SPCriteriaController {
         spCriteriaService.edit(spCriteriaId,name,year);
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
 
+    }
+
+    @PostMapping("/delete/{criteriaId}/{spCriteriaId}")
+    public String deleteCriteria(HttpServletRequest req,
+                                 @PathVariable Long criteriaId,
+                                 @PathVariable Long spCriteriaId){
+        spCriteriaService.delete(spCriteriaId);
+        return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 
 }

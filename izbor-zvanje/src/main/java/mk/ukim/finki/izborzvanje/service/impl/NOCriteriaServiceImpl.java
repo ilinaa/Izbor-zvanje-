@@ -62,6 +62,11 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
+    public NOCriteria createTeachingNOCriteria(Criteria criteria, User user) {
+        return noCriteriaRepository.save(new NOCriteria(criteria,user));
+    }
+
+    @Override
     public NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students) {
         NOCriteria criteria = this.findById(criteriaId);
         criteria.setSchoolYear(schoolYear);
