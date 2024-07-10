@@ -7,15 +7,17 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import mk.ukim.finki.izborzvanje.model.views.CycleOfStudiesView;
 
 public interface NOCriteriaRepository extends JpaRepository<NOCriteria, Long> {
     List<NOCriteria> findByCriteria_IdAndUser(Long id, User user);
 
     @Query(value =
             "SELECT cname , SUM(points)\n" +
-            "FROM view2\n" +
-            "WHERE cuser = :userId " +
-            "group by cname",
+                    "FROM (SELECT no.user_id as cuser, c.name AS cname, c.points*15*no.number_of_classes*count(*) AS points\n" +
+                    "      FROM nocriteria no JOIN criteria c ON no.criteria_id = c.id\n" +
+                    "      GROUP BY no.user_id, c.name, c.points, no.number_of_classes)\n" +
+                    "GROUP BY cname\n",
             nativeQuery = true)
     List<Object[]> calculateCycleOfStudiesPoints(@Param("userId") String userId);
 }
