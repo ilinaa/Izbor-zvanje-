@@ -23,4 +23,6 @@ public interface SPCriteriaService {
 
     Optional<SPCriteria> edit(Long id, String name, int year);
 
+    SPCriteria delete(Long id);
+
 }
