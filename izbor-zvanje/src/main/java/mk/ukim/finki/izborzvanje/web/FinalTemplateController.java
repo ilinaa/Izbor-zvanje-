@@ -35,18 +35,23 @@ public class FinalTemplateController {
     public String getPage(HttpServletRequest req, Model model) {
         String username = req.getRemoteUser();
         User user = userService.findById(username);
+        double spPoints = 0, noPoints = 0, niPoints = 0;
 
         List<NOCriteriaDto> noCriteriaListCycleOfStudies = noCriteriaService.calculateCriteriaPointsByUser(username); //.reversed();
+        noPoints = noCriteriaListCycleOfStudies.stream().mapToDouble(p -> p.points).sum();
 
         List<SpCriteriaDto> spCriteriaListFalse = spCriteriaService.calculateCriteriaPointsByUser(username)
                 .stream().filter(s -> !s.activitiesOfWiderInterest).toList();
 
         List<SpCriteriaDto> spCriteriaListTrue = spCriteriaService.calculateCriteriaPointsByUser(username)
                 .stream().filter(s -> s.activitiesOfWiderInterest).toList();
+        spPoints = spCriteriaService.calculateCriteriaPointsByUser(username).stream().mapToDouble(p -> p.points).sum();
 
         model.addAttribute("noCriteriaListCycleOfStudies", noCriteriaListCycleOfStudies);
         model.addAttribute("spCriteriaListFalse", spCriteriaListFalse);
         model.addAttribute("spCriteriaListTrue", spCriteriaListTrue);
+        model.addAttribute("spPoints", spPoints);
+        model.addAttribute("noPoints", noPoints);
 
         return "final-template/index";
     }
