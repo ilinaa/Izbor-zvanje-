@@ -79,6 +79,13 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
+    public NOCriteria delete(Long criteriaId) {
+        NOCriteria criteria = this.findById(criteriaId);
+        noCriteriaRepository.delete(criteria);
+        return criteria;
+    }
+
+    @Override
     public List<NOCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return noCriteriaRepository.findByCriteria_IdAndUser(id,user);
     }

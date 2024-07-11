@@ -1,0 +1,59 @@
+<div th:fragment="fragment">
+    <h1>Details for Publications criteria</h1>
+
+    <!-- Display success message -->
+    <div th:if="${message}" class="alert alert-success" role="alert">
+        <span th:text="${message}"></span>
+    </div>
+
+    <div th:if="${publications != null}">
+        <table class="table" id="tbl">
+            <thead>
+            <tr>
+                <th scope="col">Автори</th>
+                <th scope="col">Наслов</th>
+                <th scope="col">Списание/Конференција/Монографија</th>
+                <th scope="col">Година</th>
+                <th scope="col">Број на автори</th>
+
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <form name="ni-add-form-publications" th:method="post" th:action="@{'/Criteria/NI/publications/' + ${criteria.id}}">
+                    <td><input type="text" id="authors" name="authors"></td>
+                    <td><input type="text" id="Title" name="Title"></td>
+                    <td><input type="text" id="locationName" name="locationName"></td>
+                    <td><input type="text" id="year" name="year"></td>
+                    <td><input type="text" id="NoOfAuthors" name="NoOfAuthors"></td>
+                    <td><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
+                </form>
+            </tr>
+
+            <tr th:each="item : ${publications}">
+                <form name="ni-edit-form-publications" th:if="${criteria.id == item.NIcriteria.criteria.id}"  th:method="post"
+                      th:action="@{'/Criteria/NI/edit/publications/' + ${criteria.id} + '/' + ${item.id}}">
+                    <td><input type="text" name="authors" th:value="${item.authors}"></td>
+                    <td><input type="text" name="Title" th:value="${item.Title}"></td>
+                    <td><input type="text" name="locationName" th:value="${item.locationName}"></td>
+                    <td><input type="text" name="year" th:value="${item.year}"></td>
+                    <td><input type="text" name="NoOfAuthors" th:value="${item.NoOfAuthors}"></td>
+                    <td><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+                </form>
+
+
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.authors} "></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.Title}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.locationName}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.year}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.NoOfAuthors}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}">
+                    <a class="btn btn-outline-secondary"
+                       th:href="@{'/Criteria/NI(niCriteriaId=' + ${item.id} + ',criteriaId=' + ${criteria.id} + ')'}">Edit</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
