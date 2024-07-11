@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
-import mk.ukim.finki.izborzvanje.model.views.CycleOfStudiesView;
 
 public interface NOCriteriaRepository extends JpaRepository<NOCriteria, Long> {
     List<NOCriteria> findByCriteria_IdAndUser(Long id, User user);
