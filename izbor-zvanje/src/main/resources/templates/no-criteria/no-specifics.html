@@ -18,7 +18,7 @@
     }
     /* Style for submit buttons */
     .btn-success {
-        background-color: #007bff; /* Blue background */
+        background-color: #478CCF; /* Blue background */
         color: #fff; /* White text */
         border: none; /* No border */
         border-radius: 30px; /* More rounded corners */
@@ -28,7 +28,13 @@
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Shadow effect */
     }
     .btn-success:hover {
-        background-color: #0069d9; /* Lighter shade of blue on hover */
+        background-color: #1677e3; /* Lighter shade of blue on hover */
+    }
+
+    .btn-success:focus, .btn-success:active {
+        background-color: #478CCF; /* Ensure the background color stays blue */
+        outline: none; /* Remove the default outline */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Maintain shadow effect */
     }
 
     .custom-button {
@@ -69,7 +75,7 @@
 
     .alert {
         padding: 5px 10px;
-        background-color: #7ed957;
+        background-color: #4BB543;
         color: white;
         margin-bottom: 15px;
         line-height: 1.5;
@@ -136,7 +142,7 @@
                 </div>
                 <div class="result-box-member">
                     <ul>
-                        <li  th:each="cr : ${memberCriteriaList}"
+                        <li  th:each="cr : ${membershipCriteriaList}"
                              th:data-value="${cr.id}"
                              th:text="${cr.name}"></li>
                     </ul>
@@ -148,7 +154,7 @@
             <button type="submit" class="btn btn-success">Submit</button>
         </form>
         <br/>
-        <form th:method="post" th:action="@{'/Criteria/NO/work'}">
+        <form th:method="post" th:action="@{'/Criteria/NO/workTitle'}">
             <label class="bold-label" for="input-box-work">Критериуми за учебници / дела</label><br/>
             <div class="search-box small-search-box">
                 <div class="search-row">

@@ -134,7 +134,7 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="item : ${mentorCriteriaList}">
+        <tr th:each="item : ${mentorshipCriteriaList}">
             <td class="criteria-column" th:text="${item.getCriteria().getName()}"></td>
             <td class="criteria-column" th:if="${noCriteriaId != item.getId()}" ><span th:text="${item.getStudentsForMentorship()}"></span></td>
             <form  name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
