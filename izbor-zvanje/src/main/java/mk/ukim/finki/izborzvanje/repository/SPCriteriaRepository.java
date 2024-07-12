@@ -1,15 +1,12 @@
 package mk.ukim.finki.izborzvanje.repository;
 
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
-import mk.ukim.finki.izborzvanje.model.SpCriteriaDto;
 import mk.ukim.finki.izborzvanje.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 
 public interface SPCriteriaRepository extends JpaRepository<SPCriteria, Long> {
     List<SPCriteria> findByCriteriaIdAndUser(Long id, User user);

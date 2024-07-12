@@ -92,8 +92,8 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
-    public List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId) {
-        List<NOCriteriaDto> dtos = new ArrayList<>();
+    public List<CriteriaDto> calculateCriteriaPointsByUser(String userId) {
+        List<CriteriaDto> dtos = new ArrayList<>();
 
         List<Object[]> noCriteriaFromUser = new ArrayList<>();
         noCriteriaFromUser.addAll(noCriteriaRepository.calculateCycleOfStudiesPoints(userId));
@@ -106,7 +106,7 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
             Object[] o = noCriteriaFromUser.get(i);
             Double points = (Double) o[1];
             String formattedPoints = String.format("%.2f", points);
-            NOCriteriaDto dto = new NOCriteriaDto(i + 1, (String) o[0], Double.parseDouble(formattedPoints));  // Adjust index starting from 1
+            CriteriaDto dto = new CriteriaDto((String) o[0], Double.parseDouble(formattedPoints), false);  // Adjust index starting from 1
             dtos.add(dto);
         }
 

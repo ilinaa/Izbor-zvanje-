@@ -28,8 +28,8 @@
                     <th scope="col">Поени</th>
                 </thead>
                 <tbody>
-                <tr th:each="criteria: ${noCriteriaListCycleOfStudies}">
-                    <td th:text="${criteria.index}"></td>
+                <tr th:each="criteria,i: ${noCriteriaListCycleOfStudies}">
+                    <td th:text="${i.index + 1}"></td>
                     <td  th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
@@ -49,8 +49,9 @@
                 </thead>
 
                 <tbody>
-                <tr th:each="criteria : ${spCriteriaListFalse}">
-                    <td th:text="${criteria.index}"></td>
+
+                <tr th:each="criteria,i : ${spCriteriaListFalse}">
+                    <td th:text="${i.index + 1}"></td>
                     <td  th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
@@ -59,8 +60,8 @@
 
             <p>Дејности од поширок интерес</p>
             <table class="table">
-                <tr th:each="criteria : ${spCriteriaListTrue}">
-                    <td th:text="${criteria.index}"></td>
+                <tr th:each="criteria,i : ${spCriteriaListTrue}">
+                    <td th:text="${i.index+1}"></td>
                     <td  th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
