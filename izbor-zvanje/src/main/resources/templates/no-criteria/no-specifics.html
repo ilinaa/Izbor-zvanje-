@@ -32,13 +32,27 @@
 
 <br/>
 <form th:method="post" th:action="@{'/Criteria/NO/membership'}">
-    <label for="form-select-role">Select Your Role</label><br/>
-    <select id="form-select-role" name="criteriaId" class="form-select" aria-label="Default select example">
-        <option th:each="cr : ${memberCriteriaList}"
-                th:value="${cr.id}"
-                th:text="${cr.name}">
-        </option>
-    </select>
+    <label for="selected-id-member">Select Your Role</label><br/>
+<!--    <select id="form-select-role" name="criteriaId" class="form-select" aria-label="Default select example">-->
+<!--        <option th:each="cr : ${memberCriteriaList}"-->
+<!--                th:value="${cr.id}"-->
+<!--                th:text="${cr.name}">-->
+<!--        </option>-->
+<!--    </select>-->
+    <div class="search-box">
+        <div class="search-row">
+            <input class="search-input" type="text" id="input-box-member" placeholder="Search" autocomplete="off">
+            <input type="hidden" id="selected-id-member" name="criteriaId">
+            <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="result-box-member">
+            <ul>
+                <li  th:each="cr : ${memberCriteriaList}"
+                     th:data-value="${cr.id}"
+                     th:text="${cr.name}"></li>
+            </ul>
+        </div>
+    </div>
     <br/>
     <label for="form-select-role">Број на студенти: </label>
     <input type="text" name="numberOfStudentsForMentorship" class="form-text-input" id="numberOfStudentsForMentorship">
@@ -47,15 +61,115 @@
 <br/>
 <form th:method="post" th:action="@{'/Criteria/NO/work'}">
     <label for="form-select-work">Select Your Work</label><br/>
-    <select id="form-select-work" name="criteriaId" class="form-select" aria-label="Default select example">
-        <option th:each="cr : ${workCriteriaList}"
-                th:value="${cr.id}"
-                th:text="${cr.name}">
-        </option>
-    </select>
+<!--    <select id="form-select-work" name="criteriaId" class="form-select" aria-label="Default select example">-->
+<!--        <option th:each="cr : ${workCriteriaList}"-->
+<!--                th:value="${cr.id}"-->
+<!--                th:text="${cr.name}">-->
+<!--        </option>-->
+<!--    </select>-->
+    <div class="search-box">
+        <div class="search-row">
+            <input class="search-input" type="text" id="input-box-work" placeholder="Search" autocomplete="off">
+            <input type="hidden" id="selected-id-work" name="criteriaId">
+            <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="result-box-work">
+            <ul>
+                <li   th:each="cr : ${workCriteriaList}"
+                      th:data-value="${cr.id}"
+                      th:text="${cr.name}"></li>
+            </ul>
+        </div>
+    </div>
     <br/>
     <label for="form-select-role">Наслов: </label>
     <input type="text" name="titleOfWork" class="form-text-input" id="titleOfWork">
     <button type="submit" class="btn btn-success">Submit</button>
 </form>
 <br/>
+<script>
+    //Script for Work Search Bar
+    document.addEventListener("DOMContentLoaded", function () {
+        const resultBoxWork = document.querySelector(".result-box-work");
+        const inputBoxWork = document.getElementById("input-box-work");
+        const listItemsWork = document.querySelectorAll(".result-box-work ul li");
+        const selectedIdInputWork = document.getElementById("selected-id-work");
+
+        inputBoxWork.addEventListener("click", function () {
+            console.log("Input box clicked");
+                resultBoxWork.style.display = "block";
+        });
+
+        inputBoxWork.addEventListener("input", function () {
+            let input = inputBoxWork.value.toLowerCase();
+            console.log("Input value:", input);
+            listItemsWork.forEach(function (item) {
+                if (item.textContent.toLowerCase().includes(input)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+
+        listItemsWork.forEach(function (item) {
+            item.addEventListener("click", function () {
+                console.log("Item clicked:", item.textContent);
+                selectedIdInputWork.value = item.getAttribute("data-value");
+                console.log("this is selected id input member: " + selectedIdInputWork.value )
+                inputBoxWork.value = item.textContent;
+                resultBoxWork.style.display = "none";
+
+                //  searchForm.submit();
+            });
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".search-box")) {
+                resultBoxWork.style.display = "none";
+            }
+        });
+    });
+    //Script for Membership Search Bar
+    document.addEventListener("DOMContentLoaded", function () {
+        const resultBoxMember = document.querySelector(".result-box-member");
+        const inputBoxMember = document.getElementById("input-box-member");
+        const listItemsMember = document.querySelectorAll(".result-box-member ul li");
+        const selectedIdInputMember = document.getElementById("selected-id-member");
+
+        inputBoxMember.addEventListener("click", function () {
+            console.log("Input box clicked");
+            resultBoxMember.style.display = "block";
+        });
+
+        inputBoxMember.addEventListener("input", function () {
+            let input = inputBoxMember.value.toLowerCase();
+            console.log("Input value:", input);
+            listItemsMember.forEach(function (item) {
+                if (item.textContent.toLowerCase().includes(input)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+
+        listItemsMember.forEach(function (item) {
+            item.addEventListener("click", function () {
+                console.log("Item clicked:", item.textContent);
+                selectedIdInputMember.value = item.getAttribute("data-value");
+                console.log("this is selected id input member: " + selectedIdInputMember.value )
+                inputBoxMember.value = item.textContent;
+                resultBoxMember.style.display = "none";
+
+                //  searchForm.submit();
+            });
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".search-box")) {
+                resultBoxMember.style.display = "none";
+            }
+        });
+    });
+</script>
