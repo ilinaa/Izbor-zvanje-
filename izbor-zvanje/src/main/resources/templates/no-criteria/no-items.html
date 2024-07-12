@@ -113,15 +113,16 @@
         <tbody>
         <tr th:each="item : ${mentorCriteriaList}">
             <td class="criteria-column" th:text="${item.getCriteria().getName()}"></td>
-            <td class="students-column">
-                <form name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
-                      th:action="@{'/Criteria/NO/editItem/' + ${item.getCriteria().getId()} + '/' + ${noCriteriaId}}">
+            <td class="criteria-column" th:if="${noCriteriaId != item.getId()}" ><span th:text="${item.getStudentsForMentorship()}"></span></td>
+            <form  name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
+                   th:action="@{'/Criteria/NO/editItem/' + ${item.getCriteria().getId()} + '/' + ${noCriteriaId}}"> <td class="students-column" th:if="${noCriteriaId == item.getId()}">
+
                     <input type="number" name="studentsForMentorship" th:value="${item.getStudentsForMentorship()}">
-                    <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary">
+                   </td>
+                <td class="action-column" th:if="${noCriteriaId == item.getId()}"> <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
                 </form>
-                <span th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudentsForMentorship()}"></span>
-            </td>
-            <td class="action-column">
+
+            <td th:if="${noCriteriaId != item.getId()}"  class="action-column">
                 <div class="action-container">
                     <a th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
                         <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
@@ -150,15 +151,15 @@
         <tbody>
         <tr th:each="item : ${workCriteriaList}">
             <td class="criteria-column" th:text="${item.getCriteria().getName()}"></td>
-            <td class="work-title-column">
-                <form name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
+            <td th:if="${noCriteriaId != item.getId()}" > <span th:text="${item.getNameOfWorkTitle()}"></span></td>
+                <form name="edit-form-no" th:method="POST"
                       th:action="@{'/Criteria/NO/editItem/' + ${item.getCriteria().getId()} + '/' + ${noCriteriaId}}">
-                    <input type="text" name="nameOfWorkTitle" th:value="${item.getNameOfWorkTitle()}">
-                    <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary">
-                </form>
-                <span th:if="${noCriteriaId != item.getId()}" th:text="${item.getNameOfWorkTitle()}"></span>
-            </td>
-            <td class="action-column">
+            <td class="work-title-column" th:if="${noCriteriaId == item.getId()}" ><input type="text" name="nameOfWorkTitle" th:value="${item.getNameOfWorkTitle()}"></td>
+                    <td th:if="${noCriteriaId == item.getId()}" ><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+            </form>
+
+
+            <td th:if="${noCriteriaId != item.getId()} " class="action-column">
                 <div class="action-container">
                     <a th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
                         <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
