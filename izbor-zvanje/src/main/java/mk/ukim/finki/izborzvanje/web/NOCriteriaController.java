@@ -11,6 +11,7 @@ import mk.ukim.finki.izborzvanje.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Arrays;
 import java.util.List;
@@ -151,10 +152,11 @@ public class NOCriteriaController {
         noCriteriaService.createWorkNOCriteria(criteria, user, titleOfWork);
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
-    @PostMapping("/nastava")
+    @PostMapping("/teaching")
     public String saveCriteria(HttpServletRequest req,
                                @RequestParam(name = "role", required = false) String role,
-                               @RequestParam(name = "type", required = false) String type) {
+                               @RequestParam(name = "type", required = false) String type,
+                               RedirectAttributes redirectAttributes) {
         String username = req.getRemoteUser();
         User user = userService.findById(username);
 
@@ -170,6 +172,10 @@ public class NOCriteriaController {
         else if ("exercises".equals(type)){
             noCriteriaService.createTeachingNOCriteria(criteriaService.findById(8L),user);
         }
+        if (role!=null || type !=null){
+            redirectAttributes.addFlashAttribute("successMessage", "Успешно внесена ставка!");
+        }
+
 
         return "redirect:/Criteria/NO"; // redirect to a success page or any other page
     }
