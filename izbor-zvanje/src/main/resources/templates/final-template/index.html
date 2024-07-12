@@ -28,7 +28,7 @@
                     <th scope="col">Поени</th>
                 </thead>
                 <tbody>
-                <tr th:each="criteria,i: ${noCriteriaListCycleOfStudies}">
+                <tr th:each="criteria,i: ${noCriteriaList}">
                     <td th:text="${i.index + 1}"></td>
                     <td  th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
@@ -36,6 +36,24 @@
                 </tbody>
             </table>
             <div class="float-end display-6" th:text="${noPoints}"></div>
+        </div>
+        <div id="ni">
+            <p class="display-5">НАУЧНОИСТРАЖУВАЧКА ДЕЈНОСТ</p>
+            <table class="table">
+                <thead>
+                <th scope="col">Ред. број</th>
+                <th scope="col">Назив на активноста:</th>
+                <th scope="col">Поени</th>
+                </thead>
+                <tbody>
+                <tr th:each="criteria,i: ${niCriteriaList}">
+                    <td th:text="${i.index + 1}"></td>
+                    <td  th:text="${criteria.name}"></td>
+                    <td th:text="${criteria.points}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="float-end display-6" th:text="${niPoints}"></div>
         </div>
         <div id="sp">
             <p class="display-5">СТРУЧНО-ПРИМЕНУВАЧКА ДЕЈНОСТ</p>

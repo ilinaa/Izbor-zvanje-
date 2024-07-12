@@ -13,7 +13,7 @@ public interface MentoringRepository extends JpaRepository<Mentoring,Long> {
     @Query(value = "SELECT c.name AS name, COUNT(*) * c.points AS points " +
             "FROM mentoring m " +
             "JOIN Criteria c ON m.nicriteria_id = c.id " +
-            "WHERE m.user_id = :userId " +
+            "WHERE m.user_id = :userId AND c.id BETWEEN 31 AND 39 " +
             "GROUP BY m.user_id, c.name, c.points",
             nativeQuery = true)
     List<Object[]> calculateCriteriaPointsByUser(@Param("userId") String userId);
