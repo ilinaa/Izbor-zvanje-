@@ -27,5 +27,7 @@ public interface NOCriteriaService {
 
     List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);
 
+    // Queries
     List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId);
+    List<NOCriteriaDto> calculateBasicPoints(String userId);
 }

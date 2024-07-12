@@ -50,8 +50,8 @@ public class FinalTemplateController {
         model.addAttribute("noCriteriaListCycleOfStudies", noCriteriaListCycleOfStudies);
         model.addAttribute("spCriteriaListFalse", spCriteriaListFalse);
         model.addAttribute("spCriteriaListTrue", spCriteriaListTrue);
-        model.addAttribute("spPoints", spPoints);
-        model.addAttribute("noPoints", noPoints);
+        model.addAttribute("spPoints", Math.round(spPoints* 100.0) / 100.0);
+        model.addAttribute("noPoints", Math.round(noPoints* 100.0) / 100.0);
 
         return "final-template/index";
     }

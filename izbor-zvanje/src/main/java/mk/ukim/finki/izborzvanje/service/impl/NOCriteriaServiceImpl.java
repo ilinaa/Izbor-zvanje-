@@ -94,4 +94,17 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
         }
         return dtos;
     }
+
+    public List<NOCriteriaDto> calculateBasicPoints(String userId) {
+        List<NOCriteriaDto> dtos = new ArrayList<>();
+        int i = noCriteriaRepository.calculateBasicPoints(userId).size();
+        for (Object[] o : this.noCriteriaRepository.calculateCycleOfStudiesPoints(userId)) {
+            NOCriteriaDto dto = new NOCriteriaDto(i,(String) o[0], (Double) o[1]);
+            i--;
+            dtos.add(dto);
+        }
+        return dtos;
+    }
+
+
 }
