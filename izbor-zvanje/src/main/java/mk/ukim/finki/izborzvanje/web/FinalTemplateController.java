@@ -58,6 +58,7 @@ public class FinalTemplateController {
         model.addAttribute("noPoints", Math.round(noPoints* 100.0) / 100.0);
         model.addAttribute("niPoints", Math.round(niPoints* 100.0) / 100.0);
         model.addAttribute("spPoints", Math.round(spPoints* 100.0) / 100.0);
+        model.addAttribute("totalPoints", Math.round((noPoints+niPoints+spPoints)* 100.0) / 100.0);
 
         return "final-template/index";
     }
