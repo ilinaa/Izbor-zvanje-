@@ -28,6 +28,7 @@ public interface NOCriteriaRepository extends JpaRepository<NOCriteria, Long> {
                     "      FROM nocriteria no JOIN criteria c ON no.criteria_id = c.id\n" +
                     "      WHERE c.id IN (4,5,6,7,8,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30)" +
                     "       GROUP BY no.user_id, c.name, c.points)\n" +
+                    "WHERE cuser = :userId " +
                     "GROUP BY cname\n",
             nativeQuery = true)
     List<Object[]> calculateTeachingPoints(@Param("userId") String userId);
@@ -38,6 +39,7 @@ public interface NOCriteriaRepository extends JpaRepository<NOCriteria, Long> {
                     "      FROM nocriteria no JOIN criteria c ON no.criteria_id = c.id\n" +
                     "      WHERE c.id IN (10,11,12,13,14,15)" +
                     "       GROUP BY no.user_id, c.name, c.points, no.students_for_mentorship)\n" +
+                    "WHERE cuser = :userId " +
                     "GROUP BY cname\n",
             nativeQuery = true)
     List<Object[]> calculateMentoringPoints(@Param("userId") String userId);
