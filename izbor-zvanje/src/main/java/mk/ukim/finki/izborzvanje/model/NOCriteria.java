@@ -30,7 +30,6 @@ public class NOCriteria {
     private int numberOfClasses;
     private int students;
     private int consultations;//will be calculated with query, no.Students*0.002
-    private int points;//also query
     private int studentsForMentorship;
     private String nameOfWorkTitle; // delo
     private String nameOfSubject;

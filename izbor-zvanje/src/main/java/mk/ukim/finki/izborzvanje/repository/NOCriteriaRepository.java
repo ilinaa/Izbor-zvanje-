@@ -10,6 +10,7 @@ import java.util.List;
 
 public interface NOCriteriaRepository extends JpaRepository<NOCriteria, Long> {
     List<NOCriteria> findByCriteria_IdAndUser(Long id, User user);
+    List<NOCriteria> findByUser(User user);
 
     @Query(value =
             "SELECT cname , SUM(points)\n" +

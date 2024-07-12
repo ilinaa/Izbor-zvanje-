@@ -12,7 +12,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/Criteria/NO")
@@ -30,19 +32,16 @@ public class NOCriteriaController {
         this.subjectService = subjectService;
     }
 
-
     @GetMapping()
     public String showNOCriteria(HttpServletRequest req,
                                  @RequestParam(required = false) Long criteriaId,
                                  @RequestParam(required = false) Long noCriteriaId,
                                  Model model) {
         List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
-        model.addAttribute("noCriteriaId", noCriteriaId);
         List<Criteria> memberCriteriaList = null;
         List<Criteria> teachingCriteriaList = null;
         List<Criteria> workCriteriaList = null;
         List<Subject> subjectList = subjectService.getAllSubjects();
-
 
         // Limit the criteria list to the first three elements
         if (criteriaList.size() > 3) {
@@ -74,14 +73,12 @@ public class NOCriteriaController {
         } else {
             model.addAttribute("showDetails", false);
         }
+        model.addAttribute("noCriteriaId", noCriteriaId);
         model.addAttribute("criteriaList", teachingCriteriaList);
         model.addAttribute("field", "NO");
         model.addAttribute("memberCriteriaList", memberCriteriaList);
         model.addAttribute("workCriteriaList", workCriteriaList);
         model.addAttribute("specifics", "/no-criteria/no-specifics.html");
-
-
-
 
         return "criteria";
     }
@@ -125,6 +122,13 @@ public class NOCriteriaController {
 
         noCriteriaService.delete(noCriteriaId);
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+    }
+    @PostMapping("/deleteItem/{criteriaId}/{noCriteriaId}")
+    public String deleteItemCriteria(@PathVariable Long criteriaId,
+            @PathVariable Long noCriteriaId){
+
+        noCriteriaService.delete(noCriteriaId);
+        return "redirect:/Criteria/NO/items";
     }
 
     @PostMapping("/membership")
@@ -170,5 +174,57 @@ public class NOCriteriaController {
         return "redirect:/Criteria/NO"; // redirect to a success page or any other page
     }
 
+    @GetMapping("/items")
+    public String showItems(HttpServletRequest req,
+                            @RequestParam(required = false) Long noCriteriaId,
+                            Model model){
 
+        List<NOCriteria> mentorCriteriaList = null;
+        List<NOCriteria> teachingCriteriaList = null;
+        List<NOCriteria> workCriteriaList = null;
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+        List<NOCriteria> noCriteriaList = noCriteriaService.findByUser(user);
+        if (noCriteriaId!=null){
+            model.addAttribute("noCriteriaId", noCriteriaId);
+        }
+
+        List<Long> validIds = Arrays.asList(4L, 5L, 7L, 8L);
+        List<Long> validMentorIds = Arrays.asList(10L, 11L, 12L, 13L, 14L, 15L);
+        List<Long> validWorkTitleIds = Arrays.asList(16L, 17L, 18L, 19L, 20L, 21L, 22L, 23L, 24L, 25L, 26L, 27L, 28L, 29L, 30L);
+
+        teachingCriteriaList = noCriteriaList.stream()
+                .filter(noCriteria -> validIds.contains(noCriteria.getCriteria().getId()))
+                .toList();
+        model.addAttribute("teachingCriteriaList", teachingCriteriaList);
+        mentorCriteriaList = noCriteriaList.stream()
+                .filter(noCriteria -> validMentorIds.contains(noCriteria.getCriteria().getId()))
+                .toList();
+        model.addAttribute("mentorCriteriaList", mentorCriteriaList);
+        workCriteriaList = noCriteriaList.stream()
+                .filter(noCriteria -> validWorkTitleIds.contains(noCriteria.getCriteria().getId()))
+                .toList();
+        model.addAttribute("workCriteriaList", workCriteriaList);
+
+
+        if (!noCriteriaList.isEmpty()) {
+            model.addAttribute("noCriteriaList", noCriteriaList);
+        }
+
+        return "/no-criteria/no-items";
+    }
+
+    @PostMapping("/editItem/{criteriaId}/{noCriteriaId}")
+    public String editCriteria(@PathVariable Long criteriaId,
+                               @PathVariable Long noCriteriaId,
+                               @RequestParam(required = false) Integer studentsForMentorship,
+                               @RequestParam(required = false) String nameOfWorkTitle){
+
+        if(nameOfWorkTitle!=null){
+            noCriteriaService.edit(noCriteriaId, nameOfWorkTitle);
+        }else if(studentsForMentorship != null){
+            noCriteriaService.edit(noCriteriaId, studentsForMentorship);
+        }
+        return "redirect:/Criteria/NO/items";
+    }
 }
