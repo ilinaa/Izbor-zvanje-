@@ -1,62 +1,83 @@
-//package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
-//
-//import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
-//import mk.ukim.finki.izborzvanje.repository.NI.ProjectsRepository;
-//import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
-//import org.springframework.stereotype.Service;
-//
-//import java.util.List;
-//
-//@Service
-//public class ProjectsServiceImpl implements ProjectsService {
-//
-//
-//    private final ProjectsRepository projectsRepository;
-//
-//    public ProjectsServiceImpl(ProjectsRepository projectsRepository) {
-//        this.projectsRepository = projectsRepository;
-//    }
-//
-//    @Override
-//    public List<Projects> listAllProjects() {
-//
-//        return projectsRepository.findAll();
-//    }
-//
-//    @Override
-//    public List<Projects> findByCriteriaId(Long criteriaId) {
-//        return projectsRepository.findByNIcriteria_Id(criteriaId);
-//    }
-//
-//
-//    @Override
-//    public Projects createProject(String title, String fundedBy, NICriteria NIcriteria,
-//                                  int yearStart, int yearEnd) {
-//        return this.projectsRepository.save(new Projects(
-//                title,
-//                fundedBy,
-//                NIcriteria,
-//                yearStart,
-//                yearEnd
-//        ));
-//    }
-//
-//    @Override
-//    public Projects findById(Long id) {
-//        return projectsRepository.findById(id).orElseThrow(RuntimeException:: new);
-//    }
-//
-//    @Override
-//    public Projects delete(Long id) {
-//        Projects projects = projectsRepository.findById(id).orElseThrow(RuntimeException::new);
-//        this.projectsRepository.delete(projects);
-//        return projects;
-//    }
-//
-//
+package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
+
+import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
+import mk.ukim.finki.izborzvanje.model.SPCriteria;
+import mk.ukim.finki.izborzvanje.model.User;
+import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
+import mk.ukim.finki.izborzvanje.repository.NI.ProjectsRepository;
+import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ProjectsServiceImpl implements ProjectsService {
+
+
+    private final ProjectsRepository projectsRepository;
+    private  final CriteriaRepository criteriaRepository;
+
+    public ProjectsServiceImpl(ProjectsRepository projectsRepository, CriteriaRepository criteriaRepository) {
+        this.projectsRepository = projectsRepository;
+        this.criteriaRepository = criteriaRepository;
+    }
+
+    @Override
+    public List<Projects> listAllProjects() {
+
+        return projectsRepository.findAll();
+    }
+
+    @Override
+    public List<Projects> findByCriteriaIdAndUser(Long criteriaId, User user) {
+        return this.projectsRepository.findByNIcriteriaAndUser(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new),user);
+    }
+
+
+    @Override
+    public Projects create(String title, String fundedBy, Criteria NIcriteria, int yearStart, int yearEnd, User user) {
+        return this.projectsRepository.save(new Projects(title,fundedBy,NIcriteria,yearStart,yearEnd,user));
+    }
+
+
+    @Override
+    public Projects findById(Long id) {
+        return projectsRepository.findById(id).orElseThrow(RuntimeException:: new);
+    }
+
+    @Override
+    public Projects delete(Long id) {
+        Projects projects = projectsRepository.findById(id).orElseThrow(RuntimeException::new);
+        this.projectsRepository.delete(projects);
+        return projects;
+    }
+
+    @Override
+    public Optional<Projects> edit(Long id, String title, String fundedBy, int yearStart, int yearEnd) {
+        Projects projects = projectsRepository.findById(id).orElseThrow(RuntimeException::new);
+        projects.setTitle(title);
+        projects.setFundedBy(fundedBy);
+        projects.setYearStart(yearStart);
+        projects.setYearEnd(yearEnd);
+        return Optional.of(projectsRepository.save(projects));
+    }
+
+    @Override
+    public Criteria findCriteriaID(Long id) {
+        return this.criteriaRepository.findById(id).orElseThrow(RuntimeException::new);
+    }
+
+    @Override
+    public List<Projects> findByCriteriaId(Long criteriaId) {
+        return this.projectsRepository.findByNIcriteria(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new));
+    }
+
+
 //    @Override
 //    public Projects saveProject(Projects project) {
 //        return projectsRepository.save(project);
 //    }
-//}
-//
+}
+
