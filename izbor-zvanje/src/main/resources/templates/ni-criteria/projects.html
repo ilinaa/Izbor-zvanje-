@@ -31,7 +31,7 @@
             </tr>
 
             <tr th:each="item : ${projects}">
-                <form name="ni-edit-form-projects" th:if="${criteria.id == item.NIcriteria.criteria.id}"  th:method="post"
+                <form name="ni-edit-form-projects" th:if="${criteria.id == item.NIcriteria.id}"  th:method="post"
                       th:action="@{'/Criteria/NI/edit/projects/' + ${criteria.id} + '/' + ${item.id}}">
                     <td><input type="text" name="Title" th:value="${item.Title}"></td>
                     <td><input type="text" name="fundedBy" th:value="${item.fundedBy}"></td>
@@ -41,23 +41,21 @@
                 </form>
 
 
-                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.Title}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.fundedBy}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.yearStart}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.yearEnd}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.criteria.id}">
-                    <a class="btn btn-outline-secondary"
-                       th:href="@{'/Criteria/NI(niCriteriaId=' + ${item.id} + ',criteriaId=' + ${criteria.id} + ')'}">Edit</a>
-                </td>
-
-                    <a class="btn btn-outline-secondary"
-                            th:href="@{/Criteria/NI(niCriteriaId=${item.id}, criteriaId=${criteria.id})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
-                    <form th:action="@{'/Criteria/NI/delete/projects/' + ${criteria.id} + '/' + ${item.id}}" th:method="POST" style="display: inline;">
-                        <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
-                            DELETE
-                            <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
-                        </button>
-                    </form>
+                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.Title}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.fundedBy}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.yearStart}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.yearEnd}"></td>
+                <td>
+                <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary">
+                <a th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
+                    <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i>
+                </a>
+                <form th:action="@{'/Criteria/NI/delete/projects/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="post" style="display: inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
+                        <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
+                    </button>
+                </form>
                 </td>
             </tr>
             </tbody>
