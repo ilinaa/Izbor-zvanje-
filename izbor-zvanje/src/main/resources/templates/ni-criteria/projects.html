@@ -1,0 +1,66 @@
+<div th:fragment="fragment">
+    <h1>Детали за проекти</h1>
+
+    <!-- Display success message -->
+    <div th:if="${message}" class="alert alert-success" role="alert">
+        <span th:text="${message}"></span>
+    </div>
+
+    <div th:if="${projects != null}">
+        <table class="table" id="tbl">
+            <thead>
+            <tr>
+
+                <th scope="col">Наслов</th>
+                <th scope="col">Финансирано од:</th>
+                <th scope="col">Почеток</th>
+                <th scope="col">Крај</th>
+
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <form name="ni-add-form-projects" th:method="post" th:action="@{'/Criteria/NI/projects/' + ${criteria.id}}">
+                    <td><input type="text" id="Title" name="Title"></td>
+                    <td><input type="text" id="fundedBy" name="fundedBy"></td>
+                    <td><input type="text" id="yearStart" name="yearStart"></td>
+                    <td><input type="text" id="yearEnd" name="yearEnd"></td>
+                    <td><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
+                </form>
+            </tr>
+
+            <tr th:each="item : ${projects}">
+                <form name="ni-edit-form-projects" th:if="${criteria.id == item.NIcriteria.criteria.id}"  th:method="post"
+                      th:action="@{'/Criteria/NI/edit/projects/' + ${criteria.id} + '/' + ${item.id}}">
+                    <td><input type="text" name="Title" th:value="${item.Title}"></td>
+                    <td><input type="text" name="fundedBy" th:value="${item.fundedBy}"></td>
+                    <td><input type="text" name="yearStart" th:value="${item.yearStart}"></td>
+                    <td><input type="text" name="yearEnd" th:value="${item.yearEnd}"></td>
+                    <td><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+                </form>
+
+
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.Title}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.fundedBy}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.yearStart}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}" th:text="${item.yearEnd}"></td>
+                <td th:if="${criteria.id != item.NIcriteria.criteria.id}">
+                    <a class="btn btn-outline-secondary"
+                       th:href="@{'/Criteria/NI(niCriteriaId=' + ${item.id} + ',criteriaId=' + ${criteria.id} + ')'}">Edit</a>
+                </td>
+
+                    <a class="btn btn-outline-secondary"
+                            th:href="@{/Criteria/NI(niCriteriaId=${item.id}, criteriaId=${criteria.id})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
+                    <form th:action="@{'/Criteria/NI/delete/projects/' + ${criteria.id} + '/' + ${item.id}}" th:method="POST" style="display: inline;">
+                        <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
+                            DELETE
+                            <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

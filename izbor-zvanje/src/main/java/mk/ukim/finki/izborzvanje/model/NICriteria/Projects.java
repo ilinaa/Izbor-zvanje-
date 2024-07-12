@@ -3,7 +3,10 @@ package mk.ukim.finki.izborzvanje.model.NICriteria;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
+import mk.ukim.finki.izborzvanje.model.User;
+import org.bouncycastle.asn1.pkcs.CertificationRequestInfo;
 
 @Entity
 @Data
@@ -18,22 +21,24 @@ public class Projects {
     private String fundedBy;
 
     @ManyToOne
-    private NICriteria NIcriteria;
-
-    @Enumerated(EnumType.STRING)
-    private TypeOfWork TypeOfWork;
+    private Criteria NIcriteria;
 
     private int yearStart;
 
     private int yearEnd;
 
-    public Projects(String title, String fundedBy, NICriteria NIcriteria,
-                    TypeOfWork typeOfWork, int yearStart, int yearEnd) {
+    @ManyToOne
+    private User user;
+
+    public Projects(String title, String fundedBy, Criteria NIcriteria,
+                    int yearStart, int yearEnd,User user) {
         Title = title;
         this.fundedBy = fundedBy;
         this.NIcriteria = NIcriteria;
-        TypeOfWork = typeOfWork;
+        this.user = user;
         this.yearStart = yearStart;
         this.yearEnd = yearEnd;
     }
+
+
 }
