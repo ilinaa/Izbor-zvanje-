@@ -1,17 +1,14 @@
 package mk.ukim.finki.izborzvanje.service;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.NOCriteria;
 
-import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
 
-import mk.ukim.finki.izborzvanje.model.NOCriteriaDto;
 import mk.ukim.finki.izborzvanje.model.User;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
 
 
 public interface NOCriteriaService {
@@ -24,10 +21,13 @@ public interface NOCriteriaService {
     NOCriteria createTeachingNOCriteria(Criteria criteria, User user);
 
     NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students);
+    NOCriteria edit(Long criteriaId, int studentsForMentorship);
+    NOCriteria edit(Long criteriaId, String nameOfWorkTitle);
     NOCriteria delete(Long criteriaId);
 
     List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);
+    List<NOCriteria> findByUser (User user);
 
-    List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId);
-
+    // Queries
+    List<CriteriaDto> calculateCriteriaPointsByUser(String userId);
 }

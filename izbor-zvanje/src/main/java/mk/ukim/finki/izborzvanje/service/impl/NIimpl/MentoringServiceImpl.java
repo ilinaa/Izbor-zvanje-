@@ -1,13 +1,20 @@
 package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
+
 import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.Student;
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
+
+import mk.ukim.finki.izborzvanje.model.CriteriaDto;
+import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
+import mk.ukim.finki.izborzvanje.model.Student;
+
 import mk.ukim.finki.izborzvanje.repository.NI.MentoringRepository;
 import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import org.springframework.stereotype.Service;
+
 
 import java.util.List;
 import java.util.Optional;
@@ -21,6 +28,7 @@ public class MentoringServiceImpl implements MentoringService {
         this.mentoringRepository = mentoringRepository;
         this.criteriaRepository = criteriaRepository;
     }
+
 
     @Override
     public List<Mentoring> findAll() {
@@ -39,6 +47,7 @@ public class MentoringServiceImpl implements MentoringService {
     }
 
     @Override
+
     public List<Mentoring> findByCriteriaIdAndUser(Long criteriaId, User user) {
         return this.mentoringRepository.findByNIcriteriaAndUser(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new),user);
     }
@@ -50,7 +59,8 @@ public class MentoringServiceImpl implements MentoringService {
         mentoring.setStudent(student);
         this.mentoringRepository.save(mentoring);
         return Optional.of(mentoring);
-    }
+
+
 
     @Override
     public Mentoring delete(Long id) {
@@ -58,7 +68,6 @@ public class MentoringServiceImpl implements MentoringService {
         this.mentoringRepository.delete(mentoring);
         return mentoring;
     }
-
     @Override
     public Criteria findCriteriaID(Long id) {
         return this.criteriaRepository.findById(id).orElseThrow(RuntimeException::new);
@@ -68,4 +77,17 @@ public class MentoringServiceImpl implements MentoringService {
     public List<Mentoring> findByCriteriaId(Long criteriaId) {
         return this.mentoringRepository.findByNIcriteria(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new));
     }
+=======
+    public List<CriteriaDto> calculateCriteriaPointsByUser(String userId) {
+        List<CriteriaDto> dtos = new ArrayList<>();
+        int i = 1;
+        for (Object[] o : this.mentoringRepository.calculateCriteriaPointsByUser(userId)) {
+            CriteriaDto spCriteriaDto = new CriteriaDto((String) o[0], (Double) o[1], false);
+            i++;
+            dtos.add(spCriteriaDto);
+        }
+        return dtos;
+    }
+
+
 }
