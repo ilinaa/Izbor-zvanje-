@@ -21,6 +21,7 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
         this.noCriteriaRepository = noCriteriaRepository;
     }
 
+
     @Override
     public List<NOCriteria> listAllCriteria() {
         return noCriteriaRepository.findAll();
@@ -91,37 +92,27 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
-    public List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId) {
-        List<NOCriteriaDto> dtos = new ArrayList<>();
+    public List<CriteriaDto> calculateCriteriaPointsByUser(String userId) {
+        List<CriteriaDto> dtos = new ArrayList<>();
 
-        List<Object[]> cycleOfStudiesPoints = noCriteriaRepository.calculateCycleOfStudiesPoints(userId);
-        for (int i = 0; i < cycleOfStudiesPoints.size(); i++) {
-            Object[] o = cycleOfStudiesPoints.get(i);
+        List<Object[]> noCriteriaFromUser = new ArrayList<>();
+        noCriteriaFromUser.addAll(noCriteriaRepository.calculateCycleOfStudiesPoints(userId));
+        noCriteriaFromUser.addAll(noCriteriaRepository.calculateTeachingPoints(userId));
+        noCriteriaFromUser.addAll(noCriteriaRepository.calculateMentoringPoints(userId));
+
+        int length = noCriteriaFromUser.size();
+
+        for (int i = 0; i < length ; i++) {
+            Object[] o = noCriteriaFromUser.get(i);
             Double points = (Double) o[1];
             String formattedPoints = String.format("%.2f", points);
-            NOCriteriaDto dto = new NOCriteriaDto(i + 1, (String) o[0], Double.parseDouble(formattedPoints));  // Adjust index starting from 1
-            dtos.add(dto);
-        }
-
-        List<Object[]> teachingPoints = noCriteriaRepository.calculateTeachingPoints(userId);
-        for (int j = 0; j < teachingPoints.size(); j++) {
-            Object[] o = teachingPoints.get(j);
-            Double points = (Double) o[1];
-            String formattedPoints = String.format("%.2f", points);
-            NOCriteriaDto dto = new NOCriteriaDto(cycleOfStudiesPoints.size() + j + 1, (String) o[0], Double.parseDouble(formattedPoints));  // Adjust index starting from the next available number
-            dtos.add(dto);
-        }
-
-        List<Object[]> mentoringPoints = noCriteriaRepository.calculateMentoringPoints(userId);
-        for (int k = 0; k < mentoringPoints.size(); k++) {
-            Object[] o = mentoringPoints.get(k);
-            Double points = (Double) o[1];
-            String formattedPoints = String.format("%.2f", points);
-            NOCriteriaDto dto = new NOCriteriaDto(cycleOfStudiesPoints.size() + teachingPoints.size() + k + 1, (String) o[0], Double.parseDouble(formattedPoints));  // Adjust index starting from the next available number
+            CriteriaDto dto = new CriteriaDto((String) o[0], Double.parseDouble(formattedPoints), false);  // Adjust index starting from 1
             dtos.add(dto);
         }
 
         return dtos;
     }
+
+
 
 }
