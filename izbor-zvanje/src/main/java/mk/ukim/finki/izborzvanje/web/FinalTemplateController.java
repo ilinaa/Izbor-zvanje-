@@ -3,6 +3,7 @@ package mk.ukim.finki.izborzvanje.web;
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.User;
+import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
 import mk.ukim.finki.izborzvanje.service.SPCriteriaService;
 import mk.ukim.finki.izborzvanje.service.UserService;
@@ -18,12 +19,13 @@ import java.util.List;
 public class FinalTemplateController {
     private final SPCriteriaService spCriteriaService;
     private final NOCriteriaService noCriteriaService;
+    private final MentoringService mentoringService;
     private final UserService userService;
 
-    public FinalTemplateController(SPCriteriaService spCriteriaService, NOCriteriaService noCriteriaService, UserService userService) {
+    public FinalTemplateController(SPCriteriaService spCriteriaService, NOCriteriaService noCriteriaService, MentoringService mentoringService, UserService userService) {
         this.spCriteriaService = spCriteriaService;
         this.noCriteriaService = noCriteriaService;
-
+        this.mentoringService = mentoringService;
         this.userService = userService;
     }
 
@@ -33,9 +35,15 @@ public class FinalTemplateController {
         User user = userService.findById(username);
         double spPoints = 0, noPoints = 0, niPoints = 0;
 
-        List<CriteriaDto> noCriteriaListCycleOfStudies = noCriteriaService.calculateCriteriaPointsByUser(username); //.reversed();
-        noPoints = noCriteriaListCycleOfStudies.stream().mapToDouble(p -> p.points).sum();
+        // NO
+        List<CriteriaDto> noCriteriaList = noCriteriaService.calculateCriteriaPointsByUser(username); //.reversed();
+        noPoints = noCriteriaList.stream().mapToDouble(p -> p.points).sum();
 
+        // NI
+        List<CriteriaDto> niCriteriaList = mentoringService.calculateCriteriaPointsByUser(username);
+        niPoints = niCriteriaList.stream().mapToDouble(p -> p.points).sum();
+
+        // SP
         List<CriteriaDto> spCriteriaListFalse = spCriteriaService.calculateCriteriaPointsByUser(username)
                 .stream().filter(s -> !s.activitiesOfWiderInterest).toList();
 
@@ -43,11 +51,13 @@ public class FinalTemplateController {
                 .stream().filter(s -> s.activitiesOfWiderInterest).toList();
         spPoints = spCriteriaService.calculateCriteriaPointsByUser(username).stream().mapToDouble(p -> p.points).sum();
 
-        model.addAttribute("noCriteriaListCycleOfStudies", noCriteriaListCycleOfStudies);
+        model.addAttribute("noCriteriaList", noCriteriaList);
+        model.addAttribute("niCriteriaList", niCriteriaList);
         model.addAttribute("spCriteriaListFalse", spCriteriaListFalse);
         model.addAttribute("spCriteriaListTrue", spCriteriaListTrue);
-        model.addAttribute("spPoints", Math.round(spPoints* 100.0) / 100.0);
         model.addAttribute("noPoints", Math.round(noPoints* 100.0) / 100.0);
+        model.addAttribute("niPoints", Math.round(niPoints* 100.0) / 100.0);
+        model.addAttribute("spPoints", Math.round(spPoints* 100.0) / 100.0);
 
         return "final-template/index";
     }

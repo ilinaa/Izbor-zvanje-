@@ -65,8 +65,9 @@
     <div >
         <br/>
 
-
+        <div th:if="${specifics}">
             <div th:replace="~{${specifics}}"></div>
+        </div>
 
         <br/>
         <form th:method="get" th:action="@{'/Criteria/' + ${field}}" id="search-form">

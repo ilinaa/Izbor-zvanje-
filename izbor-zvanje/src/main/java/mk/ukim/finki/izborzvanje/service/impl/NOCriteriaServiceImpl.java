@@ -80,6 +80,20 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
+    public NOCriteria edit(Long criteriaId, int studentsForMentorship) {
+        NOCriteria criteria = this.findById(criteriaId);
+        criteria.setStudentsForMentorship(studentsForMentorship);
+        return noCriteriaRepository.save(criteria);
+    }
+
+    @Override
+    public NOCriteria edit(Long criteriaId, String nameOfWorkTitle) {
+        NOCriteria criteria = this.findById(criteriaId);
+        criteria.setNameOfWorkTitle(nameOfWorkTitle);
+        return noCriteriaRepository.save(criteria);
+    }
+
+    @Override
     public NOCriteria delete(Long criteriaId) {
         NOCriteria criteria = this.findById(criteriaId);
         noCriteriaRepository.delete(criteria);
@@ -89,6 +103,11 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     @Override
     public List<NOCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return noCriteriaRepository.findByCriteria_IdAndUser(id,user);
+    }
+
+    @Override
+    public List<NOCriteria> findByUser(User user) {
+        return noCriteriaRepository.findByUser(user);
     }
 
     @Override
