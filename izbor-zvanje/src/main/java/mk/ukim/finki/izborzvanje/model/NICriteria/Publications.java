@@ -35,6 +35,8 @@ public class Publications {
 
     private int NoOfAuthors;
 
+    private double percentagePoints;
+
     @ManyToOne
     private User user;
 
@@ -47,16 +49,15 @@ public class Publications {
         this.year = year;
         NoOfAuthors = noOfAuthors;
         this.user = user;
+
+        if(noOfAuthors == 2)
+            percentagePoints = 0.9;
+        else if(noOfAuthors == 3)
+            percentagePoints = 0.8;
+        else if(noOfAuthors == 1)
+            percentagePoints = 1.0;
+        else
+            percentagePoints = 0.6;
     }
 
-    public Publications(String authors, String Title, int year, String locationName, int NoOfAuthors, Criteria NIcriteria) {
-        this.authors = authors;
-        this.Title = Title;
-        this.year = year;
-        this.locationName = locationName;
-
-        this.NIcriteria = NIcriteria;
-
-        this.NoOfAuthors = NoOfAuthors;
-    }
 }
