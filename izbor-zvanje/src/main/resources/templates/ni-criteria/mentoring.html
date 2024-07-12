@@ -19,7 +19,7 @@
             </thead>
             <tbody>
             <tr>
-                <form name="ni-add-form" th:method="post" th:action="@{'/Criteria/NI/' + ${criteria.id}}">
+                <form name="ni-add-form" th:method="post" th:action="@{'/Criteria/NI/mentoring/' + ${criteria.id}}">
                     <td><input type="text" id="index" name="index"></td>
                     <td><input type="text" id="name" name="name"></td>
                     <td><input type="text" id="lastName" name="lastName"></td>
@@ -30,7 +30,7 @@
 
             <tr th:each="item : ${mentoring}">
                 <form name="ni-edit-form" th:if="${criteria.id == item.niCriteria.criteria.id}" th:method="post"
-                      th:action="@{'/Criteria/NI/edit/' + ${criteria.id} + '/' + ${item.id}}">
+                      th:action="@{'/Criteria/NI/edit/mentoring/' + ${criteria.id} + '/' + ${item.id}}">
                     <td><input type="text" name="index" th:value="${item.student.index}"></td>
                     <td><input type="text" name="name" th:value="${item.student.name}"></td>
                     <td><input type="text" name="lastName" th:value="${item.student.lastName}"></td>

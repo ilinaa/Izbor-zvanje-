@@ -21,6 +21,7 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
         this.noCriteriaRepository = noCriteriaRepository;
     }
 
+
     @Override
     public List<NOCriteria> listAllCriteria() {
         return noCriteriaRepository.findAll();
@@ -79,6 +80,13 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
+    public NOCriteria delete(Long criteriaId) {
+        NOCriteria criteria = this.findById(criteriaId);
+        noCriteriaRepository.delete(criteria);
+        return criteria;
+    }
+
+    @Override
     public List<NOCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return noCriteriaRepository.findByCriteria_IdAndUser(id,user);
     }
@@ -86,25 +94,25 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     @Override
     public List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId) {
         List<NOCriteriaDto> dtos = new ArrayList<>();
-        int i = noCriteriaRepository.calculateCycleOfStudiesPoints(userId).size();
-        for (Object[] o : this.noCriteriaRepository.calculateCycleOfStudiesPoints(userId)) {
-            NOCriteriaDto dto = new NOCriteriaDto(i,(String) o[0], (Double) o[1]);
-            i--;
+
+        List<Object[]> noCriteriaFromUser = new ArrayList<>();
+        noCriteriaFromUser.addAll(noCriteriaRepository.calculateCycleOfStudiesPoints(userId));
+        noCriteriaFromUser.addAll(noCriteriaRepository.calculateTeachingPoints(userId));
+        noCriteriaFromUser.addAll(noCriteriaRepository.calculateMentoringPoints(userId));
+
+        int length = noCriteriaFromUser.size();
+
+        for (int i = 0; i < length ; i++) {
+            Object[] o = noCriteriaFromUser.get(i);
+            Double points = (Double) o[1];
+            String formattedPoints = String.format("%.2f", points);
+            NOCriteriaDto dto = new NOCriteriaDto(i + 1, (String) o[0], Double.parseDouble(formattedPoints));  // Adjust index starting from 1
             dtos.add(dto);
         }
+
         return dtos;
     }
 
-    public List<NOCriteriaDto> calculateBasicPoints(String userId) {
-        List<NOCriteriaDto> dtos = new ArrayList<>();
-        int i = noCriteriaRepository.calculateBasicPoints(userId).size();
-        for (Object[] o : this.noCriteriaRepository.calculateCycleOfStudiesPoints(userId)) {
-            NOCriteriaDto dto = new NOCriteriaDto(i,(String) o[0], (Double) o[1]);
-            i--;
-            dtos.add(dto);
-        }
-        return dtos;
-    }
 
 
 }

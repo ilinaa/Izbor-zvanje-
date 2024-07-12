@@ -24,10 +24,10 @@ public interface NOCriteriaService {
     NOCriteria createTeachingNOCriteria(Criteria criteria, User user);
 
     NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students);
+    NOCriteria delete(Long criteriaId);
 
     List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);
 
     // Queries
     List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId);
-    List<NOCriteriaDto> calculateBasicPoints(String userId);
 }

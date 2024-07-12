@@ -118,6 +118,15 @@ public class NOCriteriaController {
         noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
+
+    @PostMapping("/delete/{criteriaId}/{noCriteriaId}")
+    public String deleteCriteria(@PathVariable Long criteriaId,
+                                 @PathVariable Long noCriteriaId){
+
+        noCriteriaService.delete(noCriteriaId);
+        return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+    }
+
     @PostMapping("/membership")
     public String addCriteriaMembership(HttpServletRequest req,
                                @RequestParam Long criteriaId,
