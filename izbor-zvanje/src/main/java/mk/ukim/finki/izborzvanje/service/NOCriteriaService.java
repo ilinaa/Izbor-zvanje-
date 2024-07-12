@@ -29,4 +29,5 @@ public interface NOCriteriaService {
     List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);
 
     List<NOCriteriaDto> calculateCriteriaPointsByUser(String userId);
+
 }
