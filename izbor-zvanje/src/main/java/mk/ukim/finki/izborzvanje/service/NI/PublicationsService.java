@@ -24,5 +24,5 @@ public interface PublicationsService {
     List<Publications> findByCriteriaId(Long criteriaId);
 
     List<CriteriaDto> calculatePublishingPoints(String userId);
->
+
 }

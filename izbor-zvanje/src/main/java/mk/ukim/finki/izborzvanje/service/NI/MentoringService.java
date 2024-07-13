@@ -25,8 +25,6 @@ public interface MentoringService {
     List<Mentoring> findByCriteriaId(Long criteriaId);
 
 
-    void save(Mentoring mentoring);
-    Mentoring delete(Long id);
     List<CriteriaDto> calculateCriteriaPointsByUser(String userId);
 }
 
