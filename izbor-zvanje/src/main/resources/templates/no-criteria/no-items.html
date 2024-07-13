@@ -30,11 +30,13 @@
             padding: 0;
             cursor: pointer;
         }
-        .edit-icon {
-            color: #6166f5;
+        .edit-icon, .delete-icon {
+            color: #6962AD;
+            transition: color 0.3s ease;
         }
-        .delete-icon {
-            color: #6166f5;
+        .edit-button:hover .edit-icon, .delete-button:hover .delete-icon,
+        .action-container a:hover .edit-icon {
+            color: #402E7A !important;
         }
         .criteria-column {
             width: 30%;
@@ -114,7 +116,7 @@
                 <div class="action-container">
                     <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                         <button type="submit" class="delete-button">
-                            <i class="fa-solid fa-trash fa-l delete-icon" style="color: #6962AD;"></i>
+                            <i class="fa-solid fa-trash fa-l delete-icon"></i>
                         </button>
                     </form>
                 </div>
@@ -147,12 +149,12 @@
 
             <td th:if="${noCriteriaId != item.getId()}"  class="action-column">
                 <div class="action-container">
-                    <a th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
-                        <i class="fa-regular fa-pen-to-square fa-lg edit-icon" style="color: #6962AD;"></i>
+                    <a class="edit-button" th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
+                        <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
                     </a>
                     <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                         <button type="submit" class="delete-button">
-                            <i class="fa-solid fa-trash fa-l delete-icon" style="color: #6962AD;"></i>
+                            <i class="fa-solid fa-trash fa-l delete-icon"></i>
                         </button>
                     </form>
                 </div>
@@ -184,12 +186,12 @@
 
             <td th:if="${noCriteriaId != item.getId()} " class="action-column">
                 <div class="action-container">
-                    <a th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
-                        <i class="fa-regular fa-pen-to-square fa-lg edit-icon" style="color: #6962AD;"></i>
+                    <a class="edit-button" th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
+                        <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
                     </a>
                     <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                         <button type="submit" class="delete-button">
-                            <i class="fa-solid fa-trash fa-l delete-icon" style="color: #6962AD;"></i>
+                            <i class="fa-solid fa-trash fa-l delete-icon"></i>
                         </button>
                     </form>
                 </div>
