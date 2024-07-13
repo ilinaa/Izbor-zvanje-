@@ -1,5 +1,6 @@
 package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfThesis;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
@@ -80,5 +81,10 @@ public class PublicationsServiceImpl implements PublicationsService {
     @Override
     public List<Publications> findByCriteriaId(Long criteriaId) {
         return this.publicationsRepository.findByNIcriteria(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new));
+    }
+
+    @Override
+    public List<CriteriaDto> calculatePublishingPoints(String userId) {
+        return List.of();
     }
 }

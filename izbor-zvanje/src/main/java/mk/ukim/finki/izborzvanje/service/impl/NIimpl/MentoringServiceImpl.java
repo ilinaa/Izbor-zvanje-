@@ -16,6 +16,7 @@ import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import org.springframework.stereotype.Service;
 
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -60,7 +61,7 @@ public class MentoringServiceImpl implements MentoringService {
         this.mentoringRepository.save(mentoring);
         return Optional.of(mentoring);
 
-
+    }
 
     @Override
     public Mentoring delete(Long id) {
@@ -77,7 +78,6 @@ public class MentoringServiceImpl implements MentoringService {
     public List<Mentoring> findByCriteriaId(Long criteriaId) {
         return this.mentoringRepository.findByNIcriteria(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new));
     }
-=======
     public List<CriteriaDto> calculateCriteriaPointsByUser(String userId) {
         List<CriteriaDto> dtos = new ArrayList<>();
         int i = 1;
