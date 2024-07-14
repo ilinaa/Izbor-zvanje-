@@ -1,22 +1,35 @@
 package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
+
+import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
+import mk.ukim.finki.izborzvanje.model.Student;
+import mk.ukim.finki.izborzvanje.model.User;
+import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
+
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.Student;
+
 import mk.ukim.finki.izborzvanje.repository.NI.MentoringRepository;
 import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import org.springframework.stereotype.Service;
 
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 @Service
 public class MentoringServiceImpl implements MentoringService {
     private  final MentoringRepository mentoringRepository;
+    private final CriteriaRepository criteriaRepository;
 
-    public MentoringServiceImpl(MentoringRepository mentoringRepository) {
+    public MentoringServiceImpl(MentoringRepository mentoringRepository, CriteriaRepository criteriaRepository) {
         this.mentoringRepository = mentoringRepository;
+        this.criteriaRepository = criteriaRepository;
     }
+
 
     @Override
     public List<Mentoring> findAll() {
@@ -24,14 +37,10 @@ public class MentoringServiceImpl implements MentoringService {
     }
 
     @Override
-    public Mentoring create(Student student, Criteria NIcriteria, String title) {
-        return null;
+    public Mentoring create(Student student, Criteria NIcriteria, String title, User user) {
+        return this.mentoringRepository.save(new Mentoring(student,NIcriteria,title,user));
     }
 
-    /*@Override
-    public Mentoring create(Student student, NICriteria NIcriteria, String title) {
-        return this.mentoringRepository.save(new Mentoring(student,NIcriteria,title));
-    }*/
 
     @Override
     public Mentoring findById(Long id) {
@@ -39,12 +48,19 @@ public class MentoringServiceImpl implements MentoringService {
     }
 
     @Override
-    public List<Mentoring> findByCriteriaId(Long criteriaId) {
-        return mentoringRepository.findByNIcriteria_Id(criteriaId);
+
+    public List<Mentoring> findByCriteriaIdAndUser(Long criteriaId, User user) {
+        return this.mentoringRepository.findByNIcriteriaAndUser(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new),user);
     }
+
     @Override
-    public void save(Mentoring mentoring) {
-        mentoringRepository.save(mentoring);
+    public Optional<Mentoring> edit(Long id, String title,Student student) {
+        Mentoring mentoring = mentoringRepository.findById(id).orElseThrow(RuntimeException::new);
+        mentoring.setTitle(title);
+        mentoring.setStudent(student);
+        this.mentoringRepository.save(mentoring);
+        return Optional.of(mentoring);
+
     }
 
     @Override
@@ -53,7 +69,15 @@ public class MentoringServiceImpl implements MentoringService {
         this.mentoringRepository.delete(mentoring);
         return mentoring;
     }
+    @Override
+    public Criteria findCriteriaID(Long id) {
+        return this.criteriaRepository.findById(id).orElseThrow(RuntimeException::new);
+    }
 
+    @Override
+    public List<Mentoring> findByCriteriaId(Long criteriaId) {
+        return this.mentoringRepository.findByNIcriteria(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new));
+    }
     public List<CriteriaDto> calculateCriteriaPointsByUser(String userId) {
         List<CriteriaDto> dtos = new ArrayList<>();
         int i = 1;
@@ -64,5 +88,6 @@ public class MentoringServiceImpl implements MentoringService {
         }
         return dtos;
     }
+
 
 }

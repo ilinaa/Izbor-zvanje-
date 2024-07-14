@@ -108,6 +108,7 @@ public class SPCriteriaController {
     public String deleteCriteria(HttpServletRequest req,
                                  @PathVariable Long criteriaId,
                                  @PathVariable Long spCriteriaId){
+
         spCriteriaService.delete(spCriteriaId);
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }

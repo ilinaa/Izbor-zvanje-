@@ -10,7 +10,7 @@
 <div  th:if="${criteria.getId()<4}" class="content" th:fragment="fragment">
     <style>
         .content {
-            padding: 20px; /* Adjust the padding as needed */
+            padding-top: 20px; /* Adjust the padding as needed */
         }
 
         table {
@@ -27,6 +27,23 @@
             margin-left: 7px;
             margin-right: 10px;
         }
+
+        /*.icon-button {*/
+        /*    color: #6962AD;*/
+        /*    transition: color 0.3s;*/
+        /*}*/
+
+        /*.icon-button:hover {*/
+        /*    color: #402E7A;*/
+        /*}*/
+
+        /*.icon-button i {*/
+        /*    transition: color 0.3s;*/
+        /*}*/
+
+        /*.icon-button:hover i {*/
+        /*    color: #402E7A;*/
+        /*}*/
 
     </style>
     <h4 class="mb-5" th:text="${criteria.getName()}"></h4>
@@ -108,10 +125,10 @@
             <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudents()}"></td>
             <td th:if="${noCriteriaId != item.getId()}">
                 <a
-                   th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
+                   th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6962AD;"></i></a>
                 <form th:action="@{'/Criteria/NO/delete/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                     <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
-                        <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
+                        <i class="fa-solid fa-trash fa-l" style="color: #6962AD;"></i>
                     </button>
                 </form>
             </td>

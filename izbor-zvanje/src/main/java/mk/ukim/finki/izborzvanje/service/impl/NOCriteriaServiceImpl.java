@@ -21,7 +21,6 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
         this.noCriteriaRepository = noCriteriaRepository;
     }
 
-
     @Override
     public List<NOCriteria> listAllCriteria() {
         return noCriteriaRepository.findAll();
