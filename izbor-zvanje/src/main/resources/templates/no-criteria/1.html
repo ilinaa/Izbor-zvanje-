@@ -5,141 +5,131 @@
     <title>Form Table</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
-<body>
-<div th:if="${criteria.getId() < 4}" class="content" th:fragment="fragment">
-    <style>
-        .content {
-            margin-top: 30px;
-        }
+    <body>
+    <div th:if="${criteria.getId() < 4}" class="content" th:fragment="fragment">
+        <style>
+            .content {
+                margin-top: 30px;
+            }
 
-        table {
-            width: 100%;
-        }
+            /* Table css */
+            table {
+                width: 100%;
+            }
 
-        th, td {
-            padding: 8px;
-            text-align: left;
-            border: 1px solid #ddd;
-        }
+            th, td {
+                padding: 8px;
+                text-align: left;
+                border: 1px solid #ddd;
+            }
 
-        th {
-            background-color: #f8f9fa !important;
-        }
+            th {
+                background-color: #f8f9fa !important;
+            }
 
-        .space-between {
-            margin-left: 7px;
-            margin-right: 10px;
-        }
+            .space-between {
+                margin-left: 7px;
+                margin-right: 10px;
+            }
 
-        h5 {
-            margin-bottom: 15px;
-            margin-top: 10px;
-        }
+            h5 {
+                margin-bottom: 15px;
+                margin-top: 10px;
+            }
 
-        .edit-icon, .delete-icon {
-            color: #6962AD;
-            transition: color 0.3s ease;
-        }
-        .edit-button:hover .edit-icon, .delete-button:hover .delete-icon,
-        .action-container a:hover .edit-icon {
-            color: #402E7A !important;
-        }
+            a {
+                text-decoration: none; /* This removes the underline from all anchor tags */
+            }
 
-        a {
-            text-decoration: none; /* This removes the underline from all anchor tags */
-        }
+        </style>
+        <h5 th:text="${criteria.getName()}"></h5>
+        <table class="table" id="tbl">
+            <thead>
+                <tr>
+                    <th scope="col">Година</th>
+                    <th scope="col">Предмет</th>
+                    <th scope="col">Тип (П/А/Л)</th>
+                    <th scope="col">Број на часови</th>
+                    <th scope="col">Број на студенти</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <!-- Add form -->
+                    <form name="add-form-no" th:method="post" th:action="@{'/Criteria/NO/' + ${criteria.getId()}}">
+                        <td><input type="text" id="yearOfStudies" name="yearOfStudies"></td>
+                        <td>
+                            <select id="select-subject" name="subjectId" class="form-select"
+                                    aria-label="Default select example">
+                                <option th:each="s : ${subjects}"
+                                        th:value="${s.id}"
+                                        th:text="${s.name}">
+                                </option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="select-type" name="typeOfClass" class="form-select" aria-label="Default select example">
+                                <option th:each="type : ${typeOfClassOptions}"
+                                        th:value="${type.name}"
+                                        th:text="${type.name}">
+                                </option>
+                            </select>
+                        </td>
+                        <td><input type="number" id="numberOfClasses" name="numberOfClasses"></td>
+                        <td><input type="number" id="numberOfStudents" name="numberOfStudents"></td>
+                        <td><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
+                    </form>
+                </tr>
 
-    </style>
-    <h5 th:text="${criteria.getName()}"></h5>
-    <table class="table" id="tbl">
+                <!-- Edit and Display Rows -->
+                <tr th:each="item : ${noCriteriaList}">
+                    <!-- Edit Form -->
+                    <form name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
+                          th:action="@{'/Criteria/NO/' + ${criteria.getId()} + '/' + ${noCriteriaId}}">
+                        <td><input type="text" name="yearOfStudies" th:value="${item.getSchoolYear()}"></td>
+                        <td>
+                            <select name="subjectId" class="form-select" aria-label="Default select example">
+                                <option th:each="s : ${subjects}"
+                                        th:value="${s.name}"
+                                        th:text="${s.name}"
+                                        th:selected="${s.name == item.getSubject()}">
+                                </option>
+                            </select>
+                        </td>
+                        <td>
+                            <select name="typeOfClass" class="form-select" aria-label="Default select example">
+                                <option th:each="type : ${typeOfClassOptions}"
+                                        th:value="${type.name}"
+                                        th:text="${type.name}"
+                                        th:selected="${type.name == item.getTypeOfClass().toString()}">
+                                </option>
+                            </select>
+                        </td>
+                        <td><input type="number" name="numberOfClasses" th:value="${item.getNumberOfClasses()}"></td>
+                        <td><input type="number" name="numberOfStudents" th:value="${item.getStudents()}"></td>
+                        <td><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+                    </form>
 
-        <thead>
-        <tr>
-            <th scope="col">Година</th>
-            <th scope="col">Предмет</th>
-            <th scope="col">Тип (П/А/Л)</th>
-            <th scope="col">Број на часови</th>
-            <th scope="col">Број на студенти</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-
-        <tr>
-            <!--Add form-->
-            <form name="add-form-no" th:method="post" th:action="@{'/Criteria/NO/' + ${criteria.getId()}}">
-                <td><input type="text" id="yearOfStudies" name="yearOfStudies"></td>
-                <td>
-                    <select id="select-subject" name="subjectId" class="form-select"
-                            aria-label="Default select example">
-                        <option th:each="s : ${subjects}"
-                                th:value="${s.id}"
-                                th:text="${s.name}">
-                        </option>
-                    </select>
-                </td>
-                <td>
-                    <select id="select-type" name="typeOfClass" class="form-select" aria-label="Default select example">
-                        <option th:each="type : ${typeOfClassOptions}"
-                                th:value="${type.name}"
-                                th:text="${type.name}">
-                        </option>
-                    </select>
-                </td>
-                <td><input type="number" id="numberOfClasses" name="numberOfClasses"></td>
-                <td><input type="number" id="numberOfStudents" name="numberOfStudents"></td>
-                <td><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
-            </form>
-        </tr>
-
-        <!-- Edit and Display Rows -->
-        <tr th:each="item : ${noCriteriaList}">
-            <!-- Edit Form -->
-            <form name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
-                  th:action="@{'/Criteria/NO/' + ${criteria.getId()} + '/' + ${noCriteriaId}}">
-                <td><input type="text" name="yearOfStudies" th:value="${item.getSchoolYear()}"></td>
-                <td>
-                    <select name="subjectId" class="form-select" aria-label="Default select example">
-                        <option th:each="s : ${subjects}"
-                                th:value="${s.name}"
-                                th:text="${s.name}"
-                                th:selected="${s.name == item.getSubject()}">
-                        </option>
-                    </select>
-                </td>
-                <td>
-                    <select name="typeOfClass" class="form-select" aria-label="Default select example">
-                        <option th:each="type : ${typeOfClassOptions}"
-                                th:value="${type.name}"
-                                th:text="${type.name}"
-                                th:selected="${type.name == item.getTypeOfClass().toString()}">
-                        </option>
-                    </select>
-                </td>
-                <td><input type="number" name="numberOfClasses" th:value="${item.getNumberOfClasses()}"></td>
-                <td><input type="number" name="numberOfStudents" th:value="${item.getStudents()}"></td>
-                <td><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
-            </form>
-
-            <!-- Display Data -->
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSchoolYear()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSubject()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getTypeOfClass()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getNumberOfClasses()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudents()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}">
-                <a class="edit-button" th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
-                    <i class="fa-regular fa-pen-to-square fa-lg space-between edit-icon" style="color: #6962AD;"></i>
-                </a>
-                <form th:action="@{'/Criteria/NO/delete/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" class="delete-button" style="display: inline;">
-                    <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
-                        <i class="fa-solid fa-trash fa-l delete-icon"></i>
-                    </button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-</div>
+                    <!-- Display Data -->
+                    <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSchoolYear()}"></td>
+                    <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSubject()}"></td>
+                    <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getTypeOfClass()}"></td>
+                    <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getNumberOfClasses()}"></td>
+                    <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudents()}"></td>
+                    <td th:if="${noCriteriaId != item.getId()}">
+                        <a class="edit-button" th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
+                            <i class="fa-regular fa-pen-to-square fa-lg space-between edit-icon"></i>
+                        </a>
+                        <form th:action="@{'/Criteria/NO/delete/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" class="delete-button" style="display: inline;">
+                            <button type="submit">
+                                <i class="fa-solid fa-trash fa-l delete-icon"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>

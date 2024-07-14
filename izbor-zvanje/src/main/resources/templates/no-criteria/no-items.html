@@ -2,11 +2,16 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Items</title>
+    <title>Items page</title>
     <style>
         .content {
             margin-top: 20px;
         }
+        h4{
+            margin-top: 30px;
+        }
+
+        /* Table css */
         table {
             width: 100%;
             margin-bottom: 20px;
@@ -23,20 +28,6 @@
         .table-header {
             background-color: #f8f9fa;
             font-weight: bold;
-        }
-        .edit-button, .delete-button {
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-        }
-        .edit-icon, .delete-icon {
-            color: #6962AD;
-            transition: color 0.3s ease;
-        }
-        .edit-button:hover .edit-icon, .delete-button:hover .delete-icon,
-        .action-container a:hover .edit-icon {
-            color: #402E7A !important;
         }
         .criteria-column {
             width: 30%;
@@ -99,120 +90,116 @@
         .back-button .fa {
             margin-right: 5px;
         }
-
-        h4{
-            margin-top: 30px;
-        }
-
     </style>
 </head>
 <body>
-<div layout:fragment="content" class="content">
-    <!-- Teaching Criteria Table -->
-    <h4>Критериуми за настава</h4>
-    <table>
-        <thead>
-        <tr class="table-header">
-            <th class="criteria-column">Име на критериум</th>
-            <th class="action-column">Акција</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="item : ${teachingCriteriaList}">
-            <td class="criteria-column first-table" th:text="${item.getCriteria().getName()}"></td>
-            <td class="action-column">
-                <div class="action-container">
-                    <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
-                        <button type="submit" class="delete-button">
-                            <i class="fa-solid fa-trash fa-l delete-icon"></i>
-                        </button>
-                    </form>
-                </div>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+    <div layout:fragment="content" class="content">
+        <!-- Teaching Criteria Table -->
+        <h4>Критериуми за настава</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="criteria-column">Име на критериум</th>
+                <th class="action-column">Акција</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${teachingCriteriaList}">
+                <td class="criteria-column first-table" th:text="${item.getCriteria().getName()}"></td>
+                <td class="action-column">
+                    <div class="action-container">
+                        <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                            <button type="submit" class="delete-button">
+                                <i class="fa-solid fa-trash fa-l delete-icon"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
 
-    <!-- Mentorship Criteria Table -->
-    <h4>Критериуми за менторство / членство во комисија</h4>
-    <table>
-        <thead>
-        <tr class="table-header">
-            <th class="criteria-column">Име на критериум</th>
-            <th class="work-title-column">Број на студенти</th>
-            <th class="action-column">Акција</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="item : ${mentorshipCriteriaList}">
-            <td class="criteria-column" th:text="${item.getCriteria().getName()}"></td>
-            <td class="work-title-column" th:if="${noCriteriaId != item.getId()}" ><span th:text="${item.getStudentsForMentorship()}"></span></td>
-            <form  name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
-                   th:action="@{'/Criteria/NO/editItem/' + ${item.getCriteria().getId()} + '/' + ${noCriteriaId}}"> <td class="work-title-column" th:if="${noCriteriaId == item.getId()}">
+        <!-- Mentorship Criteria Table -->
+        <h4>Критериуми за менторство / членство во комисија</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="criteria-column">Име на критериум</th>
+                <th class="work-title-column">Број на студенти</th>
+                <th class="action-column">Акција</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${mentorshipCriteriaList}">
+                <td class="criteria-column" th:text="${item.getCriteria().getName()}"></td>
+                <td class="work-title-column" th:if="${noCriteriaId != item.getId()}" ><span th:text="${item.getStudentsForMentorship()}"></span></td>
+                <form  name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
+                       th:action="@{'/Criteria/NO/editItem/' + ${item.getCriteria().getId()} + '/' + ${noCriteriaId}}"> <td class="work-title-column" th:if="${noCriteriaId == item.getId()}">
 
-                <input type="number" name="studentsForMentorship" th:value="${item.getStudentsForMentorship()}">
-            </td>
-                <td class="action-column" th:if="${noCriteriaId == item.getId()}"> <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
-            </form>
+                    <input type="number" name="studentsForMentorship" th:value="${item.getStudentsForMentorship()}">
+                </td>
+                    <td class="action-column" th:if="${noCriteriaId == item.getId()}"> <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+                </form>
 
-            <td th:if="${noCriteriaId != item.getId()}"  class="action-column">
-                <div class="action-container">
-                    <a class="edit-button" th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
-                        <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
-                    </a>
-                    <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
-                        <button type="submit" class="delete-button">
-                            <i class="fa-solid fa-trash fa-l delete-icon"></i>
-                        </button>
-                    </form>
-                </div>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+                <td th:if="${noCriteriaId != item.getId()}"  class="action-column">
+                    <div class="action-container">
+                        <a class="edit-button" th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
+                            <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
+                        </a>
+                        <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                            <button type="submit" class="delete-button">
+                                <i class="fa-solid fa-trash fa-l delete-icon"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
 
-    <!-- Work Title Criteria Table -->
-    <h4>Критериуми за учебници / дела</h4>
-    <table>
-        <thead>
-        <tr class="table-header">
-            <th class="criteria-column">Име на критериум</th>
-            <th class="work-title-column">Наслов</th>
-            <th class="action-column">Акција</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="item : ${workCriteriaList}">
-            <td class="criteria-column" th:text="${item.getCriteria().getName()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" > <span th:text="${item.getNameOfWorkTitle()}"></span></td>
-            <form name="edit-form-no" th:method="POST"
-                  th:action="@{'/Criteria/NO/editItem/' + ${item.getCriteria().getId()} + '/' + ${noCriteriaId}}">
-                <td class="work-title-column" th:if="${noCriteriaId == item.getId()}" ><input type="text" name="nameOfWorkTitle" th:value="${item.getNameOfWorkTitle()}"></td>
-                <td th:if="${noCriteriaId == item.getId()}" ><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
-            </form>
+        <!-- Work Title Criteria Table -->
+        <h4>Критериуми за учебници / дела</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="criteria-column">Име на критериум</th>
+                <th class="work-title-column">Наслов</th>
+                <th class="action-column">Акција</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${workCriteriaList}">
+                <td class="criteria-column" th:text="${item.getCriteria().getName()}"></td>
+                <td th:if="${noCriteriaId != item.getId()}" > <span th:text="${item.getNameOfWorkTitle()}"></span></td>
+                <form name="edit-form-no" th:method="POST"
+                      th:action="@{'/Criteria/NO/editItem/' + ${item.getCriteria().getId()} + '/' + ${noCriteriaId}}">
+                    <td class="work-title-column" th:if="${noCriteriaId == item.getId()}" ><input type="text" name="nameOfWorkTitle" th:value="${item.getNameOfWorkTitle()}"></td>
+                    <td th:if="${noCriteriaId == item.getId()}" ><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+                </form>
 
 
-            <td th:if="${noCriteriaId != item.getId()} " class="action-column">
-                <div class="action-container">
-                    <a class="edit-button" th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
-                        <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
-                    </a>
-                    <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
-                        <button type="submit" class="delete-button">
-                            <i class="fa-solid fa-trash fa-l delete-icon"></i>
-                        </button>
-                    </form>
-                </div>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+                <td th:if="${noCriteriaId != item.getId()} " class="action-column">
+                    <div class="action-container">
+                        <a class="edit-button" th:href="@{/Criteria/NO/items(noCriteriaId=${item.getId()}, criteriaId=${item.getCriteria().getId()})}">
+                            <i class="fa-regular fa-pen-to-square fa-lg edit-icon"></i>
+                        </a>
+                        <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                            <button type="submit" class="delete-button">
+                                <i class="fa-solid fa-trash fa-l delete-icon"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
 
-    <div>
-        <a href="/Criteria/NO" class="back-button">
-            <i class="fa fa-arrow-left"></i> Назад
-        </a>
+        <!-- Back button -->
+        <div>
+            <a href="/Criteria/NO" class="back-button">
+                <i class="fa fa-arrow-left"></i> Назад
+            </a>
+        </div>
     </div>
-</div>
 </body>
 </html>

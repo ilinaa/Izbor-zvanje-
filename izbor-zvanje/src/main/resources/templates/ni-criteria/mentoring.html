@@ -1,6 +1,12 @@
+<html>
 
 <div th:fragment="fragment">
     <link rel="stylesheet" href="/table_design.css"/>
+    <style>
+        a {
+            text-decoration: none; /* This removes the underline from all anchor tags */
+        }
+    </style>
     <br/>
     <h4>Детали за менторство</h4>
 
@@ -47,10 +53,12 @@
                 <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.lastName}"></td>
                 <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.index}"></td>
                 <td th:if="${niCriteriaId != item.getId()}" class="action-column">
-                    <a th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
-                    <form th:action="@{'/Criteria/NI/delete/mentoring/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
-                        <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
-                            <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
+                    <a class="edit-button" th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
+                        <i class="fa-regular fa-pen-to-square fa-lg space-between edit-icon" style="color: #6962AD"></i>
+                    </a>
+                    <form th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}" th:method="DELETE" class="delete-button" style="display: inline;">
+                        <button type="submit">
+                            <i class="fa-solid fa-trash fa-l delete-icon" style="color: #6962AD"></i>
                         </button>
                     </form>
                 </td>
@@ -59,3 +67,4 @@
         </table>
     </div>
 </div>
+</html>
