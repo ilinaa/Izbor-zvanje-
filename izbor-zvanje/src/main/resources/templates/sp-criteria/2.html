@@ -1,44 +1,45 @@
 <html>
 <div  th:fragment="fragment">
+    <link rel="stylesheet" href="/table_design.css"/>
     <style>
         .space-between {
             margin-left: 7px;
             margin-right: 10px;
         }
     </style>
-    <h3 th:text="${criteria.getName()}"></h3>
-    <table class="table" id="tbl">
+    <br/>
+    <h4 th:text="${criteria.getName()}"></h4>
+    <br/>
+<!--    New Table -->
+    <table>
         <thead>
-        <tr>
-            <th scope="col">Име</th>
-            <th scope="col">Година</th>
-            <th></th>
+        <tr class="table-header">
+            <th class="criteria-column">Име</th>
+            <th class="students-column">Година</th>
+            <th class="action-column">Акција</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Add Form -->
         <tr>
             <form name="sp-add-form" th:method="post" th:action="'/Criteria/SP/'+ ${criteriaId}" >
-                <td><input type="text" id="name" name="name"></td>
-                <td><input type="text" id="year" name="year"></td>
-                <td><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
+                <td><input type="text" id="name" class="criteria-column" name="name"></td>
+                <td><input type="text" id="year" class="criteria-column" name="year"></td>
+                <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
             </form>
         </tr>
-
-        <!-- Edit and Display Rows -->
         <tr th:each="item : ${spCriteriaList}">
             <!-- Edit Form -->
             <form name="sp-edit-form" th:if="${spCriteriaId == item.getId()}" th:method="POST"
                   th:action="@{'/Criteria/SP/edit/' + ${criteria.getId()} + '/' + ${spCriteriaId}}">
                 <td><input type="text" name="name" th:value="${item.getName()}"></td>
-                <td><input type="text" name="year" th:value="${item.getYear()}"></td>
-                <td><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+                <td><input type="text" name="year" required="false" th:value="${item.getYear()}"></td>
+                <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
             </form>
 
             <!-- Display Data -->
             <td th:if="${spCriteriaId != item.getId()}" th:text="${item.getName()}"></td>
             <td th:if="${spCriteriaId != item.getId()}" th:text="${item.getYear()}"></td>
-            <td th:if="${spCriteriaId != item.getId()}">
+            <td th:if="${spCriteriaId != item.getId()}" class="action-column">
                 <a th:href="@{/Criteria/SP(spCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
                 <form th:action="@{'/Criteria/SP/delete/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                     <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
@@ -50,6 +51,7 @@
         </tr>
         </tbody>
     </table>
+    <p>*Ако за дадениот критериум немате година, оставете го полето празно</p>
 </div>
 
 </html>

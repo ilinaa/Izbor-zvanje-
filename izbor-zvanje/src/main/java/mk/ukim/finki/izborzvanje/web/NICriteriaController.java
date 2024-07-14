@@ -43,7 +43,7 @@ public class NICriteriaController {
     }
 
     @GetMapping()
-    public String showNICriteria(HttpServletRequest req, @RequestParam(required = false) Long criteriaId, Model model) {
+    public String showNICriteria(HttpServletRequest req, @RequestParam(required = false) Long criteriaId, @RequestParam(required = false) Long niCriteriaId, Model model) {
         List<Criteria> criteriaList = criteriaService.listAllNICriteria();
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "NI");
@@ -57,6 +57,10 @@ public class NICriteriaController {
         String username = req.getRemoteUser();
         User user = userService.findById(username);
         if (criteriaId != null) {
+            if(niCriteriaId != null)
+            {
+                model.addAttribute("niCriteriaId", niCriteriaId);
+            }
             if (criteriaId >= 31  && criteriaId <= 34) {
                 Long nid = mentoringService.findCriteriaID(criteriaId).getId();
                 if (mentoringService.findByCriteriaIdAndUser(criteriaId, user) != null) {

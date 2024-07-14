@@ -1,63 +1,59 @@
 
 <div th:fragment="fragment">
-    <h1>Детали за менторство</h1>
+    <link rel="stylesheet" href="/table_design.css"/>
+    <br/>
+    <h4>Детали за менторство</h4>
 
     <!-- Display success message -->
     <div th:if="${message}" class="alert alert-success" role="alert">
         <span th:text="${message}"></span>
     </div>
-
-    <div th:if="${mentoring != null}">
-        <table class="table" id="tbl">
+    <br/>
+        <table>
             <thead>
-            <tr>
-                <th scope="col">Индекс</th>
-                <th scope="col">Име на студент</th>
-                <th scope="col">Презиме на студент</th>
-                <th scope="col">Наслов</th>
-                <th></th>
+            <tr class="table-header">
+                <th class="students-column">Индекс</th>
+                <th class="criteria-column">Име на студент</th>
+                <th class="criteria-column">Презиме на студент</th>
+                <th class="criteria-column">Наслов</th>
+                <th class="action-column">Акција</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <form name="ni-add-form" th:method="post" th:action="@{'/Criteria/NI/mentoring/' + ${criteria.id}}">
-                    <td><input type="text" id="index" name="index"></td>
-                    <td><input type="text" id="name" name="name"></td>
-                    <td><input type="text" id="lastName" name="lastName"></td>
-                    <td><input type="text" id="title" name="title"></td>
-                    <td><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
+                <form name="ni-add-form" th:method="post" th:action="@{'/Criteria/NI/mentoring/' + ${criteria.id}}" >
+                    <td><input type="text" name="index"></td>
+                    <td><input type="text" name="name" ></td>
+                    <td><input type="text" name="lastName"></td>
+                    <td><input type="text" name="title"></td>
+                    <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
                 </form>
             </tr>
-
             <tr th:each="item : ${mentoring}">
-                <form name="ni-edit-form" th:if="${criteria.id == item.NIcriteria.id}" th:method="post"
+                <!-- Edit Form -->
+                <form name="sp-edit-form" th:if="${niCriteriaId == item.getId()}" th:method="POST"
                       th:action="@{'/Criteria/NI/edit/mentoring/' + ${criteria.id} + '/' + ${item.id}}">
                     <td><input type="text" name="index" th:value="${item.student.index}"></td>
                     <td><input type="text" name="name" th:value="${item.student.name}"></td>
                     <td><input type="text" name="lastName" th:value="${item.student.lastName}"></td>
                     <td><input type="text" name="title" th:value="${item.title}"></td>
+                    <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
                 </form>
 
 
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.title}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.student.name}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.student.lastName}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.student.index}"></td>
-                <td>
-
-                        <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary">
-                        <a th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
-                            <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i>
-                        </a>
-                        <form th:action="@{'/Criteria/NI/delete/mentoring/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="post" style="display: inline;">
-                            <input type="hidden" name="_method" value="DELETE">
-                            <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
-                                <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
-                            </button>
-                        </form>
-
-                    </td>
-
+                <!-- Display Data -->
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.title}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.name}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.lastName}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.index}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" class="action-column">
+                    <a th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}"> <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i></a>
+                    <form th:action="@{'/Criteria/NI/delete/mentoring/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                        <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
+                            <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
+                        </button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>
