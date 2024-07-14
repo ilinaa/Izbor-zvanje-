@@ -16,40 +16,37 @@
         font-weight: bold;
         margin-bottom: 10px;
     }
-    /* Style for submit buttons */
+
     .btn-success {
-        background-color: #478CCF; /* Blue background */
-        color: #fff; /* White text */
-        border: none; /* No border */
-        border-radius: 30px; /* More rounded corners */
-        padding: 5px 12px; /* Smaller padding */
-        cursor: pointer; /* Cursor pointer */
-        transition: background-color 0.3s ease; /* Smooth transition for background color */
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Shadow effect */
+        background-color: #478CCF;
+        color: #fff;
+        border: none;
+        border-radius: 30px;
+        padding: 5px 12px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
     .btn-success:hover {
-        background-color: #1677e3; /* Lighter shade of blue on hover */
+        background-color: #1677e3;
     }
 
     .btn-success:focus, .btn-success:active {
-        background-color: #478CCF; /* Ensure the background color stays blue */
-        outline: none; /* Remove the default outline */
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Maintain shadow effect */
+        background-color: #478CCF;
+        outline: none;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
 
     .custom-button {
-        background-color: #fff;
-        border-radius: 8px;
-        box-sizing: border-box;
-        color: #0f1111;
+        color: #478CCF;
         cursor: pointer;
         display: inline-block;
-        font-family: "Amazon Ember", sans-serif;
-        font-size: 13px;
-        line-height: 29px;
-        padding: 0 20px;
-        position: relative;
-        text-align: center;
+        font-family: inherit;
+        font-size: 0.9em;
+        line-height: 24px;
+        padding: 3px 8px;
+        margin-bottom: 50px;
+        text-align: left;
         text-decoration: none;
         user-select: none;
         -webkit-user-select: none;
@@ -57,10 +54,15 @@
         vertical-align: middle;
         width: auto;
         white-space: nowrap;
+        transition: text-decoration 0.3s ease, background-color 0.3s ease;
+        border: none;
+        background-color: #f7f7f7;
+        border-radius: 5px;
     }
 
     .custom-button:hover {
-        background-color: #f7fafa;
+        text-decoration: underline;
+        background-color: #e0e0e0;
     }
 
     .custom-button:focus {
@@ -100,6 +102,8 @@
     <span th:text="${successMessage}"></span>
 </div>
 <div class="row">
+
+    <!--  Teaching criteria table  -->
     <div class="col">
         <form th:method="post" th:action="@{'/Criteria/NO/teaching'}">
             <div class="mb-3">
@@ -130,6 +134,8 @@
         </form>
     </div>
     <br/>
+
+    <!--  Membership criteria table  -->
     <div class="col">
         <form th:method="post" th:action="@{'/Criteria/NO/membership'}">
             <label class="bold-label" for="selected-id-member">Критериуми за менторство / членство во комисија</label><br/>
@@ -154,6 +160,8 @@
             <button type="submit" class="btn btn-success">Submit</button>
         </form>
         <br/>
+
+        <!--  WorkTitle criteria table  -->
         <form th:method="post" th:action="@{'/Criteria/NO/workTitle'}">
             <label class="bold-label" for="input-box-work">Критериуми за учебници / дела</label><br/>
             <div class="search-box small-search-box">
@@ -181,8 +189,8 @@
 <a th:href="@{/Criteria/NO/items}" class="custom-button">
     Кон ставки <i class="fa fa-arrow-right"></i>
 </a>
-
 <br/>
+<h5 class="bold-label">Критериуми за циклус</h5>
 
 <script>
     // Script for Work Search Bar

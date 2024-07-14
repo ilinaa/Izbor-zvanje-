@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -22,7 +24,9 @@ public class SubjectServiceImpl implements SubjectService {
 
     @Override
     public List<Subject> getAllSubjects() {
-        return subjectRepository.findAll(Sort.by(Sort.Direction.ASC, "name"));
+        List<Subject> list = subjectRepository.findAll();
+        Collections.sort(list, Comparator.comparing(Subject::getName));
+        return list;
     }
 
     @Override
