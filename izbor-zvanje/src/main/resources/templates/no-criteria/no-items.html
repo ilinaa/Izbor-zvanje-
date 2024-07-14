@@ -60,30 +60,34 @@
         .first-table {
             width: 50%;
         }
+
+        /* Back button */
         .back-button {
-            background-color: #fff;
-            border-radius: 8px;
-            box-sizing: border-box;
-            color: #0f1111;
+            color: #000;
             cursor: pointer;
             display: inline-block;
-            font-family: "Amazon Ember", sans-serif;
-            font-size: 13px;
-            line-height: 29px;
-            padding: 0 20px;
-            position: relative;
-            text-align: center;
+            font-family: inherit;
+            font-size: 0.9em;
+            line-height: 24px;
+            padding: 3px 8px;
+            margin-top: 10px;
+            text-align: left;
             text-decoration: none;
             user-select: none;
             -webkit-user-select: none;
             touch-action: manipulation;
             vertical-align: middle;
-            width: auto; /* Change width to auto to fit content */
-            white-space: nowrap; /* Prevent text from wrapping */
+            width: auto;
+            white-space: nowrap;
+            transition: text-decoration 0.3s ease, background-color 0.3s ease;
+            border: none;
+            background-color: #f7f7f7;
+            border-radius: 5px;
         }
 
         .back-button:hover {
-            background-color: #f7fafa;
+            text-decoration: underline;
+            background-color: #e0e0e0;
         }
 
         .back-button:focus {
