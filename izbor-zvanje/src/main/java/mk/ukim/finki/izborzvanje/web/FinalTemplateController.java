@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
+import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
 import mk.ukim.finki.izborzvanje.service.SPCriteriaService;
 import mk.ukim.finki.izborzvanje.service.UserService;
@@ -20,12 +21,14 @@ public class FinalTemplateController {
     private final SPCriteriaService spCriteriaService;
     private final NOCriteriaService noCriteriaService;
     private final MentoringService mentoringService;
+    private final PublicationsService publicationsService;
     private final UserService userService;
 
-    public FinalTemplateController(SPCriteriaService spCriteriaService, NOCriteriaService noCriteriaService, MentoringService mentoringService, UserService userService) {
+    public FinalTemplateController(SPCriteriaService spCriteriaService, NOCriteriaService noCriteriaService, MentoringService mentoringService, PublicationsService publicationsService, UserService userService) {
         this.spCriteriaService = spCriteriaService;
         this.noCriteriaService = noCriteriaService;
         this.mentoringService = mentoringService;
+        this.publicationsService = publicationsService;
         this.userService = userService;
     }
 
@@ -41,6 +44,7 @@ public class FinalTemplateController {
 
         // NI
         List<CriteriaDto> niCriteriaList = mentoringService.calculateCriteriaPointsByUser(username);
+        niCriteriaList.addAll(publicationsService.calculatePublishingPoints(username));
         niPoints = niCriteriaList.stream().mapToDouble(p -> p.points).sum();
 
         // SP

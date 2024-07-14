@@ -10,6 +10,7 @@ import mk.ukim.finki.izborzvanje.repository.NI.PublicationsRepository;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -85,6 +86,12 @@ public class PublicationsServiceImpl implements PublicationsService {
 
     @Override
     public List<CriteriaDto> calculatePublishingPoints(String userId) {
-        return List.of();
+        List<CriteriaDto> criteriaDtos = new ArrayList<>();
+        for(int i=0; i<this.publicationsRepository.calculatePublicationPoints(userId).size(); i ++){
+            Object[] object = this.publicationsRepository.calculatePublicationPoints(userId).get(i);
+            CriteriaDto dto = new CriteriaDto((String) object[0],(Double) object[1], false);
+            criteriaDtos.add(dto);
+        }
+        return criteriaDtos;
     }
 }
