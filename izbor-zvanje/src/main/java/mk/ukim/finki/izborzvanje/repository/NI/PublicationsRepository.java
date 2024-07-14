@@ -21,11 +21,11 @@ public interface PublicationsRepository extends JpaRepository<Publications,Long>
     List<Publications> findByNIcriteria(Criteria c);
 
 
-    @Query( value = "SELECT name, SUM(points)/n" +
+    @Query( value = "SELECT name, SUM(points) " +
             " FROM (SELECT criteria.id as id, criteria.name as name," +
-                    "criteria.points * publications.percentage_points as points" +
-                    "FROM publications" +
-                    "JOIN criteria ON criteria.id = publications.nicriteria_id" +
+                    "criteria.points * publications.percentage_points as points " +
+                    "FROM publications " +
+                    "JOIN criteria ON criteria.id = publications.nicriteria_id " +
                     "WHERE publications.user_id = :userId " +
             ") " +
            " GROUP BY name;", nativeQuery = true

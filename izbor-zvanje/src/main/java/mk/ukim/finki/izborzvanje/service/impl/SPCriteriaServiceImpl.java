@@ -35,7 +35,7 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
     }
 
     @Override
-    public SPCriteria create(Criteria criteria, User user, String name,int year) {
+    public SPCriteria create(Criteria criteria, User user, String name,Integer year) {
         return this.spCriteriaRepository.save(new SPCriteria(criteria,user,name,year));
     }
 
@@ -57,7 +57,7 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
         return dtos;
     }
 
-    public Optional<SPCriteria> edit(Long id, String name, int year) {
+    public Optional<SPCriteria> edit(Long id, String name, Integer year) {
         SPCriteria c = this.findById(id);
         c.setName(name);
         c.setYear(year);

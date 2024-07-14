@@ -84,7 +84,7 @@ public class SPCriteriaController {
     public String addCriteria(HttpServletRequest req,
                               @PathVariable Long criteriaId,
                               @RequestParam String name,
-                              @RequestParam int year){
+                              @RequestParam(required = false) Integer year){
         Criteria criteria = this.criteriaService.findById(criteriaId);
         String username = req.getRemoteUser();
         User user = userService.findById(username);

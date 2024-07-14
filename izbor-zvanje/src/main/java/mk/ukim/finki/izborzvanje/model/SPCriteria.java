@@ -19,11 +19,11 @@ public class SPCriteria {
     @ManyToOne
     private User user;
     private String name;
-    private int year;
+    private Integer year;
 
 
 
-    public SPCriteria(Criteria criteria, User user, String name, int year) {
+    public SPCriteria(Criteria criteria, User user, String name, Integer year) {
         this.criteria = criteria;
         this.user = user;
         this.name = name;
