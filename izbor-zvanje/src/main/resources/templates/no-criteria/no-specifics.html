@@ -1,4 +1,20 @@
+<style>
+    .small-search-box {
+
+    }
+    .search-input-small {
+        flex: 1;
+        height: 30px;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        font-size: 15px;
+        color: #333;
+    }
+</style>
 <h3>Внесете податоци за наставно-образовна дејност</h3>
+<div class="row">
+    <div class="col">
 <form th:method="post" th:action="@{'/Criteria/NO/nastava'}">
     <div class="mb-3">
         <label>Настава во школи и работилници</label>
@@ -26,22 +42,19 @@
     </div>
     <button type="submit" class="btn btn-success">Submit</button>
 </form>
+    </div>
 
 <br/>
 
 
 <br/>
+    <div class="col">
 <form th:method="post" th:action="@{'/Criteria/NO/membership'}">
     <label for="selected-id-member">Select Your Role</label><br/>
-<!--    <select id="form-select-role" name="criteriaId" class="form-select" aria-label="Default select example">-->
-<!--        <option th:each="cr : ${memberCriteriaList}"-->
-<!--                th:value="${cr.id}"-->
-<!--                th:text="${cr.name}">-->
-<!--        </option>-->
-<!--    </select>-->
-    <div class="search-box">
+
+    <div class="search-box small-search-box">
         <div class="search-row">
-            <input class="search-input" type="text" id="input-box-member" placeholder="Search" autocomplete="off">
+            <input class="search-input-small" type="text" id="input-box-member" placeholder="Search" autocomplete="off">
             <input type="hidden" id="selected-id-member" name="criteriaId">
             <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
@@ -54,22 +67,16 @@
         </div>
     </div>
     <br/>
-    <label for="form-select-role">Број на студенти: </label>
+    <label style="font-size: 15px;" for="numberOfStudentsForMentorship">Број на студенти: </label>
     <input type="text" name="numberOfStudentsForMentorship" class="form-text-input" id="numberOfStudentsForMentorship">
     <button type="submit" class="btn btn-success">Submit</button>
 </form>
 <br/>
 <form th:method="post" th:action="@{'/Criteria/NO/work'}">
-    <label for="form-select-work">Select Your Work</label><br/>
-<!--    <select id="form-select-work" name="criteriaId" class="form-select" aria-label="Default select example">-->
-<!--        <option th:each="cr : ${workCriteriaList}"-->
-<!--                th:value="${cr.id}"-->
-<!--                th:text="${cr.name}">-->
-<!--        </option>-->
-<!--    </select>-->
-    <div class="search-box">
+    <label for="input-box-work" style="font-size: 15px;">Select Your Work</label><br/>
+    <div class="search-box small-search-box">
         <div class="search-row">
-            <input class="search-input" type="text" id="input-box-work" placeholder="Search" autocomplete="off">
+            <input class="search-input-small" type="text" id="input-box-work" placeholder="Search" autocomplete="off">
             <input type="hidden" id="selected-id-work" name="criteriaId">
             <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
@@ -82,10 +89,17 @@
         </div>
     </div>
     <br/>
-    <label for="form-select-role">Наслов: </label>
+    <label for="titleOfWork">Наслов: </label>
     <input type="text" name="titleOfWork" class="form-text-input" id="titleOfWork">
     <button type="submit" class="btn btn-success">Submit</button>
 </form>
+
+    </div>
+</div>
+
+
+<a th:href="@{/Criteria/NO/items}">Кон ставки</a>
+
 <br/>
 <script>
     //Script for Work Search Bar

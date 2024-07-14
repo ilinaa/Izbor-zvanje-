@@ -1,5 +1,6 @@
 package mk.ukim.finki.izborzvanje.service.NI;
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfThesis;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
@@ -21,5 +22,6 @@ public interface PublicationsService {
     Publications findById(Long id);
     Publications delete(Long id);
 
+    List<CriteriaDto> calculatePublishingPoints(String userId);
 
 }

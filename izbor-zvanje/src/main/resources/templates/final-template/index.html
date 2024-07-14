@@ -11,6 +11,23 @@
         .content {
             padding: 20px; /* Adjust the padding as needed */
         }
+        table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .table-header {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -23,14 +40,16 @@
             <p class="display-5">НАСТАВНО-ОБРАЗОВНА  ДЕЈНОСТ</p>
             <table class="table">
                 <thead>
-                    <th scope="col">Ред. број</th>
-                    <th scope="col">Назив на активноста:</th>
-                    <th scope="col">Поени</th>
+                    <tr class="table-header">
+                        <th scope="col">Ред. број</th>
+                        <th scope="col">Назив на активноста:</th>
+                        <th scope="col">Поени</th>
+                    </tr>
                 </thead>
                 <tbody>
                 <tr th:each="criteria,i: ${noCriteriaList}">
                     <td th:text="${i.index + 1}"></td>
-                    <td  th:text="${criteria.name}"></td>
+                    <td class="first-table" th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
                 </tbody>
@@ -41,14 +60,16 @@
             <p class="display-5">НАУЧНОИСТРАЖУВАЧКА ДЕЈНОСТ</p>
             <table class="table">
                 <thead>
-                <th scope="col">Ред. број</th>
-                <th scope="col">Назив на активноста:</th>
-                <th scope="col">Поени</th>
+                    <tr class="table-header">
+                        <th scope="col">Ред. број</th>
+                        <th scope="col">Назив на активноста:</th>
+                        <th scope="col">Поени</th>
+                    </tr>
                 </thead>
                 <tbody>
                 <tr th:each="criteria,i: ${niCriteriaList}">
                     <td th:text="${i.index + 1}"></td>
-                    <td  th:text="${criteria.name}"></td>
+                    <td class="first-table" th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
                 </tbody>
@@ -59,7 +80,8 @@
             <p class="display-5">СТРУЧНО-ПРИМЕНУВАЧКА ДЕЈНОСТ</p>
             <table class="table">
                 <thead>
-                <tr>
+                <tr class="table-header">
+
                     <th scope="col">Ред. број</th>
                     <th scope="col">Назив на активноста:</th>
                     <th scope="col">Поени</th>
@@ -70,7 +92,7 @@
 
                 <tr th:each="criteria,i : ${spCriteriaListFalse}">
                     <td th:text="${i.index + 1}"></td>
-                    <td  th:text="${criteria.name}"></td>
+                    <td class="first-table" th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
                 </tbody>
@@ -80,7 +102,7 @@
             <table class="table">
                 <tr th:each="criteria,i : ${spCriteriaListTrue}">
                     <td th:text="${i.index+1}"></td>
-                    <td  th:text="${criteria.name}"></td>
+                    <td class="first-table" th:text="${criteria.name}"></td>
                     <td th:text="${criteria.points}"></td>
                 </tr>
             </table>
@@ -91,7 +113,7 @@
             <table class="table">
                 <thead>
                 <tr>
-                    <th scope="col">ПРОФЕСИОНАЛНИ РЕФЕРЕНЦИ НА КАНДИДАТОТ ЗА ИЗБОР ВО ЗВАЊЕ</th>
+                    <th class="first-table" scope="col">ПРОФЕСИОНАЛНИ РЕФЕРЕНЦИ НА КАНДИДАТОТ ЗА ИЗБОР ВО ЗВАЊЕ</th>
                     <th scope="col">Поени</th>
                 </tr>
                 </thead>
