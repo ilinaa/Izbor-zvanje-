@@ -18,11 +18,11 @@
         <table>
             <thead>
             <tr class="table-header">
-                <th class="students-column">Индекс</th>
-                <th class="criteria-column">Име на студент</th>
-                <th class="criteria-column">Презиме на студент</th>
+                <th class="column-20">Индекс</th>
+                <th class="column-20">Име на студент</th>
+                <th class="column-20">Презиме на студент</th>
                 <th class="criteria-column">Наслов</th>
-                <th class="action-column">Акција</th>
+                <th style="text-align: center; width: 10%">Акција</th>
             </tr>
             </thead>
             <tbody>
@@ -62,6 +62,13 @@
                         </button>
                     </form>
                 </td>
+            </tr>
+            <tr>
+                <td style="border: none"></td>
+                <td style="border: none"></td>
+                <td style="border: none"></td>
+                <td style="border: none"></td>
+                <td style="background-color: #f8f9fa; font-weight: bold">Вкупно: <span th:text="${calculatedPoints}"></span></td>
             </tr>
             </tbody>
         </table>

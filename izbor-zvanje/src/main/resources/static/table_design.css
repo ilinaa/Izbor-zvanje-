@@ -91,3 +91,7 @@ input[type="number"], input[type="text"] {
 .text-blue{
     color: #575757;
 }
+
+.column-20{
+    width: 20%;
+   }

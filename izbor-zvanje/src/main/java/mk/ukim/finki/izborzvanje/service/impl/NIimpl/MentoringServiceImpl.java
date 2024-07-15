@@ -89,5 +89,18 @@ public class MentoringServiceImpl implements MentoringService {
         return dtos;
     }
 
+    @Override
+    public CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId) {
+        if(this.mentoringRepository.calculatePointsByUserAndCriteriaId(userId,criteriaId).isEmpty())
+            return null;
+        Object[] result = this.mentoringRepository.calculatePointsByUserAndCriteriaId(userId,criteriaId).get(0);
+        String name = result[0] instanceof String ? (String) result[0] : null;
+        Double points = null;
+        if (result[1] instanceof Number) {
+            points = ((Number) result[1]).doubleValue();
+        }
+        return new CriteriaDto(name, points, false);
+    }
+
 
 }

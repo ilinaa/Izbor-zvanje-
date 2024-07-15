@@ -74,10 +74,10 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
     }
 
     @Override
-    public CriteriaDto calculatePointsByCriteriaIdAndUserId(String userId, Long criteriaId) {
-        if(this.spCriteriaRepository.calculatePointsByCriteriaIdAndUserId(userId,criteriaId).isEmpty())
+    public CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId) {
+        if(this.spCriteriaRepository.calculatePointsByUserAndCriteriaId(userId,criteriaId).isEmpty())
             return null;
-        Object[] result = this.spCriteriaRepository.calculatePointsByCriteriaIdAndUserId(userId,criteriaId).get(0);
+        Object[] result = this.spCriteriaRepository.calculatePointsByUserAndCriteriaId(userId,criteriaId).get(0);
         String name = result[0] instanceof String ? (String) result[0] : null;
         Double points = null;
         if (result[1] instanceof Number) {

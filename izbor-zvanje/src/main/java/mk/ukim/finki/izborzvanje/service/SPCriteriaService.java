@@ -24,6 +24,6 @@ public interface SPCriteriaService {
 
     SPCriteria delete(Long id);
 
-    CriteriaDto calculatePointsByCriteriaIdAndUserId(String userId, Long criteriaId);
+    CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId);
 
 }

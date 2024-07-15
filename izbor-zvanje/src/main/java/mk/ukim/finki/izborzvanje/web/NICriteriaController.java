@@ -70,6 +70,11 @@ public class NICriteriaController {
                     }
 
                     model.addAttribute("criteriaDetails", "/ni-criteria/mentoring.html");
+                    if(this.mentoringService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
+                        model.addAttribute("calculatedPoints",0.0);
+                    else
+                        model.addAttribute("calculatedPoints", this.mentoringService.calculatePointsByUserAndCriteriaId(username, criteriaId).points);
+
                 }
             }
 
