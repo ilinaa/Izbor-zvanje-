@@ -1,6 +1,7 @@
 package mk.ukim.finki.izborzvanje.service.NI;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
 import mk.ukim.finki.izborzvanje.model.User;
@@ -19,4 +20,5 @@ public interface ProjectsService {
     Optional<Projects> edit(Long id,String title, String fundedBy, int yearStart, int yearEnd);
     Criteria findCriteriaID(Long id);
     List<Projects> findByCriteriaId(Long criteriaId);
+    List<CriteriaDto> calculateProjectPoints(String userId);
 }

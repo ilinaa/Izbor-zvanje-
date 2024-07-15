@@ -56,20 +56,19 @@ public class SPCriteriaController {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("criteriaDetails", "/sp-criteria/2.html");
 
-
-
             String username = req.getRemoteUser();
             User user = userService.findById(username);
-            /*String authToken = req.getHeader("Authorization");
-            String cookieToken = req.getHeader("Cookie");*/
+
+            if(this.spCriteriaService.calculatePointsByCriteriaIdAndUserId(username, criteriaId) == null)
+                model.addAttribute("calculatedPoints",0.0);
+            else
+                model.addAttribute("calculatedPoints", this.spCriteriaService.calculatePointsByCriteriaIdAndUserId(username, criteriaId).points);
 
             List<SPCriteria> spCriteriaList = spCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
 
             if (!spCriteriaList.isEmpty()) {
                 model.addAttribute("spShow", "true");
                 model.addAttribute("spCriteriaList", spCriteriaList);
-              /*  model.addAttribute("authToken", authToken);
-                model.addAttribute("cookieToken", cookieToken);*/
             }
 
         }
