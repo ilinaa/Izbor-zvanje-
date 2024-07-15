@@ -21,5 +21,5 @@ public interface SPCriteriaRepository extends JpaRepository<SPCriteria, Long> {
     @Query(value = "SELECT c.name, c.points * COUNT(*) as points FROM SPCriteria sp join Criteria c on sp.criteria_id = c.id\n" +
             "WHERE sp.user_id = :userId AND sp.criteria_id = :criteriaId \n" +
             "GROUP BY c.id", nativeQuery = true)
-    List<Object[]> calculatePointsByCriteriaIdAndUserId(String userId, Long criteriaId);
+    List<Object[]> calculatePointsByUserAndCriteriaId(String userId, Long criteriaId);
 }

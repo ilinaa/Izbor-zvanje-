@@ -59,10 +59,10 @@ public class SPCriteriaController {
             String username = req.getRemoteUser();
             User user = userService.findById(username);
 
-            if(this.spCriteriaService.calculatePointsByCriteriaIdAndUserId(username, criteriaId) == null)
+            if(this.spCriteriaService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
                 model.addAttribute("calculatedPoints",0.0);
             else
-                model.addAttribute("calculatedPoints", this.spCriteriaService.calculatePointsByCriteriaIdAndUserId(username, criteriaId).points);
+                model.addAttribute("calculatedPoints", this.spCriteriaService.calculatePointsByUserAndCriteriaId(username, criteriaId).points);
 
             List<SPCriteria> spCriteriaList = spCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
 
