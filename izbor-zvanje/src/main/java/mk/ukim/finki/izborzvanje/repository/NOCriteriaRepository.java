@@ -45,4 +45,15 @@ public interface NOCriteriaRepository extends JpaRepository<NOCriteria, Long> {
             nativeQuery = true)
     List<Object[]> calculateMentoringPoints(@Param("userId") String userId);
 
+    @Query(value =
+            "SELECT cname ,  SUM(points)\n" +
+            "FROM (SELECT no.user_id as cuser, c.name AS cname, c.points*15*no.number_of_classes*count(*) AS points\n" +
+            "      FROM nocriteria no JOIN criteria c ON no.criteria_id = c.id\n" +
+            "      WHERE c.id= :criteriaId "+
+            "      GROUP BY no.user_id, c.name, c.points, no.number_of_classes)\n" +
+            "WHERE cuser = :userId " +
+            "GROUP BY cname\n",
+    nativeQuery = true)
+    List<Object[]> calculatePointsByUserAndCriteriaId(String userId, Long criteriaId);
+
 }

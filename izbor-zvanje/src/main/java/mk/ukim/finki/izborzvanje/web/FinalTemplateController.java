@@ -59,6 +59,7 @@ public class FinalTemplateController {
                 .stream().filter(s -> s.activitiesOfWiderInterest).toList();
         spPoints = spCriteriaService.calculateCriteriaPointsByUser(username).stream().mapToDouble(p -> p.points).sum();
 
+        model.addAttribute("user", user);
         model.addAttribute("noCriteriaList", noCriteriaList);
         model.addAttribute("niCriteriaList", niCriteriaList);
         model.addAttribute("spCriteriaListFalse", spCriteriaListFalse);

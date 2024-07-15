@@ -30,4 +30,5 @@ public interface NOCriteriaService {
 
     // Queries
     List<CriteriaDto> calculateCriteriaPointsByUser(String userId);
+    CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId);
 }

@@ -61,6 +61,11 @@ public class NOCriteriaController {
             User user = userService.findById(username);
             List<NOCriteria> noCriteriaList = noCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
 
+            if(this.noCriteriaService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
+                model.addAttribute("calculatedNOPoints",0.0);
+            else
+                model.addAttribute("calculatedNOPoints", Math.round(this.noCriteriaService.calculatePointsByUserAndCriteriaId(username, criteriaId).points* 100.0) / 100.0);
+
             if (!noCriteriaList.isEmpty()) {
                 model.addAttribute("noShow", "true");
                 model.addAttribute("noCriteriaList", noCriteriaList);
