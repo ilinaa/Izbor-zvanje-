@@ -72,4 +72,17 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
         this.spCriteriaRepository.delete(c);
         return c;
     }
+
+    @Override
+    public CriteriaDto calculatePointsByCriteriaIdAndUserId(String userId, Long criteriaId) {
+        if(this.spCriteriaRepository.calculatePointsByCriteriaIdAndUserId(userId,criteriaId).isEmpty())
+            return null;
+        Object[] result = this.spCriteriaRepository.calculatePointsByCriteriaIdAndUserId(userId,criteriaId).get(0);
+        String name = result[0] instanceof String ? (String) result[0] : null;
+        Double points = null;
+        if (result[1] instanceof Number) {
+            points = ((Number) result[1]).doubleValue();
+        }
+        return new CriteriaDto(name, points, false);
+    }
 }
