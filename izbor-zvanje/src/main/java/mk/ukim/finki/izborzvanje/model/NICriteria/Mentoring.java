@@ -16,7 +16,7 @@ public class Mentoring {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
+    @ManyToOne
     private Student student ;
 
     @ManyToOne
