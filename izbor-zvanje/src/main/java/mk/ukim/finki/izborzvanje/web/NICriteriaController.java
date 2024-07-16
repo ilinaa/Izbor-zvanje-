@@ -87,6 +87,11 @@ public class NICriteriaController {
                     }
 
                     model.addAttribute("criteriaDetails", "/ni-criteria/publications.html");
+
+                    if(this.publicationsService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
+                        model.addAttribute("calculatedPoints",0.0);
+                    else
+                        model.addAttribute("calculatedPoints", this.publicationsService.calculatePointsByUserAndCriteriaId(username, criteriaId).points);
                 }
             }
 

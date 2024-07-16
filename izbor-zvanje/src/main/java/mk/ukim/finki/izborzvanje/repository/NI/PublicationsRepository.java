@@ -32,4 +32,22 @@ public interface PublicationsRepository extends JpaRepository<Publications,Long>
     )
     List<Object[]> calculatePublicationPoints(@Param("userId") String userId);
 
+    @Query(value = "SELECT c.name AS name, SUM(c.points * p.percentage_points) AS points " +
+            "FROM publications p " +
+            "JOIN Criteria c ON p.nicriteria_id = c.id " +
+            "WHERE p.user_id = :userId " +
+            "GROUP BY p.user_id, c.name, c.points",
+            nativeQuery = true)
+    List<Object[]> calculateCriteriaPointsByUser(@Param("userId") String userId);
+
+    @Query(value = "SELECT c.name AS name, SUM(c.points * p.percentage_points) AS points " +
+            "FROM publications p " +
+            "JOIN Criteria c ON p.nicriteria_id = c.id " +
+            "WHERE p.user_id = :userId AND c.id = :criteriaId " +
+            "GROUP BY p.user_id, c.name, c.points",
+            nativeQuery = true)
+    List<Object[]> calculatePointsByUserAndCriteriaId(@Param("userId") String userId, @Param("criteriaId") Long criteriaId);
+
+
+
 }
