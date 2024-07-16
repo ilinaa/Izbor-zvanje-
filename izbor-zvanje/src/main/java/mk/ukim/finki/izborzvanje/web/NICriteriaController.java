@@ -64,7 +64,7 @@ public class NICriteriaController {
             if (criteriaId >= 31  && criteriaId <= 34) {
                 Long nid = mentoringService.findCriteriaID(criteriaId).getId();
                 if (mentoringService.findByCriteriaIdAndUser(criteriaId, user) != null) {
-                    List<Mentoring> mentoring = mentoringService.findByCriteriaId(nid);
+                    List<Mentoring> mentoring = mentoringService.findByCriteriaIdAndUser(criteriaId, user);
                     if (mentoring != null) {
                         model.addAttribute("mentoring", mentoring);
                     }
@@ -81,7 +81,7 @@ public class NICriteriaController {
             if (criteriaId >= 40 && criteriaId <= 69 ) {
                 Long nid = publicationsService.findCriteriaID(criteriaId).getId();
                 if (publicationsService.findByCriteriaIdAndUser(criteriaId, user) != null) {
-                    List<Publications> publications = publicationsService.findByCriteriaId(nid);
+                    List<Publications> publications = publicationsService.findByCriteriaIdAndUser(criteriaId, user);
                     if (publications != null) {
                         model.addAttribute("publications", publications);
                     }
@@ -93,7 +93,7 @@ public class NICriteriaController {
             if (criteriaId >= 35 && criteriaId <= 39 ) {
                 Long nid = projectsService.findCriteriaID(criteriaId).getId();
                 if (projectsService.findByCriteriaIdAndUser(criteriaId, user) != null) {
-                    List<Projects> projects = projectsService.findByCriteriaId(nid);
+                    List<Projects> projects = projectsService.findByCriteriaIdAndUser(criteriaId, user);
                     if (projects != null) {
                         model.addAttribute("projects", projects);
                     }
