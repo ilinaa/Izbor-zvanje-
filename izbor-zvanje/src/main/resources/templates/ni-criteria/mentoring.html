@@ -48,10 +48,11 @@
 
 
                 <!-- Display Data -->
-                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.title}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.index}"></td>
                 <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.name}"></td>
                 <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.lastName}"></td>
-                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.student.index}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.title}"></td>
+
                 <td th:if="${niCriteriaId != item.getId()}" class="action-column">
                     <a class="edit-button" th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
                         <i class="fa-regular fa-pen-to-square fa-lg space-between edit-icon" style="color: #6962AD"></i>
