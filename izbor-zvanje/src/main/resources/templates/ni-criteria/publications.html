@@ -41,7 +41,7 @@
             </tr>
 
             <tr th:each="item : ${publications}">
-                <form name="ni-edit-form-publications" th:if="${criteria.id == item.NIcriteria.id}"  th:method="post"
+                <form name="ni-edit-form-publications" th:if="${niCriteriaId == item.getId()}"  th:method="post"
                       th:action="@{'/Criteria/NI/edit/publications/' + ${criteria.id} + '/' + ${item.id}}">
                     <td><input type="text" name="authors" th:value="${item.authors}"></td>
                     <td><input type="text" name="Title" th:value="${item.Title}"></td>
@@ -52,11 +52,11 @@
                 </form>
 
                 <!-- Display Data -->
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.authors} "></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.Title}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.locationName}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.year}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.NoOfAuthors}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.authors} "></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.Title}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.locationName}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.year}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.NoOfAuthors}"></td>
                 <td th:if="${niCriteriaId != item.getId()}" class="action-column">
                     <a class="edit-button" th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
                         <i class="fa-regular fa-pen-to-square fa-lg space-between edit-icon" style="color: #6962AD"></i>

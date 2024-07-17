@@ -41,7 +41,7 @@
             </tr>
 
             <tr th:each="item : ${projects}">
-                <form name="ni-edit-form-projects" th:if="${criteria.id == item.NIcriteria.id}"  th:method="post"
+                <form name="ni-edit-form-projects" th:if="${niCriteriaId == item.getId()}"  th:method="post"
                       th:action="@{'/Criteria/NI/edit/projects/' + ${criteria.id} + '/' + ${item.id}}">
                     <td><input type="text" name="Title" th:value="${item.Title}"></td>
                     <td><input type="text" name="fundedBy" th:value="${item.fundedBy}"></td>
@@ -51,10 +51,10 @@
                 </form>
 
                 <!-- Display Data -->
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.Title}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.fundedBy}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.yearStart}"></td>
-                <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.yearEnd}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.Title}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.fundedBy}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.yearStart}"></td>
+                <td th:if="${niCriteriaId != item.getId()}" th:text="${item.yearEnd}"></td>
 
                 <td th:if="${niCriteriaId != item.getId()}" class="action-column">
                     <a class="edit-button" th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
@@ -77,6 +77,7 @@
             </tr>
             </tbody>
         </table>
+    </div>
 
 </div>
 </html>
