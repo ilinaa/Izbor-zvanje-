@@ -15,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -83,12 +84,14 @@ public class SPCriteriaController {
     public String addCriteria(HttpServletRequest req,
                               @PathVariable Long criteriaId,
                               @RequestParam String name,
-                              @RequestParam(required = false) String year){
+                              @RequestParam(required = false) String year,
+                              RedirectAttributes redirectAttributes){
         Criteria criteria = this.criteriaService.findById(criteriaId);
         String username = req.getRemoteUser();
         User user = userService.findById(username);
 
         spCriteriaService.create(criteria,user, name, year);
+        redirectAttributes.addFlashAttribute("addMessage", "Успешно внесовте ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 
@@ -97,8 +100,10 @@ public class SPCriteriaController {
                               @PathVariable Long criteriaId,
                               @PathVariable Long spCriteriaId,
                               String name,
-                              String year){
+                              String year,
+                               RedirectAttributes redirectAttributes){
         spCriteriaService.edit(spCriteriaId,name,year);
+        redirectAttributes.addFlashAttribute("editMessage", "Успешно променивте ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
 
     }
@@ -106,9 +111,11 @@ public class SPCriteriaController {
     @PostMapping("/delete/{criteriaId}/{spCriteriaId}")
     public String deleteCriteria(HttpServletRequest req,
                                  @PathVariable Long criteriaId,
-                                 @PathVariable Long spCriteriaId){
+                                 @PathVariable Long spCriteriaId,
+                                 RedirectAttributes redirectAttributes){
 
         spCriteriaService.delete(spCriteriaId);
+        redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришавте ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 
