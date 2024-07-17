@@ -87,6 +87,11 @@ public class NICriteriaController {
                     }
 
                     model.addAttribute("criteriaDetails", "/ni-criteria/publications.html");
+
+                    if(this.publicationsService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
+                        model.addAttribute("calculatedPoints",0.0);
+                    else
+                        model.addAttribute("calculatedPoints", this.publicationsService.calculatePointsByUserAndCriteriaId(username, criteriaId).points);
                 }
             }
 
@@ -99,6 +104,10 @@ public class NICriteriaController {
                     }
 
                     model.addAttribute("criteriaDetails", "/ni-criteria/projects.html");
+                    if(this.projectsService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
+                        model.addAttribute("calculatedPoints",0.0);
+                    else
+                        model.addAttribute("calculatedPoints", this.projectsService.calculatePointsByUserAndCriteriaId(username, criteriaId).points);
                 }
             }
 
@@ -159,14 +168,14 @@ public class NICriteriaController {
 
         mentoringService.edit(niCriteriaId, title, student);
 
-        redirectAttributes.addFlashAttribute("message", "Mentoring details successfully saved!");
+        redirectAttributes.addFlashAttribute("message", "Успешно внесовте ставка");
 
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
     }
 
     @PostMapping("/delete/mentoring/{criteriaId}/{niCriteriaId}")
     public String deleteMentoring(@PathVariable Long criteriaId,
-                                 @PathVariable Long niCriteriaId){
+                                  @PathVariable Long niCriteriaId){
 
         mentoringService.delete(niCriteriaId);
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
@@ -174,13 +183,13 @@ public class NICriteriaController {
 
     @PostMapping("/publications/{criteriaId}")
     public String addPublications(HttpServletRequest req,
-                               @PathVariable Long criteriaId,
-                               @RequestParam String authors,
-                               @RequestParam String Title,
-                               @RequestParam Integer year,
-                               @RequestParam String locationName,
+                                  @PathVariable Long criteriaId,
+                                  @RequestParam String authors,
+                                  @RequestParam String Title,
+                                  @RequestParam Integer year,
+                                  @RequestParam String locationName,
 
-                               @RequestParam Integer NoOfAuthors) {
+                                  @RequestParam Integer NoOfAuthors) {
 
 
 
@@ -219,14 +228,14 @@ public class NICriteriaController {
 
 
 
-        redirectAttributes.addFlashAttribute("message", "Mentoring details successfully saved!");
+        redirectAttributes.addFlashAttribute("message", "Успешно внесовте ставка");
 
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
     }
 
     @PostMapping("/delete/publications/{criteriaId}/{niCriteriaId}")
     public String deletePublications(@PathVariable Long criteriaId,
-                                 @PathVariable Long niCriteriaId){
+                                     @PathVariable Long niCriteriaId){
 
         publicationsService.delete(niCriteriaId);
 
@@ -234,11 +243,11 @@ public class NICriteriaController {
     }
     @PostMapping("/projects/{criteriaId}")
     public String addProjects(HttpServletRequest req,
-                               @PathVariable Long criteriaId,
-                               @RequestParam String Title,
-                               @RequestParam String fundedBy,
-                               @RequestParam Integer yearStart,
-                               @RequestParam Integer yearEnd) {
+                              @PathVariable Long criteriaId,
+                              @RequestParam String Title,
+                              @RequestParam String fundedBy,
+                              @RequestParam Integer yearStart,
+                              @RequestParam Integer yearEnd) {
 
 
 
@@ -260,12 +269,12 @@ public class NICriteriaController {
 
     @PostMapping("/edit/projects/{criteriaId}/{niCriteriaId}")
     public String editProjects(@PathVariable Long criteriaId,
-                                @PathVariable Long niCriteriaId,
+                               @PathVariable Long niCriteriaId,
                                @RequestParam String Title,
                                @RequestParam String fundedBy,
                                @RequestParam Integer yearStart,
                                @RequestParam Integer yearEnd,
-                                RedirectAttributes redirectAttributes) {
+                               RedirectAttributes redirectAttributes) {
 
         Projects projects = projectsService.findById(niCriteriaId);
         if (projects == null) {
@@ -276,13 +285,13 @@ public class NICriteriaController {
         projectsService.edit(niCriteriaId,Title,  fundedBy,  yearStart,  yearEnd);
 
 
-        redirectAttributes.addFlashAttribute("message", "Mentoring details successfully saved!");
+        redirectAttributes.addFlashAttribute("message", "Успешно внесовте ставка");
 
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
     }
     @PostMapping("/delete/projects/{criteriaId}/{niCriteriaId}")
     public String deleteProjects(@PathVariable Long criteriaId,
-                                  @PathVariable Long niCriteriaId){
+                                 @PathVariable Long niCriteriaId){
 
         projectsService.delete(niCriteriaId);
 

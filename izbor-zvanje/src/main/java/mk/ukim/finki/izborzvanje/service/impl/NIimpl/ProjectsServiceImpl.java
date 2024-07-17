@@ -86,5 +86,29 @@ public class ProjectsServiceImpl implements ProjectsService {
         }
         return criteriaDtos;
     }
+
+    public List<CriteriaDto> calculateCriteriaPointsByUser(String userId) {
+        List<CriteriaDto> dtos = new ArrayList<>();
+        int i = 1;
+        for (Object[] o : this.projectsRepository.calculateCriteriaPointsByUser(userId)) {
+            CriteriaDto spCriteriaDto = new CriteriaDto((String) o[0], (Double) o[1], false);
+            i++;
+            dtos.add(spCriteriaDto);
+        }
+        return dtos;
+    }
+
+    @Override
+    public CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId) {
+        if(this.projectsRepository.calculatePointsByUserAndCriteriaId(userId,criteriaId).isEmpty())
+            return null;
+        Object[] result = this.projectsRepository.calculatePointsByUserAndCriteriaId(userId,criteriaId).get(0);
+        String name = result[0] instanceof String ? (String) result[0] : null;
+        Double points = null;
+        if (result[1] instanceof Number) {
+            points = ((Number) result[1]).doubleValue();
+        }
+        return new CriteriaDto(name, points, false);
+    }
 }
 

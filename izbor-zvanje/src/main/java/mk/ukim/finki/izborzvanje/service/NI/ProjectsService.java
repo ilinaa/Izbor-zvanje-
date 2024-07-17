@@ -21,4 +21,8 @@ public interface ProjectsService {
     Criteria findCriteriaID(Long id);
     List<Projects> findByCriteriaId(Long criteriaId);
     List<CriteriaDto> calculateProjectPoints(String userId);
+
+    List<CriteriaDto> calculateCriteriaPointsByUser(String userId);
+
+    CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId);
 }

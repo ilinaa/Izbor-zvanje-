@@ -1,22 +1,31 @@
+<html>
 <div th:fragment="fragment">
-    <h1>Детали за публикации</h1>
+    <link rel="stylesheet" href="/table_design.css"/>
+    <style>
+        a {
+            text-decoration: none; /* This removes the underline from all anchor tags */
+        }
+    </style>
+    <br/>
+    <h4>Детали за публикации</h4>
 
     <!-- Display success message -->
     <div th:if="${message}" class="alert alert-success" role="alert">
         <span th:text="${message}"></span>
     </div>
+    <br/>
 
-    <div th:if="${publications != null}">
-        <table class="table" id="tbl">
+
+        <table>
             <thead>
-            <tr>
-                <th scope="col">Автори</th>
-                <th scope="col">Наслов</th>
-                <th scope="col">Списание/Конференција/Монографија</th>
-                <th scope="col">Година</th>
-                <th scope="col">Број на автори</th>
+            <tr class="table-header">
+                <th class="column-20">Автори</th>
+                <th class="column-20">Наслов</th>
+                <th class="column-20">Списание/Конференција/Монографија</th>
+                <th class="column-20">Година</th>
+                <th class="column-20">Број на автори</th>
+                <th style="text-align: center; width: 10%">Акција</th>
 
-                <th></th>
             </tr>
             </thead>
             <tbody>
@@ -27,7 +36,7 @@
                     <td><input type="text" id="locationName" name="locationName"></td>
                     <td><input type="text" id="year" name="year"></td>
                     <td><input type="text" id="NoOfAuthors" name="NoOfAuthors"></td>
-                    <td><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
+                    <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
                 </form>
             </tr>
 
@@ -39,29 +48,37 @@
                     <td><input type="text" name="locationName" th:value="${item.locationName}"></td>
                     <td><input type="text" name="year" th:value="${item.year}"></td>
                     <td><input type="text" name="NoOfAuthors" th:value="${item.NoOfAuthors}"></td>
-                    <td><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
+                    <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
                 </form>
 
-
+                <!-- Display Data -->
                 <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.authors} "></td>
                 <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.Title}"></td>
                 <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.locationName}"></td>
                 <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.year}"></td>
                 <td th:if="${criteria.id != item.NIcriteria.id}" th:text="${item.NoOfAuthors}"></td>
-                <td>
-                    <input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary">
-                    <a th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
-                        <i class="fa-regular fa-pen-to-square fa-lg space-between" style="color: #6166f5;"></i>
+                <td th:if="${niCriteriaId != item.getId()}" class="action-column">
+                    <a class="edit-button" th:href="@{/Criteria/NI(niCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
+                        <i class="fa-regular fa-pen-to-square fa-lg space-between edit-icon" style="color: #6962AD"></i>
                     </a>
                     <form th:action="@{'/Criteria/NI/delete/publications/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="post" style="display: inline;">
                         <input type="hidden" name="_method" value="DELETE">
                         <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
-                            <i class="fa-solid fa-trash fa-l" style="color: #6166f5;"></i>
+                            <i class="fa-solid fa-trash fa-l delete-icon" style="color: #6962AD"></i>
                         </button>
                     </form>
                 </td>
             </tr>
+            <tr>
+                <td style="border: none"></td>
+                <td style="border: none"></td>
+                <td style="border: none"></td>
+                <td style="border: none"></td>
+                <td style="border: none"></td>
+                <td style="background-color: #f8f9fa; font-weight: bold">Вкупно: <span th:text="${calculatedPoints}"></span></td>
+            </tr>
             </tbody>
         </table>
-    </div>
+
 </div>
+</html>
