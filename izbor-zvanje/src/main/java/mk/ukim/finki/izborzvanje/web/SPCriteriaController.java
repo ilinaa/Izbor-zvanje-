@@ -83,7 +83,7 @@ public class SPCriteriaController {
     public String addCriteria(HttpServletRequest req,
                               @PathVariable Long criteriaId,
                               @RequestParam String name,
-                              @RequestParam(required = false) Integer year){
+                              @RequestParam(required = false) String year){
         Criteria criteria = this.criteriaService.findById(criteriaId);
         String username = req.getRemoteUser();
         User user = userService.findById(username);
@@ -97,7 +97,7 @@ public class SPCriteriaController {
                               @PathVariable Long criteriaId,
                               @PathVariable Long spCriteriaId,
                               String name,
-                              int year){
+                              String year){
         spCriteriaService.edit(spCriteriaId,name,year);
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
 
