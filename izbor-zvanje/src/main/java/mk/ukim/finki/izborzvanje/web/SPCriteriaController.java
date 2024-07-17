@@ -91,7 +91,7 @@ public class SPCriteriaController {
         User user = userService.findById(username);
 
         spCriteriaService.create(criteria,user, name, year);
-        redirectAttributes.addFlashAttribute("addMessage", "Успешно внесовте ставка!");
+        redirectAttributes.addFlashAttribute("addMessage", "Успешно внесена ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 
@@ -103,7 +103,7 @@ public class SPCriteriaController {
                               String year,
                                RedirectAttributes redirectAttributes){
         spCriteriaService.edit(spCriteriaId,name,year);
-        redirectAttributes.addFlashAttribute("editMessage", "Успешно променивте ставка!");
+        redirectAttributes.addFlashAttribute("editMessage", "Успешно променета ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
 
     }
@@ -115,7 +115,7 @@ public class SPCriteriaController {
                                  RedirectAttributes redirectAttributes){
 
         spCriteriaService.delete(spCriteriaId);
-        redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришавте ставка!");
+        redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришана ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
     }
 

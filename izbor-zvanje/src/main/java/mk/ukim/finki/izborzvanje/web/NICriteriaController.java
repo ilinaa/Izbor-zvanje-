@@ -141,7 +141,7 @@ public class NICriteriaController {
         mentoringService.create(student, criteria, title,user);
 
 
-        redirectAttributes.addFlashAttribute("addMessage", "Успешно внесовте ставка!");
+        redirectAttributes.addFlashAttribute("addMessage", "Успешно внесена ставка!");
 
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
     }
@@ -172,7 +172,7 @@ public class NICriteriaController {
 
         mentoringService.edit(niCriteriaId, title, student);
 
-        redirectAttributes.addFlashAttribute("editMessage", "Успешно променивте ставка!");
+        redirectAttributes.addFlashAttribute("editMessage", "Успешно променета ставка!");
 
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
     }
@@ -183,7 +183,7 @@ public class NICriteriaController {
                                   RedirectAttributes redirectAttributes){
 
         mentoringService.delete(niCriteriaId);
-        redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришавте ставка!");
+        redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришана ставка!");
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
     }
 

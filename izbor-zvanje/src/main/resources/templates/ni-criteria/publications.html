@@ -10,7 +10,7 @@
             color: white;
             margin-bottom: 15px;
             line-height: 1.5;
-            margin-top: -30px;
+            margin-top: 0px;
         }
         .alert-add {
             background-color: #4BB543; /* Green for add */
@@ -33,9 +33,6 @@
         }
     </style>
     <br/>
-    <h4>Детали за менторство</h4>
-
-
     <div th:if="${addMessage}" class="alert alert-add">
         <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
         <span th:text="${addMessage}"></span>
@@ -48,6 +45,8 @@
         <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
         <span th:text="${deleteMessage}"></span>
     </div>
+
+    <h4>Детали за менторство</h4>
     <br/>
 
 
