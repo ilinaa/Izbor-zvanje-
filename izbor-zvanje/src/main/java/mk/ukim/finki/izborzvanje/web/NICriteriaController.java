@@ -104,6 +104,10 @@ public class NICriteriaController {
                     }
 
                     model.addAttribute("criteriaDetails", "/ni-criteria/projects.html");
+                    if(this.projectsService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
+                        model.addAttribute("calculatedPoints",0.0);
+                    else
+                        model.addAttribute("calculatedPoints", this.projectsService.calculatePointsByUserAndCriteriaId(username, criteriaId).points);
                 }
             }
 
