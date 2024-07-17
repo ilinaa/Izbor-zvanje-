@@ -90,10 +90,49 @@
         .back-button .fa {
             margin-right: 5px;
         }
+
+        /* Edit and delete alert windows */
+        .alert {
+            padding: 5px 10px;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            margin-top: 0;
+        }
+
+        .alert-edit{
+            background-color: #E9C874;
+        }
+
+        .alert-delete{
+            background-color: #A34343;
+        }
+
+        .alert-close {
+            margin-left: 15px;
+            color: white;
+            font-weight: bold;
+            float: right;
+            font-size: 20px;
+            line-height: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
     </style>
 </head>
 <body>
     <div layout:fragment="content" class="content">
+
+        <!-- Edit and delete alert messages -->
+        <div th:if="${editMessage}" class="alert alert-edit">
+            <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+            <span th:text="${editMessage}"></span>
+        </div>
+        <div th:if="${deleteMessage}" class="alert alert-delete">
+            <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+            <span th:text="${deleteMessage}"></span>
+        </div>
+
         <!-- Teaching Criteria Table -->
         <h4>Критериуми за настава</h4>
         <table>
