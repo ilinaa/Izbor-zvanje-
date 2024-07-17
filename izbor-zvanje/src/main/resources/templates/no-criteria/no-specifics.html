@@ -156,8 +156,8 @@
 
                 <div class="search-box small-search-box">
                     <div class="search-row">
-                        <input class="search-input-small" type="text" id="input-box-member" placeholder="Search" autocomplete="off">
-                        <input type="hidden" id="selected-id-member" name="criteriaId">
+                        <input required class="search-input-small" type="text" id="input-box-member" placeholder="Search" autocomplete="off">
+                        <input  type="hidden" id="selected-id-member" name="criteriaId">
                         <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
                     </div>
                     <div class="result-box-member">
@@ -170,7 +170,7 @@
                 </div>
                 <br/>
                 <label style="font-size: 15px;" for="numberOfStudentsForMentorship">Број на студенти: </label>
-                <input type="text" name="numberOfStudentsForMentorship" class="form-text-input" id="numberOfStudentsForMentorship">
+                <input required type="text" name="numberOfStudentsForMentorship" class="form-text-input" id="numberOfStudentsForMentorship">
                 <button type="submit" class="btn btn-submit">Submit</button>
             </form>
             <br/>
@@ -180,7 +180,7 @@
                 <label class="bold-label" for="input-box-work">Критериуми за учебници / дела</label><br/>
                 <div class="search-box small-search-box">
                     <div class="search-row">
-                        <input class="search-input-small" type="text" id="input-box-work" placeholder="Search" autocomplete="off">
+                        <input required class="search-input-small" type="text" id="input-box-work" placeholder="Search" autocomplete="off">
                         <input type="hidden" id="selected-id-work" name="criteriaId">
                         <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
                     </div>
@@ -194,7 +194,7 @@
                 </div>
                 <br/>
                 <label for="titleOfWork">Наслов: </label>
-                <input type="text" name="titleOfWork" class="form-text-input" id="titleOfWork">
+                <input required type="text" name="titleOfWork" class="form-text-input" id="titleOfWork">
                 <button type="submit" class="btn btn-submit">Submit</button>
             </form>
         </div>
