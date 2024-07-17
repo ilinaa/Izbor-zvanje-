@@ -118,7 +118,7 @@
         <tr>
             <!-- Add form -->
             <form name="add-form-no" th:method="post" th:action="@{'/Criteria/NO/' + ${criteria.getId()}}">
-                <td><input type="text" id="yearOfStudies" name="yearOfStudies"></td>
+                <td><input required type="text" id="yearOfStudies" name="yearOfStudies"></td>
                 <td>
                     <select id="select-subject" name="subjectId" class="form-select"
                             aria-label="Default select example">
@@ -136,8 +136,8 @@
                         </option>
                     </select>
                 </td>
-                <td><input type="number" id="numberOfClasses" name="numberOfClasses"></td>
-                <td><input type="number" id="numberOfStudents" name="numberOfStudents"></td>
+                <td><input required type="number" id="numberOfClasses" name="numberOfClasses"></td>
+                <td><input  required type="number" id="numberOfStudents" name="numberOfStudents"></td>
                 <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
             </form>
         </tr>
@@ -147,7 +147,7 @@
             <!-- Edit Form -->
             <form name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
                   th:action="@{'/Criteria/NO/' + ${criteria.getId()} + '/' + ${noCriteriaId}}">
-                <td><input type="text" name="yearOfStudies" th:value="${item.getSchoolYear()}"></td>
+                <td><input required type="text" name="yearOfStudies" th:value="${item.getSchoolYear()}"></td>
                 <td>
                     <select name="subjectId" class="form-select" aria-label="Default select example">
                         <option th:each="s : ${subjects}"
@@ -166,8 +166,8 @@
                         </option>
                     </select>
                 </td>
-                <td><input type="number" name="numberOfClasses" th:value="${item.getNumberOfClasses()}"></td>
-                <td><input type="number" name="numberOfStudents" th:value="${item.getStudents()}"></td>
+                <td><input required type="number" name="numberOfClasses" th:value="${item.getNumberOfClasses()}"></td>
+                <td><input required type="number" name="numberOfStudents" th:value="${item.getStudents()}"></td>
                 <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
             </form>
 
