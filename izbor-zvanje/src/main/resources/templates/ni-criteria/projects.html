@@ -66,10 +66,10 @@
             <tbody>
             <tr>
                 <form name="ni-add-form-projects" th:method="post" th:action="@{'/Criteria/NI/projects/' + ${criteria.id}}">
-                    <td><input type="text" id="Title" name="Title"></td>
+                    <td><input required type="text" id="Title" name="Title"></td>
                     <td><input type="text" id="fundedBy" name="fundedBy"></td>
-                    <td><input type="text" id="yearStart" name="yearStart"></td>
-                    <td><input type="text" id="yearEnd" name="yearEnd"></td>
+                    <td><input required type="text" id="yearStart" name="yearStart"></td>
+                    <td><input required type="text" id="yearEnd" name="yearEnd"></td>
                     <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
                 </form>
             </tr>
@@ -77,10 +77,10 @@
             <tr th:each="item : ${projects}">
                 <form name="ni-edit-form-projects" th:if="${niCriteriaId == item.getId()}"  th:method="post"
                       th:action="@{'/Criteria/NI/edit/projects/' + ${criteria.id} + '/' + ${item.id}}">
-                    <td><input type="text" name="Title" th:value="${item.Title}"></td>
+                    <td><input required type="text" name="Title" th:value="${item.Title}"></td>
                     <td><input type="text" name="fundedBy" th:value="${item.fundedBy}"></td>
-                    <td><input type="text" name="yearStart" th:value="${item.yearStart}"></td>
-                    <td><input type="text" name="yearEnd" th:value="${item.yearEnd}"></td>
+                    <td><input required type="text" name="yearStart" th:value="${item.yearStart}"></td>
+                    <td><input required type="text" name="yearEnd" th:value="${item.yearEnd}"></td>
                     <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
                 </form>
 
