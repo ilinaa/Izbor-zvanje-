@@ -64,10 +64,10 @@
             <tbody>
             <tr>
                 <form name="ni-add-form" th:method="post" th:action="@{'/Criteria/NI/mentoring/' + ${criteria.id}}" >
-                    <td><input type="text" name="index"></td>
-                    <td><input type="text" name="name" ></td>
-                    <td><input type="text" name="lastName"></td>
-                    <td><input type="text" name="title"></td>
+                    <td><input required type="text" name="index"></td>
+                    <td><input required type="text" name="name" ></td>
+                    <td><input required type="text" name="lastName"></td>
+                    <td><input required type="text" name="title"></td>
                     <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
                 </form>
             </tr>
@@ -75,10 +75,10 @@
                 <!-- Edit Form -->
                 <form name="sp-edit-form" th:if="${niCriteriaId == item.getId()}" th:method="POST"
                       th:action="@{'/Criteria/NI/edit/mentoring/' + ${criteria.id} + '/' + ${item.id}}">
-                    <td><input type="text" name="index" th:value="${item.student.index}"></td>
-                    <td><input type="text" name="name" th:value="${item.student.name}"></td>
-                    <td><input type="text" name="lastName" th:value="${item.student.lastName}"></td>
-                    <td><input type="text" name="title" th:value="${item.title}"></td>
+                    <td><input required type="text" name="index" th:value="${item.student.index}"></td>
+                    <td><input required type="text" name="name" th:value="${item.student.name}"></td>
+                    <td><input required type="text" name="lastName" th:value="${item.student.lastName}"></td>
+                    <td><input required type="text" name="title" th:value="${item.title}"></td>
                     <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
                 </form>
 

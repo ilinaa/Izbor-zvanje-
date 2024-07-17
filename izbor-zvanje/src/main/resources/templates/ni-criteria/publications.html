@@ -66,11 +66,11 @@
             <tbody>
             <tr>
                 <form name="ni-add-form-publications" th:method="post" th:action="@{'/Criteria/NI/publications/' + ${criteria.id}}">
-                    <td><input type="text" id="authors" name="authors"></td>
-                    <td><input type="text" id="Title" name="Title"></td>
-                    <td><input type="text" id="locationName" name="locationName"></td>
-                    <td><input type="text" id="year" name="year"></td>
-                    <td><input type="text" id="NoOfAuthors" name="NoOfAuthors"></td>
+                    <td><input required type="text" id="authors" name="authors"></td>
+                    <td><input required type="text" id="Title" name="Title"></td>
+                    <td><input required type="text" id="locationName" name="locationName"></td>
+                    <td><input required type="text" id="year" name="year"></td>
+                    <td><input required type="text" id="NoOfAuthors" name="NoOfAuthors"></td>
                     <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
                 </form>
             </tr>
@@ -78,11 +78,11 @@
             <tr th:each="item : ${publications}">
                 <form name="ni-edit-form-publications" th:if="${niCriteriaId == item.getId()}"  th:method="post"
                       th:action="@{'/Criteria/NI/edit/publications/' + ${criteria.id} + '/' + ${item.id}}">
-                    <td><input type="text" name="authors" th:value="${item.authors}"></td>
-                    <td><input type="text" name="Title" th:value="${item.Title}"></td>
-                    <td><input type="text" name="locationName" th:value="${item.locationName}"></td>
-                    <td><input type="text" name="year" th:value="${item.year}"></td>
-                    <td><input type="text" name="NoOfAuthors" th:value="${item.NoOfAuthors}"></td>
+                    <td><input required type="text" name="authors" th:value="${item.authors}"></td>
+                    <td><input required type="text" name="Title" th:value="${item.Title}"></td>
+                    <td><input required type="text" name="locationName" th:value="${item.locationName}"></td>
+                    <td><input required type="text" name="year" th:value="${item.year}"></td>
+                    <td><input required type="text" name="NoOfAuthors" th:value="${item.NoOfAuthors}"></td>
                     <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
                 </form>
 
