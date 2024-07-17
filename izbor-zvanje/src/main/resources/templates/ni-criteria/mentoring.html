@@ -6,14 +6,50 @@
         a {
             text-decoration: none; /* This removes the underline from all anchor tags */
         }
+        .alert {
+            padding: 5px 10px;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            margin-top: -30px;
+        }
+        .alert-add {
+            background-color: #4BB543; /* Green for add */
+        }
+        .alert-edit {
+            background-color: #E9C874; /* Yellow for edit */
+        }
+        .alert-delete {
+            background-color: #A34343; /* Red for delete */
+        }
+        .alert-close {
+            margin-left: 15px;
+            color: white;
+            font-weight: bold;
+            float: right;
+            font-size: 20px;
+            line-height: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
     </style>
     <br/>
     <h4>Детали за менторство</h4>
 
-    <!-- Display success message -->
-    <div th:if="${message}" class="alert alert-success" role="alert">
-        <span th:text="${message}"></span>
+
+    <div th:if="${addMessage}" class="alert alert-add">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${addMessage}"></span>
     </div>
+    <div th:if="${editMessage}" class="alert alert-edit">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${editMessage}"></span>
+    </div>
+    <div th:if="${deleteMessage}" class="alert alert-delete">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${deleteMessage}"></span>
+    </div>
+
     <br/>
         <table>
             <thead>
