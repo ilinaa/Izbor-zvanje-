@@ -15,12 +15,12 @@ public interface SPCriteriaService {
     List<SPCriteria> listAllSPCriteria();
     SPCriteria findById(Long id);
 
-    SPCriteria create(Criteria criteria, User user, String name, Integer year);
+    SPCriteria create(Criteria criteria, User user, String name, String year);
     List<SPCriteria> findByCriteriaIdAndUser (Long id, User user);
 
     List<CriteriaDto> calculateCriteriaPointsByUser(String userId);
 
-    Optional<SPCriteria> edit(Long id, String name, Integer year);
+    Optional<SPCriteria> edit(Long id, String name, String year);
 
     SPCriteria delete(Long id);
 
