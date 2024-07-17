@@ -85,11 +85,14 @@
         /* Success alert window */
         .alert {
             padding: 5px 10px;
-            background-color: #4BB543;
             color: white;
             margin-bottom: 15px;
             line-height: 1.5;
             margin-top: -30px;
+        }
+
+        .alert-add {
+            background-color: #4BB543;
         }
 
         .alert-close {
@@ -106,7 +109,9 @@
 </head>
 <body>
     <h3 id="title">Критериуми во областа на Наставна-Образовна дејност</h3>
-    <div th:if="${successMessage}" class="alert">
+
+    <!-- Success alert message -->
+    <div th:if="${successMessage}" class="alert alert-add">
         <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
         <span th:text="${successMessage}"></span>
     </div>

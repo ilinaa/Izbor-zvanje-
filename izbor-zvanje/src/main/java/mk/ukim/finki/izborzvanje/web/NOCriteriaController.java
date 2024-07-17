@@ -91,7 +91,8 @@ public class NOCriteriaController {
                               @RequestParam String subjectId,
                               @RequestParam TypeOfClass typeOfClass,
                               @RequestParam Integer numberOfClasses,
-                              @RequestParam Integer numberOfStudents){
+                              @RequestParam Integer numberOfStudents,
+                              RedirectAttributes redirectAttributes){
 
         Criteria criteria = this.criteriaService.findById(criteriaId);
         String username = req.getRemoteUser();
@@ -102,6 +103,7 @@ public class NOCriteriaController {
         String semester = subject.getSemester().toString();
 
         noCriteriaService.create(criteria, user, yearOfStudies, subjectName, semester, typeOfClass, numberOfClasses, numberOfStudents);
+        redirectAttributes.addFlashAttribute("successMessageTable", "Успешно внесена ставка!");
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
 
@@ -112,16 +114,20 @@ public class NOCriteriaController {
                                @RequestParam String subjectId,
                                @RequestParam TypeOfClass typeOfClass,
                                @RequestParam Integer numberOfClasses,
-                               @RequestParam Integer numberOfStudents){
+                               @RequestParam Integer numberOfStudents,
+                               RedirectAttributes redirectAttributes){
         noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
+        redirectAttributes.addFlashAttribute("editMessageTable", "Успешно променета ставка!");
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
 
     @PostMapping("/delete/{criteriaId}/{noCriteriaId}")
     public String deleteCriteria(@PathVariable Long criteriaId,
-                                 @PathVariable Long noCriteriaId){
+                                 @PathVariable Long noCriteriaId,
+                                 RedirectAttributes redirectAttributes){
 
         noCriteriaService.delete(noCriteriaId);
+        redirectAttributes.addFlashAttribute("deleteMessageTable", "Успешно избришана ставка!");
         return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
     }
 
@@ -231,21 +237,25 @@ public class NOCriteriaController {
     public String editItem(@PathVariable Long criteriaId,
                                @PathVariable Long noCriteriaId,
                                @RequestParam(required = false) Integer studentsForMentorship,
-                               @RequestParam(required = false) String nameOfWorkTitle){
+                               @RequestParam(required = false) String nameOfWorkTitle,
+                               RedirectAttributes redirectAttributes){
 
         if(nameOfWorkTitle!=null){
             noCriteriaService.edit(noCriteriaId, nameOfWorkTitle);
         }else if(studentsForMentorship != null){
             noCriteriaService.edit(noCriteriaId, studentsForMentorship);
         }
+        redirectAttributes.addFlashAttribute("editMessage", "Успешно променета ставка!");
         return "redirect:/Criteria/NO/items";
     }
 
     @PostMapping("/deleteItem/{criteriaId}/{noCriteriaId}")
     public String deleteItem(@PathVariable Long criteriaId,
-                             @PathVariable Long noCriteriaId){
+                             @PathVariable Long noCriteriaId,
+                             RedirectAttributes redirectAttributes){
 
         noCriteriaService.delete(noCriteriaId);
+        redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришана ставка!");
         return "redirect:/Criteria/NO/items";
     }
 }

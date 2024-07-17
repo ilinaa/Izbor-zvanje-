@@ -55,8 +55,53 @@
             margin: 0;
         }
 
+        /* Success, edit, delete alert windows */
+        .alert {
+            padding: 5px 10px;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            margin-top: 0;
+        }
 
+        .alert-add{
+            background-color: #4BB543;
+        }
+
+        .alert-edit{
+            background-color: #E9C874;
+        }
+
+        .alert-delete{
+            background-color: #A34343;
+        }
+
+        .alert-close {
+            margin-left: 15px;
+            color: white;
+            font-weight: bold;
+            float: right;
+            font-size: 20px;
+            line-height: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
     </style>
+
+    <!-- Add, edit and delete alert messages -->
+    <div th:if="${successMessageTable}" class="alert alert-add">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${successMessageTable}"></span>
+    </div>
+    <div th:if="${editMessageTable}" class="alert alert-edit">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${editMessageTable}"></span>
+    </div>
+    <div th:if="${deleteMessageTable}" class="alert alert-delete">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${deleteMessageTable}"></span>
+    </div>
+
     <h5 th:text="${criteria.getName()}"></h5>
     <table class="table" id="tbl">
         <thead>
