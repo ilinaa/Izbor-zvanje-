@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .content {
+            margin-top: 20px;
+        }
+        h4{
+            margin-top: 30px;
+        }
+
+        /* Table css */
+        table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .table-header {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        .criteria-column {
+            width: 30%;
+        }
+        .students-column, .work-title-column {
+            width: 20%;
+        }
+        .action-column {
+            width: 5%;
+            text-align: center;
+        }
+        .action-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .first-table {
+            width: 50%;
+        }
+
+        /* Back button */
+        .back-button {
+            color: #000;
+            cursor: pointer;
+            display: inline-block;
+            font-family: inherit;
+            font-size: 0.9em;
+            line-height: 24px;
+            padding: 3px 8px;
+            margin-top: 10px;
+            text-align: left;
+            text-decoration: none;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            vertical-align: middle;
+            width: auto;
+            white-space: nowrap;
+            transition: text-decoration 0.3s ease, background-color 0.3s ease;
+            border: none;
+            background-color: #f7f7f7;
+            border-radius: 5px;
+        }
+
+        .back-button:hover {
+            text-decoration: underline;
+            background-color: #e0e0e0;
+        }
+
+        .back-button:focus {
+            border-color: #008296;
+            box-shadow: rgba(213, 217, 217, .5) 0 2px 5px 0;
+            outline: 0;
+        }
+
+        .back-button .fa {
+            margin-right: 5px;
+        }
+
+        /* Edit and delete alert windows */
+        .alert {
+            padding: 5px 10px;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            margin-top: 0;
+        }
+
+        .alert-edit{
+            background-color: #E9C874;
+        }
+
+        .alert-delete{
+            background-color: #A34343;
+        }
+
+        .alert-close {
+            margin-left: 15px;
+            color: white;
+            font-weight: bold;
+            float: right;
+            font-size: 20px;
+            line-height: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+<div th:each="key: ${keySet}"><h4 th:text="${key.name}"></h4>
+    <table>
+        <thead>
+        <tr class="table-header">
+            <th class="criteria-column">Име</th>
+            <th>Година</th>
+            <th>Поени</th>
+            <th class="action-column">Акција</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${criteriaListHashMap.get(key)}">
+            <td class="criteria-column first-table" th:text="${item.getName()}"></td>
+            <td th:text="${item.getYear()}"></td>
+            <td th:text="${key.points}"></td>
+            <td class="action-column">
+                <div class="action-container">
+                    <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                        <button type="submit" class="delete-button">
+                            <i class="fa-solid fa-trash fa-l delete-icon"></i>
+                        </button>
+                    </form>
+                </div>
+            </td>
+
+        </tr>
+        </tbody>
+    </table></div>
+</div>
+</body>
+</html>
