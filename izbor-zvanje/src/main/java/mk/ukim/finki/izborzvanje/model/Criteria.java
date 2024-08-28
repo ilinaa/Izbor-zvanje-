@@ -18,10 +18,6 @@ public class Criteria {
     private String name; // prv ciklus
     @Getter
     private double points; //2
-
-//    @OneToMany(mappedBy = "criteria")
-//    private NOCriteria noCriteria; //1 Sasho , 2 Ana
-
     @Enumerated(EnumType.STRING)
     private Field field; // NO, NI, SP
     private boolean ActivitiesOfWiderInterest;

@@ -1,15 +1,18 @@
 package mk.ukim.finki.izborzvanje.service.impl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.exceptions.SPCriteriaNotFoundException;
+import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
 import mk.ukim.finki.izborzvanje.repository.SPCriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.SPCriteriaService;
 import mk.ukim.finki.izborzvanje.model.User;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import java.util.Optional;
@@ -19,9 +22,11 @@ import java.util.Optional;
 public class SPCriteriaServiceImpl implements SPCriteriaService {
 
     private final SPCriteriaRepository spCriteriaRepository;
+    private final CriteriaRepository criteriaRepository;
 
-    public SPCriteriaServiceImpl(SPCriteriaRepository spCriteriaRepository) {
+    public SPCriteriaServiceImpl(SPCriteriaRepository spCriteriaRepository, CriteriaRepository criteriaRepository) {
         this.spCriteriaRepository = spCriteriaRepository;
+        this.criteriaRepository = criteriaRepository;
     }
 
     @Override
@@ -42,6 +47,11 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
     @Override
     public List<SPCriteria> findByCriteriaIdAndUser(Long id, User user) {
         return this.spCriteriaRepository.findByCriteriaIdAndUser(id,user);
+    }
+
+    @Override
+    public List<SPCriteria> findByUser(User user) {
+        return this.spCriteriaRepository.findByUser(user);
     }
 
     @Override
@@ -84,5 +94,18 @@ public class SPCriteriaServiceImpl implements SPCriteriaService {
             points = ((Number) result[1]).doubleValue();
         }
         return new CriteriaDto(name, points, false);
+    }
+
+    @Override
+    public HashMap<Criteria, List<SPCriteria>> getSPCriteriaGroupedByCriteria(User user) {
+        HashMap<Criteria,List<SPCriteria>>  allSPCriteriaGroupedByCriteria = new HashMap<>();
+        List<Criteria> criteriaList = criteriaRepository.findCriteriaByField(Field.SP);
+        for(Criteria criteria : criteriaList){
+            List<SPCriteria> spCriteriaList = spCriteriaRepository.findByCriteriaIdAndUser(criteria.getId(),user);
+            if(!spCriteriaList.isEmpty()){
+                allSPCriteriaGroupedByCriteria.put(criteria,spCriteriaList);
+            }
+        }
+        return allSPCriteriaGroupedByCriteria;
     }
 }

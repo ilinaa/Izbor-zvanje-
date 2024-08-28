@@ -11,6 +11,9 @@ import java.util.List;
 public interface SPCriteriaRepository extends JpaRepository<SPCriteria, Long> {
     List<SPCriteria> findByCriteriaIdAndUser(Long id, User user);
 
+    List<SPCriteria> findByUser(User user);
+
+
     @Query(value = "SELECT c.name AS name, COUNT(*) * c.points AS points , c.activities_of_wider_interest AS activitiesOfWiderInterest " +
             "FROM SPCriteria sp " +
             "JOIN Criteria c ON sp.criteria_id = c.id " +
