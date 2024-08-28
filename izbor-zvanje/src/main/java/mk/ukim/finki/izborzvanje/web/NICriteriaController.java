@@ -2,9 +2,11 @@ package mk.ukim.finki.izborzvanje.web;
 
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.Enumerations.NIEnumeration;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
+import mk.ukim.finki.izborzvanje.model.NOCriteria;
 import mk.ukim.finki.izborzvanje.model.Student;
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
@@ -18,6 +20,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Controller
@@ -61,7 +64,8 @@ public class NICriteriaController {
             {
                 model.addAttribute("niCriteriaId", niCriteriaId);
             }
-            if (criteriaId >= 31  && criteriaId <= 34) {
+            Criteria criteria = criteriaService.findById(criteriaId);
+            if (criteria.getNiEnumeration() == NIEnumeration.MENTORING) {
                 Long nid = mentoringService.findCriteriaID(criteriaId).getId();
                 if (mentoringService.findByCriteriaIdAndUser(criteriaId, user) != null) {
                     List<Mentoring> mentoring = mentoringService.findByCriteriaIdAndUser(criteriaId, user);
@@ -78,7 +82,7 @@ public class NICriteriaController {
                 }
             }
 
-            if (criteriaId >= 40 && criteriaId <= 69 ) {
+            if (criteria.getNiEnumeration() == NIEnumeration.PUBLICATIONS ) {
                 Long nid = publicationsService.findCriteriaID(criteriaId).getId();
                 if (publicationsService.findByCriteriaIdAndUser(criteriaId, user) != null) {
                     List<Publications> publications = publicationsService.findByCriteriaIdAndUser(criteriaId, user);
@@ -95,7 +99,7 @@ public class NICriteriaController {
                 }
             }
 
-            if (criteriaId >= 35 && criteriaId <= 39 ) {
+            if (criteria.getNiEnumeration() == NIEnumeration.PROJECTS ) {
                 Long nid = projectsService.findCriteriaID(criteriaId).getId();
                 if (projectsService.findByCriteriaIdAndUser(criteriaId, user) != null) {
                     List<Projects> projects = projectsService.findByCriteriaIdAndUser(criteriaId, user);
@@ -309,6 +313,23 @@ public class NICriteriaController {
 
         redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришавте ставка!");
         return "redirect:/Criteria/NI?criteriaId=" + criteriaId;
+    }
+
+    @GetMapping("/items")
+    public String showItems(HttpServletRequest req,
+                            @RequestParam(required = false) Long criteriaId,
+                            Model model){
+
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+
+        List<Publications> publications = publicationsService.findByCriteriaIdAndUser(criteriaId, user);
+        List<Mentoring> mentoring = mentoringService.findByCriteriaIdAndUser(criteriaId, user);
+        List<Projects> projects = projectsService.findByCriteriaIdAndUser(criteriaId, user);
+
+
+
+        return "/ni-criteria/ni-items";
     }
 
 }

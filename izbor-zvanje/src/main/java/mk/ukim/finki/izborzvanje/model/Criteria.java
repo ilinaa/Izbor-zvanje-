@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
+import mk.ukim.finki.izborzvanje.model.Enumerations.NIEnumeration;
 
 
 @Entity
@@ -25,6 +26,8 @@ public class Criteria {
     @Enumerated(EnumType.STRING)
     private Field field; // NO, NI, SP
     private boolean ActivitiesOfWiderInterest;
+    @Enumerated(EnumType.STRING)
+    private NIEnumeration niEnumeration;
     //bool mentoring, bool project , bool publ
 
     public Criteria(String name, double points, Field field) {
