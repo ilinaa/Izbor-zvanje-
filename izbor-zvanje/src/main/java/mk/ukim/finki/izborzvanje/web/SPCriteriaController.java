@@ -1,5 +1,6 @@
 package mk.ukim.finki.izborzvanje.web;
 
+import jakarta.persistence.Entity;
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
@@ -17,10 +18,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.security.KeyStore;
+import java.util.*;
 
 @Controller
 @RequestMapping("/Criteria/SP")
@@ -117,6 +116,19 @@ public class SPCriteriaController {
         spCriteriaService.delete(spCriteriaId);
         redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришана ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
+    }
+
+    @GetMapping("/items")
+    public String showItems(HttpServletRequest req,
+                            @RequestParam(required = false) Long spCriteriaId,
+                            Model model){
+
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+        HashMap<Criteria, List<SPCriteria>> criteriaListHashMap = this.spCriteriaService.getSPCriteriaGroupedByCriteria(user);
+         model.addAttribute("criteriaListHashMap", criteriaListHashMap);
+        model.addAttribute("keySet", criteriaListHashMap.keySet());
+        return "/sp-criteria/sp-items";
     }
 
 }
