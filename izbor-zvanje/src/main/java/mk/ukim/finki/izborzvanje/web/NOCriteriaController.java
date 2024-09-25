@@ -118,7 +118,7 @@ public class NOCriteriaController {
                                RedirectAttributes redirectAttributes){
         noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
         redirectAttributes.addFlashAttribute("editMessageTable", "Успешно променета ставка!");
-        return "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+        return "redirect:/Criteria/NO/items";
     }
 
     @PostMapping("/delete/{criteriaId}/{noCriteriaId}")
@@ -135,6 +135,7 @@ public class NOCriteriaController {
     public String addTeachingCriteria(HttpServletRequest req,
                                       @RequestParam(name = "role", required = false) String role,
                                       @RequestParam(name = "type", required = false) String type,
+                                      @RequestParam(required = false) String newSubject,
                                       RedirectAttributes redirectAttributes) {
         String username = req.getRemoteUser();
         User user = userService.findById(username);
@@ -146,14 +147,15 @@ public class NOCriteriaController {
         }
 
         if ("lecture".equals(type)){
-            noCriteriaService.createTeachingNOCriteria(criteriaService.findById(7L),user);
+            noCriteriaService.createTeachingNewSubjectNOCriteria(criteriaService.findById(7L),newSubject, user);
         } else if ("exercises".equals(type)){
-            noCriteriaService.createTeachingNOCriteria(criteriaService.findById(8L),user);
+            noCriteriaService.createTeachingNewSubjectNOCriteria(criteriaService.findById(8L),newSubject,user);
         }
 
-        if (role!=null || type !=null){
+        if (role!=null || (type !=null && !newSubject.isEmpty())){
             redirectAttributes.addFlashAttribute("successMessage", "Успешно внесена ставка!");
         }
+
 
         return "redirect:/Criteria/NO";
     }
@@ -199,6 +201,9 @@ public class NOCriteriaController {
         List<NOCriteria> teachingCriteriaList = null;
         List<NOCriteria> mentorshipCriteriaList = null;
         List<NOCriteria> workCriteriaList = null;
+        List<NOCriteria> firstCycleCriteriaList = null;
+        List<NOCriteria> secondCycleCriteriaList = null;
+        List<NOCriteria> teachingNewSubjectCriteriaList = null;
 
         String username = req.getRemoteUser();
         User user = userService.findById(username);
@@ -206,9 +211,12 @@ public class NOCriteriaController {
 
         if (noCriteriaId!=null){
             model.addAttribute("noCriteriaId", noCriteriaId);
+            model.addAttribute("subjects", subjectService.getAllSubjects());
+            model.addAttribute("typeOfClassOptions", TypeOfClass.values());
         }
 
-        List<Long> validTeachingIds = Arrays.asList(4L, 5L, 7L, 8L);
+        List<Long> validTeachingIds = Arrays.asList(4L, 5L);
+        List<Long> validNewSubjectTeachingIds = Arrays.asList(7L, 8L);
         List<Long> validMentorshipIds = Arrays.asList(10L, 11L, 12L, 13L, 14L, 15L);
         List<Long> validWorkTitleIds = Arrays.asList(16L, 17L, 18L, 19L, 20L, 21L, 22L, 23L, 24L, 25L, 26L, 27L, 28L, 29L, 30L);
 
@@ -216,14 +224,92 @@ public class NOCriteriaController {
                 .filter(noCriteria -> validTeachingIds.contains(noCriteria.getCriteria().getId()))
                 .toList();
         model.addAttribute("teachingCriteriaList", teachingCriteriaList);
+        List<CriteriaDto> teachingCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> validTeachingIds.contains(noCriteria.getCriteria().getId()))
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        noCriteria.getCriteria().getPoints(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("teachingCriteriaDtos", teachingCriteriaDtos);
+
+        teachingNewSubjectCriteriaList = noCriteriaList.stream()
+                .filter(noCriteria -> validNewSubjectTeachingIds.contains(noCriteria.getCriteria().getId()))
+                .toList();
+        model.addAttribute("teachingNewSubjectCriteriaList", teachingNewSubjectCriteriaList);
+        List<CriteriaDto> teachingNewSubjectCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> validNewSubjectTeachingIds.contains(noCriteria.getCriteria().getId()))
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        noCriteria.getCriteria().getPoints(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("teachingNewSubjectCriteriaDtos", teachingNewSubjectCriteriaDtos);
+
         mentorshipCriteriaList = noCriteriaList.stream()
                 .filter(noCriteria -> validMentorshipIds.contains(noCriteria.getCriteria().getId()))
                 .toList();
         model.addAttribute("mentorshipCriteriaList", mentorshipCriteriaList);
+        List<CriteriaDto> mentorshipCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> validMentorshipIds.contains(noCriteria.getCriteria().getId()))
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        noCriteria.getCriteria().getPoints() * noCriteria.getStudentsForMentorship(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("mentorshipCriteriaDtos", mentorshipCriteriaDtos);
+
         workCriteriaList = noCriteriaList.stream()
                 .filter(noCriteria -> validWorkTitleIds.contains(noCriteria.getCriteria().getId()))
                 .toList();
         model.addAttribute("workCriteriaList", workCriteriaList);
+        List<CriteriaDto> workCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> validWorkTitleIds.contains(noCriteria.getCriteria().getId()))
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        noCriteria.getCriteria().getPoints(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("workCriteriaDtos", workCriteriaDtos);
+
+        //only for first cycle table
+        firstCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() ==1L ).toList();
+        model.addAttribute("firstCycleCriteriaList", firstCycleCriteriaList);
+        // Fetch the list of noCriteria
+        List<CriteriaDto> firstCycleCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> noCriteria.getCriteria().getId() == 1L)
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        noCriteria.getCriteria().getPoints() * 15 * noCriteria.getNumberOfClasses(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("firstCriteriaDtos", firstCycleCriteriaDtos);   // For points data
+
+
+
+        secondCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() == 2L ).toList();
+        model.addAttribute("secondCycleCriteriaList", secondCycleCriteriaList);
+
+        List<CriteriaDto> secondCycleCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> noCriteria.getCriteria().getId() == 2L)
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        noCriteria.getCriteria().getPoints() * 15 * noCriteria.getNumberOfClasses(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("secondCriteriaDtos", secondCycleCriteriaDtos);
 
 
         if (!noCriteriaList.isEmpty()) {
@@ -238,12 +324,15 @@ public class NOCriteriaController {
                                @PathVariable Long noCriteriaId,
                                @RequestParam(required = false) Integer studentsForMentorship,
                                @RequestParam(required = false) String nameOfWorkTitle,
+                               @RequestParam(required = false) String newSubject,
                                RedirectAttributes redirectAttributes){
 
         if(nameOfWorkTitle!=null){
             noCriteriaService.edit(noCriteriaId, nameOfWorkTitle);
-        }else if(studentsForMentorship != null){
+        }if(studentsForMentorship != null){
             noCriteriaService.edit(noCriteriaId, studentsForMentorship);
+        }else if(newSubject!=null){
+            noCriteriaService.editSubject(noCriteriaId,newSubject);
         }
         redirectAttributes.addFlashAttribute("editMessage", "Успешно променета ставка!");
         return "redirect:/Criteria/NO/items";

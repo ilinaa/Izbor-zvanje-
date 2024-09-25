@@ -141,53 +141,6 @@
                 <td class="action-column"><input type="submit" name="add-submit" value="Submit" class="btn btn-outline-secondary"></td>
             </form>
         </tr>
-
-        <!-- Edit and Display Rows -->
-        <tr th:each="item : ${noCriteriaList}">
-            <!-- Edit Form -->
-            <form name="edit-form-no" th:if="${noCriteriaId == item.getId()}" th:method="POST"
-                  th:action="@{'/Criteria/NO/' + ${criteria.getId()} + '/' + ${noCriteriaId}}">
-                <td><input required type="text" name="yearOfStudies" th:value="${item.getSchoolYear()}"></td>
-                <td>
-                    <select name="subjectId" class="form-select" aria-label="Default select example">
-                        <option th:each="s : ${subjects}"
-                                th:value="${s.name}"
-                                th:text="${s.name}"
-                                th:selected="${s.name == item.getSubject()}">
-                        </option>
-                    </select>
-                </td>
-                <td>
-                    <select name="typeOfClass" class="form-select" aria-label="Default select example">
-                        <option th:each="type : ${typeOfClassOptions}"
-                                th:value="${type.name}"
-                                th:text="${type.name}"
-                                th:selected="${type.name == item.getTypeOfClass().toString()}">
-                        </option>
-                    </select>
-                </td>
-                <td><input required type="number" name="numberOfClasses" th:value="${item.getNumberOfClasses()}"></td>
-                <td><input required type="number" name="numberOfStudents" th:value="${item.getStudents()}"></td>
-                <td class="action-column"><input type="submit" name="edit-submit" value="Save" class="btn btn-outline-secondary"></td>
-            </form>
-
-            <!-- Display Data -->
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSchoolYear()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getSubject()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getTypeOfClass()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getNumberOfClasses()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" th:text="${item.getStudents()}"></td>
-            <td th:if="${noCriteriaId != item.getId()}" class="action-column">
-                <a class="edit-button" th:href="@{/Criteria/NO(noCriteriaId=${item.getId()}, criteriaId=${criteria.getId()})}">
-                    <i class="fa-regular fa-pen-to-square fa-lg space-between edit-icon"></i>
-                </a>
-                <form th:action="@{'/Criteria/NO/delete/' + ${criteria.getId()} + '/' + ${item.getId()}}" th:method="DELETE" class="delete-button" style="display: inline;">
-                    <button type="submit">
-                        <i class="fa-solid fa-trash fa-l delete-icon"></i>
-                    </button>
-                </form>
-            </td>
-        </tr>
         <tr>
             <td colspan="5" style="border: none;"></td>
             <td  class="points-column" style="background-color: #f8f9fa; font-weight: bold;">Вкупно: <span th:text="${calculatedNOPoints}"></span></td>
