@@ -9,6 +9,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -114,6 +116,7 @@ public class NOCriteriaController {
     @PostMapping("/{criteriaId}/{noCriteriaId}")
     public String editCriteria(@PathVariable Long criteriaId,
                                @PathVariable Long noCriteriaId,
+                               @RequestParam (required = false) Boolean main,
                                @RequestParam String yearOfStudies,
                                @RequestParam String subjectId,
                                @RequestParam TypeOfClass typeOfClass,
@@ -122,6 +125,9 @@ public class NOCriteriaController {
                                RedirectAttributes redirectAttributes){
         noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
         redirectAttributes.addFlashAttribute("editMessageTable", "Успешно променета ставка!");
+        if (main){
+            return  "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+        }
         return "redirect:/Criteria/NO/items";
     }
 
@@ -207,6 +213,7 @@ public class NOCriteriaController {
         List<NOCriteria> workCriteriaList = null;
         List<NOCriteria> firstCycleCriteriaList = null;
         List<NOCriteria> secondCycleCriteriaList = null;
+        List<NOCriteria> thirdCycleCriteriaList = null;
         List<NOCriteria> teachingNewSubjectCriteriaList = null;
 
         String username = req.getRemoteUser();
@@ -314,6 +321,21 @@ public class NOCriteriaController {
                 .collect(Collectors.toList());
 
         model.addAttribute("secondCriteriaDtos", secondCycleCriteriaDtos);
+
+        thirdCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() == 3L ).toList();
+        model.addAttribute("thirdCycleCriteriaList", thirdCycleCriteriaList);
+
+        List<CriteriaDto> thirdCycleCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> noCriteria.getCriteria().getId() == 3L)
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        new BigDecimal(noCriteria.getCriteria().getPoints() * 15 * noCriteria.getNumberOfClasses())
+                                .setScale(2, RoundingMode.HALF_UP).doubleValue(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("thirdCriteriaDtos", thirdCycleCriteriaDtos);
 
 
         if (!noCriteriaList.isEmpty()) {
