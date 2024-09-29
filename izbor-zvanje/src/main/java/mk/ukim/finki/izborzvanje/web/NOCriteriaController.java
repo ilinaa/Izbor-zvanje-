@@ -2,12 +2,8 @@ package mk.ukim.finki.izborzvanje.web;
 
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.*;
-import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
-import mk.ukim.finki.izborzvanje.service.CriteriaService;
-import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
-import mk.ukim.finki.izborzvanje.service.SubjectService;
-import mk.ukim.finki.izborzvanje.service.UserService;
+import mk.ukim.finki.izborzvanje.service.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -25,12 +21,14 @@ public class NOCriteriaController {
     private final NOCriteriaService noCriteriaService;
     private final UserService userService;
     private final SubjectService subjectService;
+    private final UserFirstTimeLoginService userFirstTimeLoginService;
 
-    public NOCriteriaController(CriteriaService criteriaService, NOCriteriaService noCriteriaService, UserService userService, SubjectService subjectService) {
+    public NOCriteriaController(CriteriaService criteriaService, NOCriteriaService noCriteriaService, UserService userService, SubjectService subjectService, UserFirstTimeLoginService userFirstTimeLoginService) {
         this.criteriaService = criteriaService;
         this.noCriteriaService = noCriteriaService;
         this.userService = userService;
         this.subjectService = subjectService;
+        this.userFirstTimeLoginService = userFirstTimeLoginService;
     }
 
     @GetMapping()
@@ -38,6 +36,9 @@ public class NOCriteriaController {
                                  @RequestParam(required = false) Long criteriaId,
                                  @RequestParam(required = false) Long noCriteriaId,
                                  Model model) {
+
+
+
         List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
         List<Subject> subjectList = subjectService.getAllSubjects();
         List<Criteria> cycleCriteriaList = null;
@@ -59,6 +60,9 @@ public class NOCriteriaController {
 
             String username = req.getRemoteUser();
             User user = userService.findById(username);
+
+            userFirstTimeLoginService.checkIfUserExistsInList(username);
+
             List<NOCriteria> noCriteriaList = noCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
 
             if(this.noCriteriaService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
