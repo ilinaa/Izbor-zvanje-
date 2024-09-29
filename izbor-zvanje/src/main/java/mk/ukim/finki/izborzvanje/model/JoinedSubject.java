@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+import mk.ukim.finki.izborzvanje.model.Enumerations.StudyCycle;
 import org.hibernate.Hibernate;
 
 import java.util.List;
@@ -37,6 +38,27 @@ public class JoinedSubject extends TrackedHistoryEntity {
     private Integer weeklyAuditoriumClasses;
 
     private Integer weeklyLabClasses;
+
+    @Enumerated(EnumType.STRING)
+    private StudyCycle cycle;
+
+    @Column(length = 4_000)
+    private String validationMessage;
+
+    public JoinedSubject(String id, String name, String codes, SemesterType semesterType,
+                         Subject mainSubject, Integer weeklyLecturesClasses, Integer weeklyAuditoriumClasses,
+                         Integer weeklyLabClasses, StudyCycle cycle, String validationMessage) {
+        this.abbreviation = id;
+        this.name = name;
+        this.codes = codes;
+        this.semesterType = semesterType;
+        this.mainSubject = mainSubject;
+        this.weeklyLecturesClasses = weeklyLecturesClasses;
+        this.weeklyAuditoriumClasses = weeklyAuditoriumClasses;
+        this.weeklyLabClasses = weeklyLabClasses;
+        this.cycle = cycle;
+        this.validationMessage = validationMessage;
+    }
 
     @Transient
     public List<String> codesList() {

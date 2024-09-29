@@ -19,10 +19,12 @@ public interface NOCriteriaService {
     NOCriteria createMentorshipNOCriteria(Criteria criteria, User user, int studentsForMentorship);
     NOCriteria createWorkNOCriteria(Criteria criteria, User user, String titleOfWork);
     NOCriteria createTeachingNOCriteria(Criteria criteria, User user);
+    NOCriteria createTeachingNewSubjectNOCriteria(Criteria criteria, String newSubject, User user);
 
     NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students);
     NOCriteria edit(Long criteriaId, int studentsForMentorship);
     NOCriteria edit(Long criteriaId, String nameOfWorkTitle);
+    NOCriteria editSubject(Long criteriaId, String newSubject);
     NOCriteria delete(Long criteriaId);
 
     List<NOCriteria> findByCriteriaIdAndUser (Long id, User user);
