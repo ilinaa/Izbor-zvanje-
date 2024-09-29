@@ -3,115 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>NO</title>
-    <style>
-        #title {
-            margin-bottom: 40px;
-            font-size: 36px;
-        }
-        .search-input-small {
-            flex: 1;
-            height: 30px;
-            background: transparent;
-            border: 0;
-            outline: 0;
-            font-size: 15px;
-            color: #333;
-        }
-        .bold-label {
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        /* Submit button css */
-        .btn-submit {
-            background-color: #478CCF;
-            color: #fff;
-            border: none;
-            border-radius: 30px;
-            padding: 5px 12px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-submit:hover {
-            background-color: #1677e3;
-            color: #fff;
-        }
-
-        .btn-submit:focus, .btn-submit:active {
-            background-color: #478CCF;
-            outline: none;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Kon stavki button css */
-        .custom-button {
-            color: #478CCF;
-            cursor: pointer;
-            display: inline-block;
-            font-family: inherit;
-            font-size: 0.9em;
-            line-height: 24px;
-            padding: 3px 8px;
-            margin-bottom: 50px;
-            text-align: left;
-            text-decoration: none;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: manipulation;
-            vertical-align: middle;
-            width: auto;
-            white-space: nowrap;
-            transition: text-decoration 0.3s ease, background-color 0.3s ease;
-            border: none;
-            background-color: #f7f7f7;
-            border-radius: 5px;
-        }
-
-        .custom-button:hover {
-            text-decoration: underline;
-            background-color: #e0e0e0;
-        }
-
-        .custom-button:focus {
-            border-color: #008296;
-            box-shadow: rgba(213, 217, 217, .5) 0 2px 5px 0;
-            outline: 0;
-        }
-
-        .custom-button .fa {
-            margin-right: 5px;
-        }
-
-        /* Success alert window */
-        .alert {
-            padding: 5px 10px;
-            color: white;
-            margin-bottom: 15px;
-            line-height: 1.5;
-            margin-top: -30px;
-        }
-
-        .alert-add {
-            background-color: #4BB543;
-        }
-
-        .alert-close {
-            margin-left: 15px;
-            color: white;
-            font-weight: bold;
-            float: right;
-            font-size: 20px;
-            line-height: 20px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-    </style>
+    <link href="/styles/no-specifics-styles.css" rel="stylesheet">
+    <script type="text/javascript" th:src="@{/js/searchBar.js}"></script>
 </head>
 <body>
     <h3 id="title">Критериуми во областа на Наставна-Образовна дејност</h3>
+    <div>
+        <button type="button" class="btn btn-outline-secondary" onclick="handlePopUpChange('teachingModal', true)">Поени</button>
+        <div id="teachingModal" class="p-3">
+            <button class="close" onclick="handlePopUpChange('teachingModal', false)">&times;</button>
 
+            <div>
+                <label>
+                    <input/>
+                </label>
+            </div>
+            <div class="p-5">
+                <table style="font-size: 20px; width: 100%">
+                    <thead>
+                    <tr>
+                        <td class="bold-label" style="width: 80%">Име на критериум</td>
+                        <td class="bold-label" style="width: 20%; text-align: center">Поени</td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="cr : ${membershipCriteriaList}">
+                        <td th:text="${cr.name}" style="width: 80%"></td>
+                        <td th:text="${cr.points}" style="width: 20%; text-align: center"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
     <!-- Success alert message -->
     <div th:if="${successMessage}" class="alert alert-add">
         <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
@@ -147,6 +71,7 @@
                     </div>
                 </div>
                 <button type="submit" class="btn btn-submit">Submit</button>
+
             </form>
         </div>
         <br/>
@@ -210,90 +135,23 @@
     <h5 class="bold-label">Критериуми за циклус</h5>
 
     <script>
-        // Script for Work Search Bar
+        // Initialize search box behavior when DOM is loaded
         document.addEventListener("DOMContentLoaded", function () {
-            const resultBoxWork = document.querySelector(".result-box-work");
-            const inputBoxWork = document.getElementById("input-box-work");
-            const listItemsWork = document.querySelectorAll(".result-box-work ul li");
-            const selectedIdInputWork = document.getElementById("selected-id-work");
-
-            inputBoxWork.addEventListener("click", function () {
-                console.log("Input box clicked");
-                resultBoxWork.style.display = "block";
-            });
-
-            inputBoxWork.addEventListener("input", function () {
-                let input = inputBoxWork.value.toLowerCase();
-                console.log("Input value:", input);
-                listItemsWork.forEach(function (item) {
-                    if (item.textContent.toLowerCase().includes(input)) {
-                        item.style.display = "block";
-                    } else {
-                        item.style.display = "none";
-                    }
-                });
-            });
-
-            listItemsWork.forEach(function (item) {
-                item.addEventListener("click", function () {
-                    console.log("Item clicked:", item.textContent);
-                    selectedIdInputWork.value = item.getAttribute("data-value");
-                    console.log("this is selected id input member: " + selectedIdInputWork.value )
-                    inputBoxWork.value = item.textContent;
-                    resultBoxWork.style.display = "none";
-
-                    //  searchForm.submit();
-                });
-            });
-
-            document.addEventListener("click", function (event) {
-                if (!event.target.closest(".search-box")) {
-                    resultBoxWork.style.display = "none";
-                }
-            });
+            setupSearchBox(
+                "#input-box-work",
+                ".result-box-work",
+                ".result-box-work ul li",
+                "#selected-id-work"
+            );
         });
 
-        // Script for Membership Search Bar
         document.addEventListener("DOMContentLoaded", function () {
-            const resultBoxMember = document.querySelector(".result-box-member");
-            const inputBoxMember = document.getElementById("input-box-member");
-            const listItemsMember = document.querySelectorAll(".result-box-member ul li");
-            const selectedIdInputMember = document.getElementById("selected-id-member");
-
-            inputBoxMember.addEventListener("click", function () {
-                console.log("Input box clicked");
-                resultBoxMember.style.display = "block";
-            });
-
-            inputBoxMember.addEventListener("input", function () {
-                let input = inputBoxMember.value.toLowerCase();
-                console.log("Input value:", input);
-                listItemsMember.forEach(function (item) {
-                    if (item.textContent.toLowerCase().includes(input)) {
-                        item.style.display = "block";
-                    } else {
-                        item.style.display = "none";
-                    }
-                });
-            });
-
-            listItemsMember.forEach(function (item) {
-                item.addEventListener("click", function () {
-                    console.log("Item clicked:", item.textContent);
-                    selectedIdInputMember.value = item.getAttribute("data-value");
-                    console.log("this is selected id input member: " + selectedIdInputMember.value )
-                    inputBoxMember.value = item.textContent;
-                    resultBoxMember.style.display = "none";
-
-                    //  searchForm.submit();
-                });
-            });
-
-            document.addEventListener("click", function (event) {
-                if (!event.target.closest(".search-box")) {
-                    resultBoxMember.style.display = "none";
-                }
-            });
+            setupSearchBox(
+                "#input-box-member",
+                ".result-box-member",
+                ".result-box-member ul li",
+                "#selected-id-member"
+            );
         });
     </script>
 </body>
