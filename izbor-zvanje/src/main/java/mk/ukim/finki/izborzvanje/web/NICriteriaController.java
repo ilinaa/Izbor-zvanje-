@@ -12,6 +12,7 @@ import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import mk.ukim.finki.izborzvanje.service.StudentService;
+import mk.ukim.finki.izborzvanje.service.UserFirstTimeLoginService;
 import mk.ukim.finki.izborzvanje.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -31,15 +32,17 @@ public class NICriteriaController {
 
     private final StudentService studentService;
 
+    private final UserFirstTimeLoginService userFirstTimeLoginService;
     public NICriteriaController(CriteriaService criteriaService, UserService userService,
                                 MentoringService mentoringService, PublicationsService publicationsService,
-                                ProjectsService projectsService, StudentService studentService) {
+                                ProjectsService projectsService, StudentService studentService, UserFirstTimeLoginService userFirstTimeLoginService) {
         this.criteriaService = criteriaService;
         this.userService = userService;
         this.mentoringService = mentoringService;
         this.publicationsService = publicationsService;
         this.projectsService = projectsService;
         this.studentService = studentService;
+        this.userFirstTimeLoginService = userFirstTimeLoginService;
     }
 
     @GetMapping()
@@ -55,6 +58,7 @@ public class NICriteriaController {
         }
 
         String username = req.getRemoteUser();
+        userFirstTimeLoginService.checkIfUserExistsInList(username);
         User user = userService.findById(username);
         if (criteriaId != null) {
             if(niCriteriaId != null)
