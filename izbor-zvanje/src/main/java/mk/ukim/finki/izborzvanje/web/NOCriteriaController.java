@@ -82,10 +82,12 @@ public class NOCriteriaController {
 
         model.addAttribute("noCriteriaId", noCriteriaId);
         model.addAttribute("field", "NO");
-        model.addAttribute("criteriaList", cycleCriteriaList);
+        model.addAttribute("criteriaList", criteriaList);
+        model.addAttribute("cycleCriteriaList", cycleCriteriaList);
         model.addAttribute("membershipCriteriaList", membershipCriteriaList);
         model.addAttribute("workCriteriaList", workCriteriaList);
         model.addAttribute("specifics", "/no-criteria/no-specifics.html");
+        model.addAttribute("items", "/Criteria/NO/items");
 
         return "criteria";
     }

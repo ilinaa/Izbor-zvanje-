@@ -1,0 +1,145 @@
+#title {
+    margin-bottom: 40px;
+    font-size: 36px;
+}
+.search-input-small {
+    flex: 1;
+    height: 30px;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 15px;
+    color: #333;
+}
+.bold-label {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Submit button css */
+.btn-submit {
+    background-color: #478CCF;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: #1677e3;
+    color: #fff;
+}
+
+.btn-submit:focus, .btn-submit:active {
+    background-color: #478CCF;
+    outline: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Kon stavki button css */
+.custom-button {
+    color: #478CCF;
+    cursor: pointer;
+    display: inline-block;
+    font-family: inherit;
+    font-size: 0.9em;
+    line-height: 24px;
+    padding: 3px 8px;
+    text-align: left;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    vertical-align: middle;
+    width: auto;
+    white-space: nowrap;
+    transition: text-decoration 0.3s ease, background-color 0.3s ease;
+    border: none;
+    background-color: #f7f7f7;
+    border-radius: 5px;
+}
+
+.custom-button:hover {
+    text-decoration: underline;
+    background-color: #e0e0e0;
+}
+
+.custom-button:focus {
+    border-color: #008296;
+    box-shadow: rgba(213, 217, 217, .5) 0 2px 5px 0;
+    outline: 0;
+}
+
+.custom-button .fa {
+    margin-right: 5px;
+}
+
+/* Success alert window */
+.alert {
+    padding: 5px 10px;
+    color: white;
+    margin-bottom: 15px;
+    line-height: 1.5;
+    margin-top: -30px;
+}
+
+.alert-add {
+    background-color: #4BB543;
+}
+
+.alert-close {
+    margin-left: 15px;
+    color: white;
+    font-weight: bold;
+    float: right;
+    font-size: 20px;
+    line-height: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#teachingModal{
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    padding-top: 7px; /* Location of the box */
+    left: 0;
+    right:0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    width: 1000px; /* Full width */
+    height: 700px; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: white; /* Fallback color */
+    box-shadow: 10px 10px 50px grey;
+}
+
+.close {
+    color: #aaaaaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#pop-up-search-input{
+    border-radius: 20px;
+    border: 0.5px solid grey;
+    font-size: 15px;
+    font-style: italic;
+    margin-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+    padding: 15px;
+    height: 36px;
+}
