@@ -87,6 +87,7 @@ public class NOCriteriaController {
         model.addAttribute("membershipCriteriaList", membershipCriteriaList);
         model.addAttribute("workCriteriaList", workCriteriaList);
         model.addAttribute("specifics", "/no-criteria/no-specifics.html");
+        model.addAttribute("items", "/Criteria/NO/items");
 
         return "criteria";
     }

@@ -1,15 +1,20 @@
 <div th:fragment="pop-up-info-tab" class="mb-2">
-    <button type="button" class="btn btn-outline-secondary my-2" onclick="handlePopUpChange('teachingModal', true)">
-        Информациски таб за поени на критериуми
-    </button>
+    <div>
+        <button class="custom-button my-2" type="button" onclick="handlePopUpChange('teachingModal', true)">
+            Информациски таб за поени на критериуми
+        </button>
+        <!--  Items page button  -->
+        <a th:href="@{${items}}" class="custom-button">
+            Кон ставки <i class="fa fa-arrow-right"></i>
+        </a>
+    </div>
 
-    <div id="teachingModal" class="p-5">
-        <div class="d-flex row">
-            <input class="col-11" type="text" id="searchInput" onkeyup="searchTable()" placeholder="Пребарај по име на критериум" style="margin-bottom: 10px; font-size: 18px;">
-            <button class="col-1 close" onclick="handlePopUpChange('teachingModal', false)">&times;</button>
-        </div>
-        <div class="p-2">
-                <table style="font-size: 20px; width: 100%">
+    <div id="teachingModal">
+        <button class="close me-3" onclick="handlePopUpChange('teachingModal', false)">&times;</button>
+        <div class="p-5">
+            <input type="text" id="pop-up-search-input" onkeyup="searchTable('pop-up-search-input')" placeholder="Пребарај по име на критериум">
+
+            <table style="font-size: 20px; width: 100%">
                     <thead>
                     <tr>
                         <td class="bold-label" style="width: 80%">Име на критериум</td>

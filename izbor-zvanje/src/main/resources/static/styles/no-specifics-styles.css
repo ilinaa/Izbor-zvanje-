@@ -48,7 +48,6 @@
     font-size: 0.9em;
     line-height: 24px;
     padding: 3px 8px;
-    margin-bottom: 50px;
     text-align: left;
     text-decoration: none;
     user-select: none;
@@ -131,4 +130,16 @@
     color: #000;
     text-decoration: none;
     cursor: pointer;
+}
+
+#pop-up-search-input{
+    border-radius: 20px;
+    border: 0.5px solid grey;
+    font-size: 15px;
+    font-style: italic;
+    margin-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+    padding: 15px;
+    height: 36px;
 }

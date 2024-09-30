@@ -51,9 +51,8 @@ function setupSearchBox(inputBoxSelector, resultBoxSelector, listItemSelector, s
     });
 }
 
-function searchTable() {
-
-    let input = document.getElementById("searchInput").value.toUpperCase();
+function searchTable(id) {
+    let input = document.getElementById(id).value.toUpperCase();
     let table = document.getElementById("criteriaTableBody");
     let rows = table.getElementsByTagName("tr");
 

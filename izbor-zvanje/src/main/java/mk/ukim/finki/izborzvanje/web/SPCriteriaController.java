@@ -46,6 +46,7 @@ public class SPCriteriaController {
         model.addAttribute("spCriteriaId", spCriteriaId);
         model.addAttribute("field", "SP");
         model.addAttribute("specifics", "/sp-criteria/sp-specifics.html");
+        model.addAttribute("items", "/Criteria/SP/items");
 
         if(criteriaId!= null) {
             model.addAttribute("showDetails", true);
