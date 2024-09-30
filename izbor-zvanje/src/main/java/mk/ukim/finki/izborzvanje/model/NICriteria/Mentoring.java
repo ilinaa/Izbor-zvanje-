@@ -25,20 +25,14 @@ public class Mentoring {
     private  String  Title;
     @ManyToOne
     private User user;
+    private String description;
 
-    public Mentoring(Student student, Criteria NIcriteria, String title, User user) {
+    public Mentoring(Student student, Criteria NIcriteria, String title, User user, String description) {
         this.student = student;
         this.NIcriteria = NIcriteria;
         Title = title;
         this.user = user;
+        this.description = description;
     }
-
-    //
-//    public NICriteria getNiCriteria() {
-//        return NIcriteria;
-//    }
-
-
-
 
 }

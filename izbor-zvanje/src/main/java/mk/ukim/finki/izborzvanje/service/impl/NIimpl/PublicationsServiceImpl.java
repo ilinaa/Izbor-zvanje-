@@ -45,7 +45,8 @@ public class PublicationsServiceImpl implements PublicationsService {
                 locationName,
                 year,
                 noOfAuthors,
-                user
+                user,
+                ""
         ));
     }
 

@@ -38,7 +38,7 @@ public class MentoringServiceImpl implements MentoringService {
 
     @Override
     public Mentoring create(Student student, Criteria NIcriteria, String title, User user) {
-        return this.mentoringRepository.save(new Mentoring(student,NIcriteria,title,user));
+        return this.mentoringRepository.save(new Mentoring(student,NIcriteria,title,user, ""));
     }
 
 
