@@ -25,13 +25,11 @@ import java.util.*;
 @RequestMapping("/Criteria/SP")
 public class SPCriteriaController {
     private final SPCriteriaService spCriteriaService;
-    private final CriteriaRepository criteriaRepository;
     private final CriteriaService criteriaService;
     private final UserService userService;
 
-    public SPCriteriaController(SPCriteriaService spCriteriaService, CriteriaService criteriaService, CriteriaRepository criteriaRepository, UserService userService) {
+    public SPCriteriaController(SPCriteriaService spCriteriaService, CriteriaService criteriaService, UserService userService) {
         this.spCriteriaService = spCriteriaService;
-        this.criteriaRepository = criteriaRepository;
         this.criteriaService = criteriaService;
         this.userService = userService;
     }
@@ -40,8 +38,7 @@ public class SPCriteriaController {
     public String getSPCriteriaPage(HttpServletRequest req,
                                     @RequestParam(required = false) Long criteriaId,
                                     @RequestParam(required = false) Long spCriteriaId,
-                                    Model model
-                                    ){
+                                    Model model){
 
         List<Criteria> criteriaList = criteriaService.listAllSPCriteria();
 
@@ -49,6 +46,7 @@ public class SPCriteriaController {
         model.addAttribute("spCriteriaId", spCriteriaId);
         model.addAttribute("field", "SP");
         model.addAttribute("specifics", "/sp-criteria/sp-specifics.html");
+        model.addAttribute("items", "/Criteria/SP/items");
 
         if(criteriaId!= null) {
             model.addAttribute("showDetails", true);

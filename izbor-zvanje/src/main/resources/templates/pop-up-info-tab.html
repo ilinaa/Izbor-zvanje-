@@ -1,0 +1,33 @@
+<div th:fragment="pop-up-info-tab" class="mb-2">
+    <div>
+        <button class="custom-button my-2" type="button" onclick="handlePopUpChange('teachingModal', true)">
+            Информациски таб за поени на критериуми
+        </button>
+        <!--  Items page button  -->
+        <a th:href="@{${items}}" class="custom-button">
+            Кон ставки <i class="fa fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div id="teachingModal">
+        <button class="close me-3" onclick="handlePopUpChange('teachingModal', false)">&times;</button>
+        <div class="p-5">
+            <input type="text" id="pop-up-search-input" onkeyup="searchTable('pop-up-search-input')" placeholder="Пребарај по име на критериум">
+
+            <table style="font-size: 20px; width: 100%">
+                    <thead>
+                    <tr>
+                        <td class="bold-label" style="width: 80%">Име на критериум</td>
+                        <td class="bold-label" style="width: 20%; text-align: center">Поени</td>
+                    </tr>
+                    </thead>
+                    <tbody id="criteriaTableBody">
+                    <tr th:each="cr : ${criteriaList}">
+                        <td th:text="${cr.name}" style="width: 80%"></td>
+                        <td th:text="${cr.points}" style="width: 20%; text-align: center"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+</div>

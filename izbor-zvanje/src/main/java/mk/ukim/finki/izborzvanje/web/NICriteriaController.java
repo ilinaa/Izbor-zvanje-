@@ -51,6 +51,7 @@ public class NICriteriaController {
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "NI");
         model.addAttribute("specifics", "/ni-criteria/ni-specifics.html");
+        model.addAttribute("items", "/Criteria/NI/items");
         if (criteriaId != null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("showDetails", true);
