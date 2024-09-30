@@ -24,6 +24,7 @@ public class NOCriteria {
     private String semester;
 
     private String subject;
+    private String newSubject;
 
     @Enumerated(EnumType.STRING)
     private TypeOfClass typeOfClass;
@@ -58,6 +59,11 @@ public class NOCriteria {
         this.nameOfWorkTitle=nameOfWorkTitle;
     }
     public NOCriteria (Criteria criteria, User user){
+        this.criteria=criteria;
+        this.user=user;
+    }
+    public NOCriteria (Criteria criteria, String newSubject, User user){
+        this.newSubject= newSubject;
         this.criteria=criteria;
         this.user=user;
     }

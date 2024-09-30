@@ -1,3 +1,28 @@
-<!--<div layout:fragment="pop-up" xmlns:layout="http://www.w3.org/1999/xhtml">-->
+<div th:fragment="pop-up-info-tab" class="mb-2">
+    <button type="button" class="btn btn-outline-secondary my-2" onclick="handlePopUpChange('teachingModal', true)">
+        Информациски таб за поени на критериуми
+    </button>
 
-<!--</div>-->
+    <div id="teachingModal" class="p-5">
+        <div class="d-flex row">
+            <input class="col-11" type="text" id="searchInput" onkeyup="searchTable()" placeholder="Пребарај по име на критериум" style="margin-bottom: 10px; font-size: 18px;">
+            <button class="col-1 close" onclick="handlePopUpChange('teachingModal', false)">&times;</button>
+        </div>
+        <div class="p-2">
+                <table style="font-size: 20px; width: 100%">
+                    <thead>
+                    <tr>
+                        <td class="bold-label" style="width: 80%">Име на критериум</td>
+                        <td class="bold-label" style="width: 20%; text-align: center">Поени</td>
+                    </tr>
+                    </thead>
+                    <tbody id="criteriaTableBody">
+                    <tr th:each="cr : ${criteriaList}">
+                        <td th:text="${cr.name}" style="width: 80%"></td>
+                        <td th:text="${cr.points}" style="width: 20%; text-align: center"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+</div>

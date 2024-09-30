@@ -11,9 +11,8 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <div >
+    <div>
         <br/>
-
         <div class="row" th:replace="~{${specifics}}"></div>
 
         <form th:method="get" th:action="@{'/Criteria/' + ${field}}" id="search-form">
@@ -24,10 +23,17 @@
                     <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </div>
                 <div class="result-box">
-                    <ul>
+                    <ul th:if="${cycleCriteriaList}">
+                        <li th:each="cr : ${cycleCriteriaList}"
+                            th:data-value="${cr.id}"
+                            th:text="${cr.name}">
+                        </li>
+                    </ul>
+                    <ul th:unless="${cycleCriteriaList}">
                         <li th:each="cr : ${criteriaList}"
                             th:data-value="${cr.id}"
-                            th:text="${cr.name}"></li>
+                            th:text="${cr.name}">
+                        </li>
                     </ul>
                 </div>
             </div>

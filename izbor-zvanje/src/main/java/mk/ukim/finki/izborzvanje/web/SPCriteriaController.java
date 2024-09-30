@@ -1,5 +1,6 @@
 package mk.ukim.finki.izborzvanje.web;
 
+import jakarta.persistence.Entity;
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
@@ -17,22 +18,18 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.security.KeyStore;
+import java.util.*;
 
 @Controller
 @RequestMapping("/Criteria/SP")
 public class SPCriteriaController {
     private final SPCriteriaService spCriteriaService;
-    private final CriteriaRepository criteriaRepository;
     private final CriteriaService criteriaService;
     private final UserService userService;
 
-    public SPCriteriaController(SPCriteriaService spCriteriaService, CriteriaService criteriaService, CriteriaRepository criteriaRepository, UserService userService) {
+    public SPCriteriaController(SPCriteriaService spCriteriaService, CriteriaService criteriaService, UserService userService) {
         this.spCriteriaService = spCriteriaService;
-        this.criteriaRepository = criteriaRepository;
         this.criteriaService = criteriaService;
         this.userService = userService;
     }
@@ -41,8 +38,7 @@ public class SPCriteriaController {
     public String getSPCriteriaPage(HttpServletRequest req,
                                     @RequestParam(required = false) Long criteriaId,
                                     @RequestParam(required = false) Long spCriteriaId,
-                                    Model model
-                                    ){
+                                    Model model){
 
         List<Criteria> criteriaList = criteriaService.listAllSPCriteria();
 
@@ -117,6 +113,19 @@ public class SPCriteriaController {
         spCriteriaService.delete(spCriteriaId);
         redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришана ставка!");
         return "redirect:/Criteria/SP?criteriaId=" + criteriaId;
+    }
+
+    @GetMapping("/items")
+    public String showItems(HttpServletRequest req,
+                            @RequestParam(required = false) Long spCriteriaId,
+                            Model model){
+
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+        HashMap<Criteria, List<SPCriteria>> criteriaListHashMap = this.spCriteriaService.getSPCriteriaGroupedByCriteria(user);
+         model.addAttribute("criteriaListHashMap", criteriaListHashMap);
+        model.addAttribute("keySet", criteriaListHashMap.keySet());
+        return "/sp-criteria/sp-items";
     }
 
 }

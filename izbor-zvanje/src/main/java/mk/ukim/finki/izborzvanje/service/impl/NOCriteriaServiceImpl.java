@@ -67,6 +67,11 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     }
 
     @Override
+    public NOCriteria createTeachingNewSubjectNOCriteria(Criteria criteria, String newSubject, User user) {
+        return noCriteriaRepository.save(new NOCriteria(criteria, newSubject, user));
+    }
+
+    @Override
     public NOCriteria edit(Long criteriaId, String schoolYear, String subject, TypeOfClass typeOfClass, int numberOfClasses, int students) {
         NOCriteria criteria = this.findById(criteriaId);
         criteria.setSchoolYear(schoolYear);
@@ -89,6 +94,13 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
     public NOCriteria edit(Long criteriaId, String nameOfWorkTitle) {
         NOCriteria criteria = this.findById(criteriaId);
         criteria.setNameOfWorkTitle(nameOfWorkTitle);
+        return noCriteriaRepository.save(criteria);
+    }
+
+    @Override
+    public NOCriteria editSubject(Long criteriaId, String newSubject) {
+        NOCriteria criteria = this.findById(criteriaId);
+        criteria.setNewSubject(newSubject);
         return noCriteriaRepository.save(criteria);
     }
 
@@ -143,6 +155,8 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
         }
         return new CriteriaDto(name, points, false);
     }
+
+
 
 
 }

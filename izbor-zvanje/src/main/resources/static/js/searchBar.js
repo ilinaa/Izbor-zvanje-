@@ -40,7 +40,7 @@ function setupSearchBox(inputBoxSelector, resultBoxSelector, listItemSelector, s
             else{
                 inputBox.value = item.textContent;
                 resultBox.style.display = "none";
-            };
+            }
         });
     });
 
@@ -51,3 +51,21 @@ function setupSearchBox(inputBoxSelector, resultBoxSelector, listItemSelector, s
     });
 }
 
+function searchTable() {
+
+    let input = document.getElementById("searchInput").value.toUpperCase();
+    let table = document.getElementById("criteriaTableBody");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let td = rows[i].getElementsByTagName("td")[0];
+        if (td) {
+            let txtValue = td.textContent || td.innerText;
+            if (txtValue.toUpperCase().indexOf(input) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+}
