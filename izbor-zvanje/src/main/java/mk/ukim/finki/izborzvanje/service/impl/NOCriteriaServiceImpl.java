@@ -2,12 +2,12 @@ package mk.ukim.finki.izborzvanje.service.impl;
 
 import mk.ukim.finki.izborzvanje.model.*;
 
-import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
 
 import mk.ukim.finki.izborzvanje.model.exceptions.InvalidDetailsOfStudiesIdException;
 import mk.ukim.finki.izborzvanje.repository.NOCriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
+import mk.ukim.finki.izborzvanje.service.ProfessorEngagementService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -19,6 +19,7 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
 
     public NOCriteriaServiceImpl(NOCriteriaRepository noCriteriaRepository) {
         this.noCriteriaRepository = noCriteriaRepository;
+
     }
 
     @Override
@@ -155,7 +156,6 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
         }
         return new CriteriaDto(name, points, false);
     }
-
 
 
 

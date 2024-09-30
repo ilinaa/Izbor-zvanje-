@@ -1,12 +1,8 @@
 package mk.ukim.finki.izborzvanje.service;
 
-import mk.ukim.finki.izborzvanje.model.Criteria;
-import mk.ukim.finki.izborzvanje.model.CriteriaDto;
-import mk.ukim.finki.izborzvanje.model.NOCriteria;
+import mk.ukim.finki.izborzvanje.model.*;
 
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
-
-import mk.ukim.finki.izborzvanje.model.User;
 
 import java.util.List;
 
