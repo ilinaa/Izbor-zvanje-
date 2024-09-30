@@ -43,13 +43,14 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
                              int students) {
         return noCriteriaRepository.save(
                 new NOCriteria(criteria,
-                user,
-                schoolYear,
-                subject,
-                semester,
-                typeOfClass,
-                numberOfClasses,
-                students));
+                                user,
+                                schoolYear,
+                                subject,
+                                semester,
+                                typeOfClass,
+                                numberOfClasses,
+                                students,
+                        ""));
     }
 
     @Override
