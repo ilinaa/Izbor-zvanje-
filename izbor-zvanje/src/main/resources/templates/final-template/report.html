@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}"
+      xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма за изготвување на реферат</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content" class="content">
+    <h1 class="mt-5">Форма за изготвување на реферат</h1>
+    <form action="/submit" method="POST">
+        <!-- 1. БИОГРАФСКИ ПОДАТОЦИ И ОБРАЗОВАНИЕ -->
+        <div class="section-title">1. БИОГРАФСКИ ПОДАТОЦИ И ОБРАЗОВАНИЕ</div>
+        <label for="biography">Биографски податоци:</label>
+        <textarea id="biography" name="biography" rows="4" placeholder="Внесете биографски податоци..."></textarea>
+
+        <!-- 2. НАУЧНИ, СТРУЧНИ, ПЕДАГОШКИ И ДРУГИ ОСТВАРУВАЊА -->
+        <div class="section-title">2. НАУЧНИ, СТРУЧНИ, ПЕДАГОШКИ И ДРУГИ ОСТВАРУВАЊА</div>
+
+        <!-- Наставно-образовна дејност -->
+        <label for="teaching">Наставно-образовна дејност:</label>
+        <textarea id="teaching" name="teaching" rows="4"
+                  placeholder="Внесете опис на наставно-образовна дејност..."></textarea>
+
+        <!-- Научноистражувачка дејност -->
+        <label for="research">Научноистражувачка дејност:</label>
+        <textarea id="research" name="research" rows="4"
+                  placeholder="Внесете опис на научноистражувачка дејност..."></textarea>
+
+        <!-- Објавени трудови во популарни списанија со фактор на влијание -->
+        <div class="section-title">Објавени трудови во популарни списанија со фактор на влијание:</div>
+        <select id="select-paper" name="subjectId" class="form-select"
+                aria-label="Default select example">
+            <option th:each="s : ${subjects}"
+                    th:value="${s.id}"
+                    th:text="${s.name}">
+            </option>
+        </select>
+
+        <textarea id="paper" name="paper" rows="5"
+                  placeholder="Внесете трудови со нивен назив и опис на трудот соодветно..."></textarea>
+
+
+        <!-- Објавени трудови во меѓународни конференции -->
+        <div class="section-title">Објавени трудови во меѓународни конференции:</div>
+
+        <textarea id="conf_paper" name="confPaper" rows="5"
+                  placeholder="Внесете трудови со нивен назив и опис на трудот соодветно..."></textarea>
+
+
+        <!-- Стручно-применувачка дејност и дејност од поширок интерес -->
+        <div class="section-title">Стручно-применувачка дејност и дејност од поширок интерес</div>
+        <label for="professional_work">Стручно-применувачка дејност:</label>
+        <textarea id="professional_work" name="professionalWork" rows="4"
+                  placeholder="Внесете опис на стручно-применувачка дејност..."></textarea>
+        <button type="submit" class="submit-btn border-black">Поднеси</button>
+    </form>
+</div>
+</body>
+</html>
