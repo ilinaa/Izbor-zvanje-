@@ -7,9 +7,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface NOCriteriaRepository extends JpaRepository<NOCriteria, Long> {
-    List<NOCriteria> findByCriteria_IdAndUser(Long id, User user);
+    Optional<List<NOCriteria>> findByCriteria_IdAndUser(Long id, User user);
 
     List<NOCriteria> findByUser(User user);
 
