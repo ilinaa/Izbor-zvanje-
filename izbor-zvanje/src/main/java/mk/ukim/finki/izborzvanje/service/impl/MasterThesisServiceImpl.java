@@ -46,12 +46,10 @@ public class MasterThesisServiceImpl implements MasterThesisService {
             mentoringService.create(student,criteria,title,user);
 
             if (thesis.getFirstMember()!= null){
-                NOCriteria noCriteria = noCriteriaService.findByCriteriaIdAndUser(13L, userService.findById(thesis.getFirstMember().getId())).get(0);
-                noCriteriaService.edit(noCriteria.getId(),noCriteria.getStudentsForMentorship()+1);
+                noCriteriaService.createMentorshipNOCriteria(criteriaService.findById(13L), userService.findById(thesis.getFirstMember().getId()),1);
             }
             if (thesis.getSecondMember()!= null){
-                NOCriteria noCriteria = noCriteriaService.findByCriteriaIdAndUser(13L, userService.findById(thesis.getSecondMember().getId())).get(0);
-                noCriteriaService.edit(noCriteria.getId(),noCriteria.getStudentsForMentorship()+1);
+                noCriteriaService.createMentorshipNOCriteria(criteriaService.findById(13L), userService.findById(thesis.getSecondMember().getId()),1);
             }
         }
     }
