@@ -20,14 +20,15 @@ public class SPCriteria {
     private User user;
     private String name;
     private String year;
+    private String description;
 
 
-
-    public SPCriteria(Criteria criteria, User user, String name, String year) {
+    public SPCriteria(Criteria criteria, User user, String name, String year, String description) {
         this.criteria = criteria;
         this.user = user;
         this.name = name;
         this.year = year;
+        this.description = description;
     }
 
 

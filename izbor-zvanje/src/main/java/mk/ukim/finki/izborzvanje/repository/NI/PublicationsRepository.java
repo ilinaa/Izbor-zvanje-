@@ -18,6 +18,8 @@ import java.util.List;
 public interface PublicationsRepository extends JpaRepository<Publications,Long> {
 
     List<Publications> findByNIcriteriaAndUser(Criteria criteria, User user);
+
+    List<Publications> findByUser(User user);
     List<Publications> findByNIcriteria(Criteria c);
 
 
