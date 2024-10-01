@@ -22,10 +22,10 @@ public class Report {
 
     private  String research;
 
-    @OneToMany
+    @ManyToMany
     private List<Publications> publicationsList;
 
-    @OneToMany
+    @ManyToMany
     private List<Professor> committeeMembers;
 
     private String professionalWork;
