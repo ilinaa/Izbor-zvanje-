@@ -32,6 +32,11 @@ public class PublicationsServiceImpl implements PublicationsService {
     }
 
     @Override
+    public List<Publications> findAllPublicationsByUser(User user) {
+        return publicationsRepository.findByUser(user);
+    }
+
+    @Override
     public List<Publications> findByCriteriaIdAndUser(Long criteriaId, User user) {
         return this.publicationsRepository.findByNIcriteriaAndUser(criteriaRepository.findById(criteriaId).orElseThrow(RuntimeException::new),user);
     }
@@ -48,6 +53,13 @@ public class PublicationsServiceImpl implements PublicationsService {
                 user,
                 ""
         ));
+    }
+
+    @Override
+    public Publications createDescriptionForPublication(Long criteriaId, String description) {
+        Publications publications = this.publicationsRepository.findById(criteriaId).orElse(null);
+        publications.setDescription(description);
+        return publicationsRepository.save(publications);
     }
 
     @Override

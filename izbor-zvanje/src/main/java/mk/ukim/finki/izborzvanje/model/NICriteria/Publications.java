@@ -7,8 +7,10 @@ import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfThesis;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
 import mk.ukim.finki.izborzvanje.model.Professor;
+import mk.ukim.finki.izborzvanje.model.Report;
 import mk.ukim.finki.izborzvanje.model.User;
 
+import java.util.Collection;
 import java.util.List;
 
 @Entity
