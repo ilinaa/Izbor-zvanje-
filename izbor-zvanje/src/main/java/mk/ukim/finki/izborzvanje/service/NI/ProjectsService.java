@@ -4,8 +4,10 @@ import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
+import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.User;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,4 +27,6 @@ public interface ProjectsService {
     List<CriteriaDto> calculateCriteriaPointsByUser(String userId);
 
     CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId);
+
+    HashMap<Criteria, List<Projects>> findCriteriaByUserHash( User user);
 }

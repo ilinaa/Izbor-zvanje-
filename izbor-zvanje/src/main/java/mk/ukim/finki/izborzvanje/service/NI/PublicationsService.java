@@ -8,6 +8,7 @@ import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
 import mk.ukim.finki.izborzvanje.model.User;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,4 +29,6 @@ public interface PublicationsService {
     List<CriteriaDto> calculateCriteriaPointsByUser(String userId);
 
     CriteriaDto calculatePointsByUserAndCriteriaId(String userId, Long criteriaId);
+
+    HashMap<Criteria, List<Publications>> findCriteriaByUserHash( User user);
 }

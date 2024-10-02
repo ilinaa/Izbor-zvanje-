@@ -1,14 +1,15 @@
 package mk.ukim.finki.izborzvanje.web;
 
 import jakarta.servlet.http.HttpServletRequest;
-import mk.ukim.finki.izborzvanje.model.Criteria;
+import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.Enumerations.NIEnumeration;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Mentoring;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
-import mk.ukim.finki.izborzvanje.model.NOCriteria;
-import mk.ukim.finki.izborzvanje.model.Student;
-import mk.ukim.finki.izborzvanje.model.User;
+import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
+import mk.ukim.finki.izborzvanje.repository.NI.MentoringRepository;
+import mk.ukim.finki.izborzvanje.repository.NI.ProjectsRepository;
+import mk.ukim.finki.izborzvanje.repository.NI.PublicationsRepository;
 import mk.ukim.finki.izborzvanje.service.CriteriaService;
 import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
@@ -20,7 +21,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 @Controller
@@ -32,16 +33,28 @@ public class NICriteriaController {
     private final PublicationsService publicationsService;
     private final ProjectsService projectsService;
 
+    private final CriteriaRepository criteriaRepository;
+
+    private final MentoringRepository mentoringRepository;
+
+    private final ProjectsRepository projectsRepository;
+
+    private final PublicationsRepository publicationsRepository;
+
     private final StudentService studentService;
 
     public NICriteriaController(CriteriaService criteriaService, UserService userService,
                                 MentoringService mentoringService, PublicationsService publicationsService,
-                                ProjectsService projectsService, StudentService studentService) {
+                                ProjectsService projectsService, CriteriaRepository criteriaRepository, MentoringRepository mentoringRepository, ProjectsRepository projectsRepository, PublicationsRepository publicationsRepository, StudentService studentService) {
         this.criteriaService = criteriaService;
         this.userService = userService;
         this.mentoringService = mentoringService;
         this.publicationsService = publicationsService;
         this.projectsService = projectsService;
+        this.criteriaRepository = criteriaRepository;
+        this.mentoringRepository = mentoringRepository;
+        this.projectsRepository = projectsRepository;
+        this.publicationsRepository = publicationsRepository;
         this.studentService = studentService;
     }
 
@@ -317,19 +330,31 @@ public class NICriteriaController {
 
     @GetMapping("/items")
     public String showItems(HttpServletRequest req,
-                            @RequestParam(required = false) Long criteriaId,
                             Model model){
 
         String username = req.getRemoteUser();
         User user = userService.findById(username);
 
-        List<Publications> publications = publicationsService.findByCriteriaIdAndUser(criteriaId, user);
+        /*List<Publications> publications = publicationsService.findByCriteriaIdAndUser(criteriaId, user);
         List<Mentoring> mentoring = mentoringService.findByCriteriaIdAndUser(criteriaId, user);
-        List<Projects> projects = projectsService.findByCriteriaIdAndUser(criteriaId, user);
+        List<Projects> projects = projectsService.findByCriteriaIdAndUser(criteriaId, user);*/
 
+        HashMap<Criteria, List<Publications>> publiicationsCriteriaListHashMap = this.publicationsService.findCriteriaByUserHash(user);
+        HashMap<Criteria, List<Mentoring>> mentoringCriteriaListHashMap = this.mentoringService.findCriteriaByUserHash(user);
+        HashMap<Criteria, List<Projects>> projectsCriteriaListHashMap = this.projectsService.findCriteriaByUserHash(user);
+
+        model.addAttribute("publiicationsCriteriaListHashMap", publiicationsCriteriaListHashMap);
+        model.addAttribute("mentoringCriteriaListHashMap", mentoringCriteriaListHashMap);
+        model.addAttribute("projectsCriteriaListHashMap", projectsCriteriaListHashMap);
+        model.addAttribute("keySetPublications", publiicationsCriteriaListHashMap.keySet());
+        model.addAttribute("keySetMentoring", mentoringCriteriaListHashMap.keySet());
+        model.addAttribute("keySetProjects", projectsCriteriaListHashMap.keySet());
 
 
         return "/ni-criteria/ni-items";
     }
+
+
+
 
 }
