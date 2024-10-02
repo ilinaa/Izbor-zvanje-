@@ -30,14 +30,17 @@ public class Projects {
     @ManyToOne
     private User user;
 
+    private String description;
+
     public Projects(String title, String fundedBy, Criteria NIcriteria,
-                    int yearStart, int yearEnd,User user) {
+                    int yearStart, int yearEnd,User user, String description) {
         Title = title;
         this.fundedBy = fundedBy;
         this.NIcriteria = NIcriteria;
         this.user = user;
         this.yearStart = yearStart;
         this.yearEnd = yearEnd;
+        this.description = description;
     }
 
 

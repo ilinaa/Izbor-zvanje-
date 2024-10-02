@@ -19,6 +19,7 @@ public class Criteria {
     private String name; // prv ciklus
     @Getter
     private double points; //2
+
     @Enumerated(EnumType.STRING)
     private Field field; // NO, NI, SP
     private boolean ActivitiesOfWiderInterest;

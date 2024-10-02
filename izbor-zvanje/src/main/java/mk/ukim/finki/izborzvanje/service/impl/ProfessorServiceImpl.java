@@ -4,6 +4,7 @@ package mk.ukim.finki.izborzvanje.service.impl;
 import lombok.AllArgsConstructor;
 
 import mk.ukim.finki.izborzvanje.model.Professor;
+import mk.ukim.finki.izborzvanje.model.ProfessorTitle;
 import mk.ukim.finki.izborzvanje.model.exceptions.ProfessorNotFoundException;
 import mk.ukim.finki.izborzvanje.repository.ProfessorRepository;
 import mk.ukim.finki.izborzvanje.service.ProfessorService;

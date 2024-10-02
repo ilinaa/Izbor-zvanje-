@@ -2,16 +2,17 @@ package mk.ukim.finki.izborzvanje.service.impl;
 
 import mk.ukim.finki.izborzvanje.model.*;
 
-import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
 
 import mk.ukim.finki.izborzvanje.model.exceptions.InvalidDetailsOfStudiesIdException;
 import mk.ukim.finki.izborzvanje.repository.NOCriteriaRepository;
 import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
+import mk.ukim.finki.izborzvanje.service.ProfessorEngagementService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class NOCriteriaServiceImpl implements NOCriteriaService {
@@ -19,6 +20,7 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
 
     public NOCriteriaServiceImpl(NOCriteriaRepository noCriteriaRepository) {
         this.noCriteriaRepository = noCriteriaRepository;
+
     }
 
     @Override
@@ -42,18 +44,28 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
                              int students) {
         return noCriteriaRepository.save(
                 new NOCriteria(criteria,
-                user,
-                schoolYear,
-                subject,
-                semester,
-                typeOfClass,
-                numberOfClasses,
-                students));
+                                user,
+                                schoolYear,
+                                subject,
+                                semester,
+                                typeOfClass,
+                                numberOfClasses,
+                                students,
+                        ""));
     }
 
     @Override
     public NOCriteria createMentorshipNOCriteria(Criteria criteria, User user, int studentsForMentorship) {
-        return noCriteriaRepository.save(new NOCriteria(criteria,user,studentsForMentorship));
+        Optional<List<NOCriteria>> existingNOCriteria = noCriteriaRepository.findByCriteria_IdAndUser(criteria.getId(), user);
+
+        // Check if the Optional is present and if the list is not empty
+        if (existingNOCriteria.isPresent() && !existingNOCriteria.get().isEmpty()) {
+            NOCriteria noCriteria = existingNOCriteria.get().get(0);  // Safely access the first element
+            return edit(noCriteria.getId(), noCriteria.getStudentsForMentorship() + studentsForMentorship);
+        } else {
+            // If no existing NOCriteria, create and save a new one
+            return noCriteriaRepository.save(new NOCriteria(criteria, user, studentsForMentorship));
+        }
     }
 
     @Override
@@ -113,7 +125,7 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
 
     @Override
     public List<NOCriteria> findByCriteriaIdAndUser(Long id, User user) {
-        return noCriteriaRepository.findByCriteria_IdAndUser(id,user);
+        return noCriteriaRepository.findByCriteria_IdAndUser(id,user).orElseThrow();
     }
 
     @Override
@@ -155,7 +167,6 @@ public class NOCriteriaServiceImpl implements NOCriteriaService {
         }
         return new CriteriaDto(name, points, false);
     }
-
 
 
 

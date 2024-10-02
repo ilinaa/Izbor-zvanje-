@@ -7,8 +7,10 @@ import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfThesis;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
 import mk.ukim.finki.izborzvanje.model.Professor;
+import mk.ukim.finki.izborzvanje.model.Report;
 import mk.ukim.finki.izborzvanje.model.User;
 
+import java.util.Collection;
 import java.util.List;
 
 @Entity
@@ -40,8 +42,9 @@ public class Publications {
     @ManyToOne
     private User user;
 
+    private String description;
 
-    public Publications(String authors, Criteria NIcriteria, String title, String locationName, int year, int noOfAuthors,User user) {
+    public Publications(String authors, Criteria NIcriteria, String title, String locationName, int year, int noOfAuthors,User user, String description) {
         this.authors = authors;
         this.NIcriteria = NIcriteria;
         Title = title;
@@ -49,6 +52,7 @@ public class Publications {
         this.year = year;
         NoOfAuthors = noOfAuthors;
         this.user = user;
+        this.description = description;
 
         if(noOfAuthors == 2)
             percentagePoints = 0.9;

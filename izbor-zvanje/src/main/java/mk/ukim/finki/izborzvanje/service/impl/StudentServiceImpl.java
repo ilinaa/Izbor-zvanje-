@@ -22,6 +22,11 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    public Student getStudentByIndex(String index) {
+        return studentRepository.findById(index).orElseThrow();
+    }
+
+    @Override
     public void save(Student student) {
         studentRepository.save(student);
     }

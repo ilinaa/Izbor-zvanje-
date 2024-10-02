@@ -15,6 +15,7 @@ import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
 import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import mk.ukim.finki.izborzvanje.service.StudentService;
+import mk.ukim.finki.izborzvanje.service.UserFirstTimeLoginService;
 import mk.ukim.finki.izborzvanje.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -43,9 +44,11 @@ public class NICriteriaController {
 
     private final StudentService studentService;
 
+    private final UserFirstTimeLoginService userFirstTimeLoginService;
     public NICriteriaController(CriteriaService criteriaService, UserService userService,
                                 MentoringService mentoringService, PublicationsService publicationsService,
-                                ProjectsService projectsService, CriteriaRepository criteriaRepository, MentoringRepository mentoringRepository, ProjectsRepository projectsRepository, PublicationsRepository publicationsRepository, StudentService studentService) {
+                                ProjectsService projectsService, CriteriaRepository criteriaRepository, MentoringRepository mentoringRepository, ProjectsRepository projectsRepository, PublicationsRepository publicationsRepository, StudentService studentService,UserFirstTimeLoginService userFirstTimeLoginService) {
+
         this.criteriaService = criteriaService;
         this.userService = userService;
         this.mentoringService = mentoringService;
@@ -56,6 +59,7 @@ public class NICriteriaController {
         this.projectsRepository = projectsRepository;
         this.publicationsRepository = publicationsRepository;
         this.studentService = studentService;
+        this.userFirstTimeLoginService = userFirstTimeLoginService;
     }
 
     @GetMapping()
@@ -64,6 +68,7 @@ public class NICriteriaController {
         model.addAttribute("criteriaList", criteriaList);
         model.addAttribute("field", "NI");
         model.addAttribute("specifics", "/ni-criteria/ni-specifics.html");
+        model.addAttribute("items", "/Criteria/NI/items");
         if (criteriaId != null) {
             model.addAttribute("criteria", this.criteriaService.findById(criteriaId));
             model.addAttribute("showDetails", true);
@@ -71,6 +76,7 @@ public class NICriteriaController {
         }
 
         String username = req.getRemoteUser();
+        userFirstTimeLoginService.checkIfUserExistsInList(username);
         User user = userService.findById(username);
         if (criteriaId != null) {
             if(niCriteriaId != null)

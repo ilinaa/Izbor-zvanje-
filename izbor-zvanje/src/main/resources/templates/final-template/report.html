@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}"
+      xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма за изготвување на реферат</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .alert-close {
+            margin-left: 15px;
+            color: white;
+            font-weight: bold;
+            float: right;
+            font-size: 20px;
+            line-height: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .alert {
+            padding: 5px 10px;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            margin-top: 0;
+        }
+
+        .alert-add {
+            background-color: #4BB543;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content" class="content">
+    <h1 class="mt-5">Форма за изготвување на реферат</h1>
+    <div th:if="${successMessage}" class="alert alert-add">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${successMessage}"></span>
+    </div>
+    <form th:action="@{'/Criteria/Report/createReport'}" th:method="POST" class="descriptionForm">
+        <!-- 1. БИОГРАФСКИ ПОДАТОЦИ И ОБРАЗОВАНИЕ -->
+        <div class="section-title">1. БИОГРАФСКИ ПОДАТОЦИ И ОБРАЗОВАНИЕ</div>
+        <label for="biography">Биографски податоци:</label>
+        <textarea id="biography" name="biography" rows="4" placeholder="Внесете биографски податоци..."></textarea>
+
+        <!-- 2. НАУЧНИ, СТРУЧНИ, ПЕДАГОШКИ И ДРУГИ ОСТВАРУВАЊА -->
+        <div class="section-title">2. НАУЧНИ, СТРУЧНИ, ПЕДАГОШКИ И ДРУГИ ОСТВАРУВАЊА</div>
+
+        <!-- Наставно-образовна дејност -->
+        <label for="teaching">Наставно-образовна дејност:</label>
+        <textarea id="teaching" name="teaching" rows="4"
+                  placeholder="Внесете опис на наставно-образовна дејност..."></textarea>
+
+        <!-- Научноистражувачка дејност -->
+        <label for="research">Научноистражувачка дејност:</label>
+        <textarea id="research" name="research" rows="4"
+                  placeholder="Внесете опис на научноистражувачка дејност..."></textarea>
+
+        <!-- Објавени трудови во меѓународни конференции -->
+        <div class="section-title">Објавени трудови во меѓународни конференции:</div>
+        <div id="papersContainer">
+            <div class="paper-entry">
+                <div class="section-title">Објавени трудови:</div>
+                <label for="paper-select">Одбери труд:</label>
+                <select name="paperId" id="paper-select" required>
+                    <option value="" disabled selected>Одбери труд</option>
+                    <option th:each="n : ${niPaperList}" th:value="${n.id}"
+                            th:text="${n.authors} + '. ' + ${n.Title} + ', ' + ${n.year}"></option>
+                </select>
+                <label for="paper-description">Опис:</label>
+                <textarea name="paperDescription" id="paper-description" required rows="4"
+                          placeholder="Внесете опис..."></textarea>
+            </div>
+        </div>
+
+        <!-- Стручно-применувачка дејност и дејност од поширок интерес -->
+        <div class="section-title">Стручно-применувачка дејност и дејност од поширок интерес</div>
+        <label for="professional_work">Стручно-применувачка дејност:</label>
+        <textarea id="professional_work" name="professionalWork" rows="4"
+                  placeholder="Внесете опис на стручно-применувачка дејност..."></textarea>
+
+        <div class="section-title">ЗАКЛУЧОК И ПРЕДЛОГ</div>
+        <textarea id="conclusion" name="conclusion" rows="4"
+                  placeholder="Внесете заклучок и предлог за рефератот..."></textarea>
+
+        <div class="section-title">Комисија:</div>
+        <div id="professorsContainer">
+            <div class="professor-entry">
+                <label for="professor-select">Одбери професор-член на комисија: </label>
+                <select name="professorId" id="professor-select" required>
+                    <option value="" disabled selected>Одбери професор</option>
+                    <option th:each="p : ${professorList}" th:value="${p.id}" th:text="${p.name}"></option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn border-black">Поднеси</button>
+    </form>
+</div>
+</body>
+</html>

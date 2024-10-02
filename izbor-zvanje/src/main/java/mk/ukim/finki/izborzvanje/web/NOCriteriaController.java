@@ -2,17 +2,15 @@ package mk.ukim.finki.izborzvanje.web;
 
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.*;
-import mk.ukim.finki.izborzvanje.model.Enumerations.Semester;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfClass;
-import mk.ukim.finki.izborzvanje.service.CriteriaService;
-import mk.ukim.finki.izborzvanje.service.NOCriteriaService;
-import mk.ukim.finki.izborzvanje.service.SubjectService;
-import mk.ukim.finki.izborzvanje.service.UserService;
+import mk.ukim.finki.izborzvanje.service.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -25,12 +23,14 @@ public class NOCriteriaController {
     private final NOCriteriaService noCriteriaService;
     private final UserService userService;
     private final SubjectService subjectService;
+    private final UserFirstTimeLoginService userFirstTimeLoginService;
 
-    public NOCriteriaController(CriteriaService criteriaService, NOCriteriaService noCriteriaService, UserService userService, SubjectService subjectService) {
+    public NOCriteriaController(CriteriaService criteriaService, NOCriteriaService noCriteriaService, UserService userService, SubjectService subjectService, UserFirstTimeLoginService userFirstTimeLoginService) {
         this.criteriaService = criteriaService;
         this.noCriteriaService = noCriteriaService;
         this.userService = userService;
         this.subjectService = subjectService;
+        this.userFirstTimeLoginService = userFirstTimeLoginService;
     }
 
     @GetMapping()
@@ -38,6 +38,9 @@ public class NOCriteriaController {
                                  @RequestParam(required = false) Long criteriaId,
                                  @RequestParam(required = false) Long noCriteriaId,
                                  Model model) {
+
+
+
         List<Criteria> criteriaList = criteriaService.listAllNOCriteria();
         List<Subject> subjectList = subjectService.getAllSubjects();
         List<Criteria> cycleCriteriaList = null;
@@ -59,6 +62,9 @@ public class NOCriteriaController {
 
             String username = req.getRemoteUser();
             User user = userService.findById(username);
+
+            userFirstTimeLoginService.checkIfUserExistsInList(username);
+
             List<NOCriteria> noCriteriaList = noCriteriaService.findByCriteriaIdAndUser(criteriaId, user);
 
             if(this.noCriteriaService.calculatePointsByUserAndCriteriaId(username, criteriaId) == null)
@@ -76,10 +82,12 @@ public class NOCriteriaController {
 
         model.addAttribute("noCriteriaId", noCriteriaId);
         model.addAttribute("field", "NO");
-        model.addAttribute("criteriaList", cycleCriteriaList);
+        model.addAttribute("criteriaList", criteriaList);
+        model.addAttribute("cycleCriteriaList", cycleCriteriaList);
         model.addAttribute("membershipCriteriaList", membershipCriteriaList);
         model.addAttribute("workCriteriaList", workCriteriaList);
         model.addAttribute("specifics", "/no-criteria/no-specifics.html");
+        model.addAttribute("items", "/Criteria/NO/items");
 
         return "criteria";
     }
@@ -110,6 +118,7 @@ public class NOCriteriaController {
     @PostMapping("/{criteriaId}/{noCriteriaId}")
     public String editCriteria(@PathVariable Long criteriaId,
                                @PathVariable Long noCriteriaId,
+                               @RequestParam (required = false) Boolean main,
                                @RequestParam String yearOfStudies,
                                @RequestParam String subjectId,
                                @RequestParam TypeOfClass typeOfClass,
@@ -118,6 +127,9 @@ public class NOCriteriaController {
                                RedirectAttributes redirectAttributes){
         noCriteriaService.edit(noCriteriaId, yearOfStudies, subjectId, typeOfClass, numberOfClasses, numberOfStudents);
         redirectAttributes.addFlashAttribute("editMessageTable", "Успешно променета ставка!");
+        if (main){
+            return  "redirect:/Criteria/NO?criteriaId=" + criteriaId;
+        }
         return "redirect:/Criteria/NO/items";
     }
 
@@ -203,6 +215,7 @@ public class NOCriteriaController {
         List<NOCriteria> workCriteriaList = null;
         List<NOCriteria> firstCycleCriteriaList = null;
         List<NOCriteria> secondCycleCriteriaList = null;
+        List<NOCriteria> thirdCycleCriteriaList = null;
         List<NOCriteria> teachingNewSubjectCriteriaList = null;
 
         String username = req.getRemoteUser();
@@ -310,6 +323,21 @@ public class NOCriteriaController {
                 .collect(Collectors.toList());
 
         model.addAttribute("secondCriteriaDtos", secondCycleCriteriaDtos);
+
+        thirdCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() == 3L ).toList();
+        model.addAttribute("thirdCycleCriteriaList", thirdCycleCriteriaList);
+
+        List<CriteriaDto> thirdCycleCriteriaDtos = noCriteriaList.stream()
+                .filter(noCriteria -> noCriteria.getCriteria().getId() == 3L)
+                .map(noCriteria -> new CriteriaDto(
+                        noCriteria.getCriteria().getName(),
+                        new BigDecimal(noCriteria.getCriteria().getPoints() * 15 * noCriteria.getNumberOfClasses())
+                                .setScale(2, RoundingMode.HALF_UP).doubleValue(),
+                        false // Replace with the actual value for activitiesOfWiderInterest
+                ))
+                .collect(Collectors.toList());
+
+        model.addAttribute("thirdCriteriaDtos", thirdCycleCriteriaDtos);
 
 
         if (!noCriteriaList.isEmpty()) {

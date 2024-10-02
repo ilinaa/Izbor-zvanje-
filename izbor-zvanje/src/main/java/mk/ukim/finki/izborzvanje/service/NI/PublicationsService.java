@@ -15,8 +15,12 @@ import java.util.Optional;
 public interface PublicationsService {
     List<Publications> listAllPublications();
 
+    List<Publications> findAllPublicationsByUser(User user);
+
     public List<Publications> findByCriteriaIdAndUser(Long criteriaId, User user);
     Publications create(String authors, String title, int year, String locationName, Criteria NIcriteria, int noOfAuthors,User user);
+
+    Publications createDescriptionForPublication(Long criteriaId, String Description);
     Optional<Publications> edit(Long id,String authors, String title, int year, String locationName, int noOfAuthors);
     Publications findById(Long id);
     Publications delete(Long id);

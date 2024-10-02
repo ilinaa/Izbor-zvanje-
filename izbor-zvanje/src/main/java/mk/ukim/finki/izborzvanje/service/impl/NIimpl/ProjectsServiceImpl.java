@@ -43,7 +43,7 @@ public class ProjectsServiceImpl implements ProjectsService {
 
     @Override
     public Projects create(String title, String fundedBy, Criteria NIcriteria, int yearStart, int yearEnd, User user) {
-        return this.projectsRepository.save(new Projects(title, fundedBy, NIcriteria, yearStart, yearEnd, user));
+        return this.projectsRepository.save(new Projects(title, fundedBy, NIcriteria, yearStart, yearEnd, user, ""));
     }
 
 

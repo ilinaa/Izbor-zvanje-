@@ -7,6 +7,7 @@ import java.util.List;
 public interface StudentService {
     List<Student> listAllStudents();
 
+    Student getStudentByIndex(String index);
     void save(Student student);
     Student findByNameAndLastName(String name, String lastName);
 }
