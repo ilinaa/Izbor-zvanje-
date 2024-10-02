@@ -31,7 +31,10 @@ public class Report {
     private String professionalWork;
     private String conclusion;
 
-    public Report(String biography, String teaching, String research, List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion) {
+    @ManyToOne
+    private User user;
+
+    public Report(String biography, String teaching, String research, List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion, User user) {
         this.biography = biography;
         this.teaching = teaching;
         this.research = research;
@@ -39,5 +42,6 @@ public class Report {
         this.committeeMembers = committeeMembers;
         this.professionalWork = professionalWork;
         this.conclusion = conclusion;
+        this.user = user;
     }
 }

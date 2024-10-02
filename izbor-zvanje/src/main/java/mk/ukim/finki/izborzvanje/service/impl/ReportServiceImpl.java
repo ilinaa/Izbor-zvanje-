@@ -3,6 +3,7 @@ package mk.ukim.finki.izborzvanje.service.impl;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.Professor;
 import mk.ukim.finki.izborzvanje.model.Report;
+import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.model.exceptions.InvalidReportIdException;
 import mk.ukim.finki.izborzvanje.repository.ReportRepository;
 import mk.ukim.finki.izborzvanje.service.ReportService;
@@ -29,8 +30,13 @@ public class ReportServiceImpl implements ReportService {
     }
 
     @Override
-    public Report create(String biography, String teaching, String research, List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion) {
-        return reportRepository.save(new Report(biography,teaching,research,publicationsList,committeeMembers, professionalWork,conclusion));
+    public List<Report> findByUser(User user) {
+        return reportRepository.findByUser(user);
+    }
+
+    @Override
+    public Report create(String biography, String teaching, String research, List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion, User user) {
+        return reportRepository.save(new Report(biography,teaching,research,publicationsList,committeeMembers, professionalWork,conclusion, user));
     }
 
     @Override
