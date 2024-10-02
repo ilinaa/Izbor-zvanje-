@@ -2,7 +2,9 @@ package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
+import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Projects;
+import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.SPCriteria;
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
@@ -11,6 +13,7 @@ import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -109,6 +112,19 @@ public class ProjectsServiceImpl implements ProjectsService {
             points = ((Number) result[1]).doubleValue();
         }
         return new CriteriaDto(name, points, false);
+    }
+
+    @Override
+    public HashMap<Criteria, List<Projects>> findCriteriaByUserHash(User user) {
+        HashMap<Criteria, List<Projects>> groupedProjects = new HashMap<>();
+        List<Criteria> criteriaList = criteriaRepository.findCriteriaByField(Field.NI);
+        for (Criteria criteria : criteriaList) {
+            List<Projects> projectsList = projectsRepository.findByNIcriteriaAndUser(criteria, user);
+            if (!projectsList.isEmpty()) {
+                groupedProjects.put(criteria, projectsList);
+            }
+        }
+        return groupedProjects;
     }
 }
 

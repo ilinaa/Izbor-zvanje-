@@ -1,3 +1,58 @@
 
-<h3 id="title" class="m-0">Критериуми во областа на Научно-Истражувачка дејност</h3>
-<div th:insert="pop-up-info-tab.html :: pop-up-info-tab"></div>
+<style>
+    #title {
+        margin-bottom: 40px;
+        font-size: 36px;
+    }
+    .custom-button {
+        color: #478CCF;
+        cursor: pointer;
+        display: inline-block;
+        font-family: inherit;
+        font-size: 0.9em;
+        line-height: 24px;
+        padding: 3px 8px;
+        margin-bottom: 50px;
+        text-align: left;
+        text-decoration: none;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        vertical-align: middle;
+        width: auto;
+        white-space: nowrap;
+        transition: text-decoration 0.3s ease, background-color 0.3s ease;
+        border: none;
+        background-color: #f7f7f7;
+        border-radius: 5px;
+    }
+
+    .custom-button:hover {
+        text-decoration: underline;
+        background-color: #e0e0e0;
+    }
+
+    .custom-button:focus {
+        border-color: #008296;
+        box-shadow: rgba(213, 217, 217, .5) 0 2px 5px 0;
+        outline: 0;
+    }
+
+    .custom-button .fa {
+        margin-right: 5px;
+    }
+
+    .button-container {
+        /*display: flex;
+        justify-content: flex-end;*/
+    }
+</style>
+
+<h1 id="title">Критериуми во областа на Научно-Истражувачка дејност</h1>
+
+<div class="button-container">
+<a th:href="@{/Criteria/NI/items}" class="custom-button">
+    Кон ставки <i class="fa fa-arrow-right"></i>
+</a>
+</div>
+

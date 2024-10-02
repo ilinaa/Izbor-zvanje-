@@ -1,6 +1,7 @@
 package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
+import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfThesis;
 import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
@@ -11,6 +12,7 @@ import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -130,5 +132,18 @@ public class PublicationsServiceImpl implements PublicationsService {
             points = ((Number) result[1]).doubleValue();
         }
         return new CriteriaDto(name, points, false);
+    }
+
+    @Override
+    public HashMap<Criteria, List<Publications>> findCriteriaByUserHash(User user) {
+        HashMap<Criteria, List<Publications>> groupedPublications = new HashMap<>();
+        List<Criteria> criteriaList = criteriaRepository.findCriteriaByField(Field.NI);
+        for (Criteria criteria : criteriaList) {
+            List<Publications> publicationsList = publicationsRepository.findByNIcriteriaAndUser(criteria, user);
+            if (!publicationsList.isEmpty()) {
+                groupedPublications.put(criteria, publicationsList);
+            }
+        }
+        return groupedPublications;
     }
 }
