@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>NI Items</title>
+    <style>
+        .content {
+            margin-top: 20px;
+        }
+
+        h4 {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .table-header {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .criteria-column {
+            width: 30%;
+        }
+
+        .year-column {
+            width: 20%;
+        }
+
+        .points-column {
+            width: 20%;
+        }
+
+        .action-column {
+            width: 5%;
+            text-align: center;
+        }
+
+        .action-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .alert {
+            padding: 10px;
+            margin: 10px 0;
+            color: white;
+        }
+
+        .alert-edit {
+            background-color: #E9C874;
+        }
+
+        .alert-delete {
+            background-color: #A34343;
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <!-- Mentoring Section -->
+    <h4> ДЕТАЛИ ЗА МЕНТОРСТВО </h4>
+    <div th:each="key : ${keySetMentoring}">
+        <h4 th:text="${key.name} "></h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="column-20">Индекс</th>
+                <th class="column-20">Име на студент</th>
+                <th class="column-20">Презиме на студент</th>
+                <th class="criteria-column">Наслов</th>
+                <th style="text-align: center; width: 10%">Акција</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${mentoringCriteriaListHashMap.get(key)}">
+                <td th:text="${item.student.index}"></td>
+                <td th:text="${item.student.name}"></td>
+                <td th:text="${item.student.lastName}"></td>
+                <td th:text="${item.title}"></td>
+                <td class="action-column">
+                    <div class="action-container">
+                        <form th:action="@{'/Criteria/NI/delete/mentoring/' + ${item.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                            <button type="submit" class="delete-button">
+                                <i class="fa-solid fa-trash fa-l delete-icon"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <br>
+
+    <!-- Projects Section -->
+    <h4> ДЕТАЛИ ЗА ПРОЕКТИ </h4>
+    <div th:each="key : ${keySetProjects}">
+        <h4 th:text="${key.name} "></h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+
+                <th class="column-20">Наслов</th>
+                <th class="column-20">Финансирано од:</th>
+                <th class="column-20">Почеток</th>
+                <th class="column-20">Крај</th>
+                <th style="text-align: center; width: 10%">Акција</th>
+
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${projectsCriteriaListHashMap.get(key)}">
+                <td th:text="${item.Title}"></td>
+                <td th:text="${item.fundedBy}"></td>
+                <td th:text="${item.yearStart}"></td>
+                <td th:text="${item.yearEnd}"></td>
+                <td class="action-column">
+                    <div class="action-container">
+                        <form th:action="@{'/Criteria/NI/delete/projects/' + ${item.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                            <button type="submit" class="delete-button">
+                                <i class="fa-solid fa-trash fa-l delete-icon"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <br>
+
+    <!-- Publications Section -->
+    <h4> ДЕТАЛИ ЗА ПУБЛИКАЦИИ </h4>
+    <div th:each="key : ${keySetPublications}">
+        <h4 th:text="${key.name} "></h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="column-20">Автори</th>
+                <th class="column-20">Наслов</th>
+                <th class="column-20">Списание/Конференција/Монографија</th>
+                <th class="column-20">Година</th>
+                <th class="column-20">Број на автори</th>
+                <th style="text-align: center; width: 10%">Акција</th>
+
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${publiicationsCriteriaListHashMap.get(key)}">
+
+                <!-- Display Data -->
+                <td th:text="${item.getAuthors()} "></td>
+                <td th:text="${item.getTitle()}"></td>
+                <td th:text="${item.getLocationName()}"></td>
+                <td th:text="${item.getYear()}"></td>
+                <td th:text="${item.getNoOfAuthors()}"></td>
+                <td class="action-column">
+
+                    <form th:action="@{'/Criteria/NI/delete/publications/' + ${item.getId()} + '/' + ${item.getId()}}" th:method="post" style="display: inline;">
+                        <input type="hidden" name="_method" value="DELETE">
+                        <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
+                            <i class="fa-solid fa-trash fa-l delete-icon" style="color: #6962AD"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+</div>
+</body>
+</html>

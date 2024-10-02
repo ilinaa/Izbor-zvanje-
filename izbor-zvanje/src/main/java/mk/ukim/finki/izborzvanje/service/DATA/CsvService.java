@@ -5,6 +5,7 @@ import com.opencsv.exceptions.CsvValidationException;
 import jakarta.annotation.PostConstruct;
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
+import mk.ukim.finki.izborzvanje.model.Enumerations.NIEnumeration;
 import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -35,6 +36,13 @@ public class CsvService {
                 criteria.setPoints(Double.parseDouble(nextLine[3]));
                 if (id>=107 && id<=153)
                     criteria.setActivitiesOfWiderInterest(true);
+                if (id >= 31  && id <= 34)
+                    criteria.setNiEnumeration(NIEnumeration.MENTORING);
+                if(id >= 35 && id <= 39 )
+                    criteria.setNiEnumeration(NIEnumeration.PROJECTS);
+                if(id >= 40 && id <= 69)
+                    criteria.setNiEnumeration(NIEnumeration.PUBLICATIONS);
+
                 criteriaRepository.save(criteria);
 
             }
