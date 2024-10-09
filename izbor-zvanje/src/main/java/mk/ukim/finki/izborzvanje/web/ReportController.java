@@ -39,7 +39,7 @@ public class ReportController {
 
 
     @GetMapping()
-    public String getPage(HttpServletRequest req, Model model) {
+    public String getReportHomePage(HttpServletRequest req, Model model) {
 
         String username = req.getRemoteUser();
         User user = userService.findById(username);
@@ -56,7 +56,9 @@ public class ReportController {
             @RequestParam String research,
             @RequestParam Long paperId,
             @RequestParam String paperDescription,
-            @RequestParam String professorId,
+            @RequestParam String firstProfessorId,
+            @RequestParam String secondProfessorId,
+            @RequestParam String thirdProfessorId,
             @RequestParam String professionalWork,
             @RequestParam String conclusion,
             Model model) {
@@ -67,14 +69,13 @@ public class ReportController {
             publication.setDescription(paperDescription);
             publicationsList.add(publication);
 
-
-        List<Professor> professorsList = new ArrayList<>();
-
-            Professor professor = professorService.getProfessorById(professorId);
-            professorsList.add(professor);
+            Professor firstProfessor = professorService.getProfessorById(firstProfessorId);
+            Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
+            Professor thirdProfessor = professorService.getProfessorById(thirdProfessorId);
 
 
-        reportService.create(biography, teaching, research, publicationsList, professorsList, professionalWork, conclusion);
+
+        reportService.create(biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion);
 
         model.addAttribute("successMessage", "Рефератот e успешно поднесен!");
         return "redirect:/Criteria/Report"; // return to the same form with a success message
