@@ -10,28 +10,6 @@
             font-family: Arial, sans-serif;
             line-height: 1.6;
         }
-        .btn-submit {
-            background-color: #478CCF;
-            color: #fff;
-            border: none;
-            border-radius: 30px;
-            margin-top: 15px;
-            padding: 5px 12px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-submit:hover {
-            background-color: #1677e3;
-            color: #fff;
-        }
-
-        .btn-submit:focus, .btn-submit:active {
-            background-color: #478CCF;
-            outline: none;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
 
         .alert-close {
             margin-left: 15px;
@@ -89,19 +67,19 @@
         <!-- 1. БИОГРАФСКИ ПОДАТОЦИ И ОБРАЗОВАНИЕ -->
         <div class="section-title">1. БИОГРАФСКИ ПОДАТОЦИ И ОБРАЗОВАНИЕ</div>
         <label for="biography">Биографски податоци:</label>
-        <textarea id="biography" name="biography" required rows="4" placeholder="Внесете биографски податоци..."></textarea>
+        <textarea id="biography" name="biography" rows="4" placeholder="Внесете биографски податоци..."></textarea>
 
         <!-- 2. НАУЧНИ, СТРУЧНИ, ПЕДАГОШКИ И ДРУГИ ОСТВАРУВАЊА -->
         <div class="section-title">2. НАУЧНИ, СТРУЧНИ, ПЕДАГОШКИ И ДРУГИ ОСТВАРУВАЊА</div>
 
         <!-- Наставно-образовна дејност -->
         <label for="teaching">Наставно-образовна дејност:</label>
-        <textarea id="teaching" name="teaching" required rows="4"
+        <textarea id="teaching" name="teaching" rows="4"
                   placeholder="Внесете опис на наставно-образовна дејност..."></textarea>
 
         <!-- Научноистражувачка дејност -->
         <label for="research">Научноистражувачка дејност:</label>
-        <textarea id="research" name="research" required rows="4"
+        <textarea id="research" name="research" rows="4"
                   placeholder="Внесете опис на научноистражувачка дејност..."></textarea>
 
         <!-- Објавени трудови во меѓународни конференции -->
@@ -124,39 +102,39 @@
         <!-- Стручно-применувачка дејност и дејност од поширок интерес -->
         <div class="section-title">Стручно-применувачка дејност и дејност од поширок интерес</div>
         <label for="professional_work">Стручно-применувачка дејност:</label>
-        <textarea id="professional_work" name="professionalWork" required rows="4"
+        <textarea id="professional_work" name="professionalWork" rows="4"
                   placeholder="Внесете опис на стручно-применувачка дејност..."></textarea>
 
         <div class="section-title">ЗАКЛУЧОК И ПРЕДЛОГ</div>
-        <textarea id="conclusion" name="conclusion" required rows="4"
+        <textarea id="conclusion" name="conclusion" rows="4"
                   placeholder="Внесете заклучок и предлог за рефератот..."></textarea>
 
         <div class="section-title">Комисија:</div>
         <div id="professorsContainer">
             <div class="professor-entry">
-                <label for="professor-select">Одбери прв член на комисија: </label>
-                <select name="firstProfessorId" id="professor-select" required>
+                <label for="professor-select1">Одбери професор-член на комисија: </label>
+                <select name="firstProfessorId" id="professor-select1" required>
                     <option value="" disabled selected>Одбери професор</option>
                     <option th:each="p : ${professorList}" th:value="${p.id}" th:text="${p.name}"></option>
                 </select>
             </div>
             <div class="professor-entry">
-                <label for="professor2-select">Одбери втор член на комисија: </label>
-                <select name="secondProfessorId" id="professor2-select" required>
+                <label for="professor-select2">Одбери професор-член на комисија: </label>
+                <select name="secondProfessorId" id="professor-select2" required>
                     <option value="" disabled selected>Одбери професор</option>
                     <option th:each="p : ${professorList}" th:value="${p.id}" th:text="${p.name}"></option>
                 </select>
             </div>
             <div class="professor-entry">
-                <label for="professor3-select">Одбери трет член на комисија: </label>
-                <select name="thirdProfessorId" id="professor3-select" required>
+                <label for="professor-select3">Одбери професор-член на комисија: </label>
+                <select name="thirdProfessorId" id="professor-select3" required>
                     <option value="" disabled selected>Одбери професор</option>
                     <option th:each="p : ${professorList}" th:value="${p.id}" th:text="${p.name}"></option>
                 </select>
             </div>
         </div>
 
-        <button type="submit" class="btn-submit border-black ">Поднеси</button>
+        <button type="submit" class="submit-btn border-black">Поднеси</button>
     </form>
 </div>
 </body>

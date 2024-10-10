@@ -1,9 +1,9 @@
 package mk.ukim.finki.izborzvanje.service.impl;
 
+import jakarta.persistence.ManyToOne;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.Professor;
 import mk.ukim.finki.izborzvanje.model.Report;
-import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.model.exceptions.InvalidReportIdException;
 import mk.ukim.finki.izborzvanje.repository.ReportRepository;
 import mk.ukim.finki.izborzvanje.service.ReportService;
@@ -30,24 +30,24 @@ public class ReportServiceImpl implements ReportService {
     }
 
     @Override
-    public List<Report> findByUser(User user) {
-        return reportRepository.findByUser(user);
+    public Report create(String biography, String teaching, String research, List<Publications> publicationsList,
+                         Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion) {
+        return reportRepository.save(new Report
+                (biography,teaching,research,publicationsList,firstCommitteeMember,secondCommitteeMember,thirdCommitteeMember, professionalWork,conclusion));
     }
 
-    @Override
-    public Report create(String biography, String teaching, String research, List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion, User user) {
-        return reportRepository.save(new Report(biography,teaching,research,publicationsList,committeeMembers, professionalWork,conclusion, user));
-    }
 
     @Override
-    public Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion) {
+    public Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion) {
         Report report = this.findById(reportId);
 
         report.setBiography(biography);
         report.setTeaching(teaching);
         report.setResearch(research);
         report.setPublicationsList(publicationsList);
-        report.setCommitteeMembers(committeeMembers);
+        report.setFirstCommitteeMember(firstCommitteeMember);
+        report.setSecondCommitteeMember(secondCommitteeMember);
+        report.setThirdCommitteeMember(thirdCommitteeMember);
         report.setProfessionalWork(professionalWork);
         report.setConclusion(conclusion);
 

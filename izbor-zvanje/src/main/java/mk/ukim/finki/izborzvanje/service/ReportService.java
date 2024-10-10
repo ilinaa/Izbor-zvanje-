@@ -11,9 +11,7 @@ public interface ReportService {
     List<Report> listAllReport();
     Report findById(Long id);
 
-    List<Report> findByUser(User user);
-
-    Report create(String biography, String teaching, String research, List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion, User user);
-    Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion);
+    Report create(String biography, String teaching, String research, List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion);
+    Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList,Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion);
 
 }

@@ -1,6 +1,8 @@
 package mk.ukim.finki.izborzvanje.model;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.exceptions.ProfessorNotFoundException;
@@ -10,7 +12,8 @@ import java.util.List;
 
 @Entity
 @Data
-@RequiredArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
 public class Report {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,23 +28,27 @@ public class Report {
     @ManyToMany
     private List<Publications> publicationsList;
 
-    @ManyToMany
-    private List<Professor> committeeMembers;
+    @ManyToOne
+    private Professor firstCommitteeMember;
+
+    @ManyToOne
+    private Professor secondCommitteeMember;
+
+    @ManyToOne
+    private Professor thirdCommitteeMember;
 
     private String professionalWork;
     private String conclusion;
 
-    @ManyToOne
-    private User user;
-
-    public Report(String biography, String teaching, String research, List<Publications> publicationsList, List<Professor> committeeMembers, String professionalWork, String conclusion, User user) {
+    public Report( String biography, String teaching, String research, List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion) {
         this.biography = biography;
         this.teaching = teaching;
         this.research = research;
         this.publicationsList = publicationsList;
-        this.committeeMembers = committeeMembers;
+        this.firstCommitteeMember = firstCommitteeMember;
+        this.secondCommitteeMember = secondCommitteeMember;
+        this.thirdCommitteeMember = thirdCommitteeMember;
         this.professionalWork = professionalWork;
         this.conclusion = conclusion;
-        this.user = user;
     }
 }

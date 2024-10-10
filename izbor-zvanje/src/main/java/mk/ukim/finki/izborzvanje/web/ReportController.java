@@ -39,7 +39,7 @@ public class ReportController {
 
 
     @GetMapping()
-    public String getPage(HttpServletRequest req, Model model) {
+    public String getReportHomePage(HttpServletRequest req, Model model) {
 
         String username = req.getRemoteUser();
         User user = userService.findById(username);
@@ -51,7 +51,6 @@ public class ReportController {
 
     @PostMapping("/createReport")
     public String submitReport(
-            HttpServletRequest req,
             @RequestParam String biography,
             @RequestParam String teaching,
             @RequestParam String research,
@@ -62,26 +61,23 @@ public class ReportController {
             @RequestParam String thirdProfessorId,
             @RequestParam String professionalWork,
             @RequestParam String conclusion,
-            Model model,
-            RedirectAttributes redirectAttributes) {
+            Model model) {
 
         List<Publications> publicationsList = new ArrayList<>();
+
             Publications publication = publicationsService.findById(paperId);
             publication.setDescription(paperDescription);
             publicationsList.add(publication);
 
-        List<Professor> professorsList = new ArrayList<>();
-            professorsList.add(professorService.getProfessorById(firstProfessorId));
-            professorsList.add(professorService.getProfessorById(secondProfessorId));
-            professorsList.add(professorService.getProfessorById(thirdProfessorId));
-
-        String username = req.getRemoteUser();
-        User user = userService.findById(username);
-
-        reportService.create(biography, teaching, research, publicationsList, professorsList, professionalWork, conclusion, user);
-        redirectAttributes.addFlashAttribute("successMessage", "Рефератот е успешно креиран!");
+            Professor firstProfessor = professorService.getProfessorById(firstProfessorId);
+            Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
+            Professor thirdProfessor = professorService.getProfessorById(thirdProfessorId);
 
 
-        return "redirect:/Criteria/MyReports"; // return to the same form with a success message
+
+        reportService.create(biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion);
+
+        model.addAttribute("successMessage", "Рефератот e успешно поднесен!");
+        return "redirect:/Criteria/Report"; // return to the same form with a success message
     }
 }
