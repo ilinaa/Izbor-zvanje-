@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export to PDF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+</head>
+<style>
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    margin: 50px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+  h2 {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  p {
+    text-align: justify;
+    line-height: 1.6;
+  }
+</style>
+<body>
+<div id="content">
+ <h1>РЕФЕРАТ</h1>
+  <h2>ЗА ИЗБОР НА ЕДЕН НАСТАВНИК ВО СИТЕ НАСТАВНО НАУЧНИ ЗВАЊА ВО СИТЕ </h2>
+  <h2>НАСТАВНО НАУЧНИ ОБЛАСТИ ОД НАСТАВНО НАУЧНИТЕ ПОЛИЊА </h2>
+  <h2>ИНФОРМАТИКА И КОМПЈУТЕРСКА ТЕХНИКА И ИНФОРМАТИКА НА </h2>
+  <h2>ФАКУЛТЕТОТ ЗА ИНФОРМАТИЧКИ НАУКИ И КОМПЈУТЕРСКО ИНЖЕНЕРСТВО</h2>
+  <h2> ВО СКОПЈЕ </h2>
+
+</div>
+
+<br>
+<button onclick="exportToPDF()">Export to PDF</button>
+
+<script>
+  function exportToPDF() {
+    // Select the content you want to export to PDF
+    var element = document.getElementById('content');
+
+    // Use html2pdf library to export the content as a PDF
+    html2pdf()
+            .from(element)
+            .set({
+              margin: 1,
+              filename: 'export.pdf',
+              html2canvas: { scale: 2 },
+              jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            })
+            .save();
+  }
+</script>
+</body>
+</html>

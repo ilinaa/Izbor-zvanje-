@@ -80,4 +80,9 @@ public class ReportController {
         model.addAttribute("successMessage", "Рефератот e успешно поднесен!");
         return "redirect:/Criteria/Report"; // return to the same form with a success message
     }
+
+    @GetMapping("Export")
+    public String ReportToExport(HttpServletRequest req, Model model){
+        return "final-template/ReportToExport.html";
+    }
 }
