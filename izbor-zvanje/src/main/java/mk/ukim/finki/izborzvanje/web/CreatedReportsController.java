@@ -1,6 +1,7 @@
 package mk.ukim.finki.izborzvanje.web;
 
 import jakarta.servlet.http.HttpServletRequest;
+import mk.ukim.finki.izborzvanje.model.Report;
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.service.ReportService;
 import mk.ukim.finki.izborzvanje.service.UserService;
@@ -9,6 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.Comparator;
 
 @Controller
 @RequestMapping("/Criteria/MyReports")
@@ -28,8 +31,15 @@ public class CreatedReportsController {
 
         String username = req.getRemoteUser();
         User user = userService.findById(username);
+
+        Report newestReport = reportService.findByUser(user).stream()
+                .filter(report -> report.getDateCreated() != null)
+                .max(Comparator.comparing(Report::getDateCreated))
+                .orElse(null);
+
         redirectAttributes.addFlashAttribute("successMessage", "Рефератот е успешно креиран!");
         model.addAttribute("userReports", reportService.findByUser(user));
+        model.addAttribute("newestReportId", newestReport != null ? newestReport.getId() : null);
 
 
         return "final-template/myreports.html";

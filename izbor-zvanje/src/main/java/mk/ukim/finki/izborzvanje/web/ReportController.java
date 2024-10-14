@@ -19,6 +19,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,7 +51,7 @@ public class ReportController {
     }
 
     @PostMapping("/createReport")
-    public String submitReport(
+    public String submitReport(HttpServletRequest req,
             @RequestParam String biography,
             @RequestParam String teaching,
             @RequestParam String research,
@@ -73,9 +74,10 @@ public class ReportController {
             Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
             Professor thirdProfessor = professorService.getProfessorById(thirdProfessorId);
 
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
 
-
-        reportService.create(biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion);
+        reportService.create(biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion, LocalDate.now(), LocalDate.now(), user);
 
         model.addAttribute("successMessage", "Рефератот e успешно поднесен!");
         return "redirect:/Criteria/Report"; // return to the same form with a success message
