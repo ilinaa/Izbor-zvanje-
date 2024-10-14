@@ -83,6 +83,17 @@ public class ReportController {
 
     @GetMapping("Export")
     public String ReportToExport(HttpServletRequest req, Model model){
+        // add attribute to the model : professor, professor title
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+
+        Professor professorByUsername = professorService.getProfessorById(username);
+        if(professorByUsername.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
+          model.addAttribute("professor_title", "вон. проф.");
+        else if (professorByUsername.getTitle() == ProfessorTitle.PROFESSOR)
+            model.addAttribute("professor_title", "проф.");
+
+        model.addAttribute("professor_name", professorByUsername.getName());
         return "final-template/ReportToExport.html";
     }
 }
