@@ -46,7 +46,7 @@ public class ReportController {
         model.addAttribute("niPaperList", publicationsService.findAllPublicationsByUser(user));
         model.addAttribute("professorList", professorService.getAllProfessors());
 
-         return "final-template/report.html";
+        return "final-template/report.html";
     }
 
     @PostMapping("/createReport")
@@ -65,13 +65,13 @@ public class ReportController {
 
         List<Publications> publicationsList = new ArrayList<>();
 
-            Publications publication = publicationsService.findById(paperId);
-            publication.setDescription(paperDescription);
-            publicationsList.add(publication);
+        Publications publication = publicationsService.findById(paperId);
+        publication.setDescription(paperDescription);
+        publicationsList.add(publication);
 
-            Professor firstProfessor = professorService.getProfessorById(firstProfessorId);
-            Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
-            Professor thirdProfessor = professorService.getProfessorById(thirdProfessorId);
+        Professor firstProfessor = professorService.getProfessorById(firstProfessorId);
+        Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
+        Professor thirdProfessor = professorService.getProfessorById(thirdProfessorId);
 
 
 
