@@ -27,7 +27,19 @@
     text-align: justify;
     line-height: 1.6;
   }
-  .p-centered {
+  .p-centered, .cycleTables {
+      text-align: center;
+  }
+
+  table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+  }
+  th, td {
+      border: 1px solid black;
+      padding: 8px;
       text-align: center;
   }
 </style>
@@ -41,7 +53,69 @@
   <h2> ВО СКОПЈЕ </h2>
 
     <p class="p-centered"><b>Наставно-образовна дејност</b> </p>
-    <p class="p-centered">Ангажираност во наставниот процес по семестри и предмети на <span th:text="${professor_title}"></span> <span th:text="${professor_name}"</p>
+    <p class="p-centered">Ангажираност во наставниот процес по семестри и предмети на <span th:text="${professor_title}">
+    </span> <span th:text="${professor_name}"></span> во периодот</p>
+    <div class="cycleTables">
+        <h4>Критериуми за прв циклус</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+            <tr>
+                <th scope="col" class="year-column">Година</th>
+                <th scope="col" class="subject-column">Предмет</th>
+                <th scope="col" class="type-column">Тип (П/А/Л)</th>
+                <th scope="col" class="classes-column">Број на часови</th>
+                <th scope="col" class="students-column">Број на студенти</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item, iterStat: ${firstCycleCriteriaList}">
+
+                <!-- Display Data -->
+                <td class="year-column"  th:text="${item.getSchoolYear()}"></td>
+                <td class="subject-column" th:text="${item.getSubject()}"></td>
+                <td class="type-column">
+                    <span th:if="${item.getTypeOfClass().name() == 'LECTURE'}">П</span>
+                    <span th:if="${item.getTypeOfClass().name() == 'AUDITORY'}">А</span>
+                    <span th:if="${item.getTypeOfClass().name() == 'LABORATORY'}">Л</span>
+                </td>
+                <td class="classes-column" th:text="${item.getNumberOfClasses()}"></td>
+                <td class="students-column" th:text="${item.getStudents()}"></td>
+
+            </tr>
+            </tbody>
+        </table></div>
+    <div class="cycleTables">
+        <h4>Критериуми за втор циклус</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+            <tr>
+                <th scope="col" class="year-column" >Година</th>
+                <th scope="col" class="subject-column">Предмет</th>
+                <th scope="col" class="type-column">Тип (П/А/Л)</th>
+                <th scope="col" class="classes-column">Број на часови</th>
+                <th scope="col" class="students-column">Број на студенти</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item, iterStat : ${secondCycleCriteriaList}">
+                <!-- Display Data -->
+                <td class="year-column" th:text="${item.getSchoolYear()}"></td>
+                <td class="subject-column" th:text="${item.getSubject()}"></td>
+                <td class="type-column">
+                    <span th:if="${item.getTypeOfClass().name() == 'LECTURE'}">П</span>
+                    <span th:if="${item.getTypeOfClass().name() == 'AUDITORY'}">А</span>
+                    <span th:if="${item.getTypeOfClass().name() == 'LABORATORY'}">Л</span>
+                </td>
+                <td class="classes-column"  th:text="${item.getNumberOfClasses()}"></td>
+                <td class="students-column" th:text="${item.getStudents()}"></td>
+
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
 </div>
 
 <br>
