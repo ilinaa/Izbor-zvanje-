@@ -96,7 +96,7 @@
                 <td th:text="${item.title}"></td>
                 <td class="action-column">
                     <div class="action-container">
-                        <form th:action="@{'/Criteria/NI/delete/mentoring/' + ${item.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                        <form th:action="@{'/Criteria/NI/delete/mentoring/' + ${key.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                             <button type="submit" class="delete-button">
                                 <i class="fa-solid fa-trash fa-l delete-icon"></i>
                             </button>
@@ -133,7 +133,7 @@
                 <td th:text="${item.yearEnd}"></td>
                 <td class="action-column">
                     <div class="action-container">
-                        <form th:action="@{'/Criteria/NI/delete/projects/' + ${item.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                        <form th:action="@{'/Criteria/NI/delete/projects/' + ${key.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                             <button type="submit" class="delete-button">
                                 <i class="fa-solid fa-trash fa-l delete-icon"></i>
                             </button>
@@ -173,7 +173,7 @@
                 <td th:text="${item.getNoOfAuthors()}"></td>
                 <td class="action-column">
 
-                    <form th:action="@{'/Criteria/NI/delete/publications/' + ${item.getId()} + '/' + ${item.getId()}}" th:method="post" style="display: inline;">
+                    <form th:action="@{'/Criteria/NI/delete/publications/' + ${key.getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                         <input type="hidden" name="_method" value="DELETE">
                         <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer;">
                             <i class="fa-solid fa-trash fa-l delete-icon" style="color: #6962AD"></i>

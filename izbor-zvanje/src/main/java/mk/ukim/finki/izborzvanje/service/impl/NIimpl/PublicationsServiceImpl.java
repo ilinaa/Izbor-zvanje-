@@ -2,15 +2,12 @@ package mk.ukim.finki.izborzvanje.service.impl.NIimpl;
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.CriteriaDto;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
-import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfThesis;
-import mk.ukim.finki.izborzvanje.model.Enumerations.TypeOfWork;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.User;
 import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
 import mk.ukim.finki.izborzvanje.repository.NI.PublicationsRepository;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

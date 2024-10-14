@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}"
+      xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/styles/no-specifics-styles.css" rel="stylesheet">
+    <title>Реферат</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+</style>
+<body>
+<div layout:fragment="content" class="content">
+    <h1 class="mt-5">Мои реферати</h1>
+    <div th:if="${successMessage}" class="alert alert-add mt-2">
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+        <span th:text="${successMessage}"></span>
+    </div>
+    <a th:href="@{'/Criteria/Report'}" class="custom-button">
+        Креирај нов реферат <i class="fa fa-arrow-right"></i>
+    </a>
+    <ul class="list-group">
+        <li th:each="u : ${userReports}"
+            th:text="${u.id}">
+        </li>
+    </ul>
+</div>
+</body>
+</html>

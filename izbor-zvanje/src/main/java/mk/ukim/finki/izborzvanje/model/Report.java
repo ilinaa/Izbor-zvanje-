@@ -8,6 +8,10 @@ import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.model.exceptions.ProfessorNotFoundException;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.sql.Time;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -40,7 +44,15 @@ public class Report {
     private String professionalWork;
     private String conclusion;
 
-    public Report( String biography, String teaching, String research, List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion) {
+    @ManyToOne
+    private User user;
+
+    private LocalDateTime dateCreated;
+    private LocalDate dateCompetition;
+    private LocalDate dateDecision;
+
+
+    public Report( String biography, String teaching, String research, List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion, LocalDate dateCompetition, LocalDate dateDecision, User user) {
         this.biography = biography;
         this.teaching = teaching;
         this.research = research;
@@ -50,5 +62,9 @@ public class Report {
         this.thirdCommitteeMember = thirdCommitteeMember;
         this.professionalWork = professionalWork;
         this.conclusion = conclusion;
+        this.dateCompetition = dateCompetition;
+        this.dateDecision = dateDecision;
+        this.user = user;
+        this.dateCreated = LocalDateTime.now();
     }
 }
