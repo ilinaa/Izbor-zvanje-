@@ -40,12 +40,19 @@ public class ReportController {
 
 
     @GetMapping()
-    public String getReportHomePage(HttpServletRequest req, Model model) {
+    public String getReportHomePage(HttpServletRequest req,
+                                    @RequestParam(required = false) Long reportId,
+                                    Model model) {
 
         String username = req.getRemoteUser();
         User user = userService.findById(username);
         model.addAttribute("niPaperList", publicationsService.findAllPublicationsByUser(user));
         model.addAttribute("professorList", professorService.getAllProfessors());
+        if(reportId!=null){
+            Report report = reportService.findById(reportId);
+            model.addAttribute("report", report );
+            model.addAttribute("paperDesc", report.getPublicationsList().getFirst().getDescription());
+        }
 
         return "final-template/report.html";
     }
@@ -62,7 +69,9 @@ public class ReportController {
             @RequestParam String thirdProfessorId,
             @RequestParam String professionalWork,
             @RequestParam String conclusion,
-            Model model) {
+                               @RequestParam("dateCompetition") String dateCompetition,
+                               @RequestParam("dateDecision") String dateDecision,
+                               RedirectAttributes redirectAttributes) {
 
         List<Publications> publicationsList = new ArrayList<>();
 
@@ -77,9 +86,44 @@ public class ReportController {
         String username = req.getRemoteUser();
         User user = userService.findById(username);
 
-        reportService.create(biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion, LocalDate.now(), LocalDate.now(), user);
+        LocalDate competitionDate = LocalDate.parse(dateCompetition);
+        LocalDate decisionDate = LocalDate.parse(dateDecision);
+        reportService.create(biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion, competitionDate, decisionDate, user);
 
-        model.addAttribute("successMessage", "Рефератот e успешно поднесен!");
-        return "redirect:/Criteria/Report"; // return to the same form with a success message
+        redirectAttributes.addFlashAttribute("successMessage", "Успешно поднесен реферат!");
+        return "redirect:/Criteria/MyReports"; // return to the same form with a success message
+    }
+
+    @PostMapping("/editReport/{reportId}")
+    public String editReport(@PathVariable Long reportId,
+                             @RequestParam String biography,
+                             @RequestParam String teaching,
+                             @RequestParam String research,
+                             @RequestParam Long paperId,
+                             @RequestParam String paperDescription,
+                             @RequestParam String firstProfessorId,
+                             @RequestParam String secondProfessorId,
+                             @RequestParam String thirdProfessorId,
+                             @RequestParam String professionalWork,
+                             @RequestParam String conclusion,
+                             @RequestParam String dateCompetition,
+                             @RequestParam String dateDecision,
+                           RedirectAttributes redirectAttributes){
+        List<Publications> publicationsList = new ArrayList<>();
+
+        Publications publication = publicationsService.findById(paperId);
+        publication.setDescription(paperDescription);
+        publicationsList.add(publication);
+
+        Professor firstProfessor = professorService.getProfessorById(firstProfessorId);
+        Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
+        Professor thirdProfessor = professorService.getProfessorById(thirdProfessorId);
+
+        LocalDate competitionDate = LocalDate.parse(dateCompetition);
+        LocalDate decisionDate = LocalDate.parse(dateDecision);
+
+        reportService.edit(reportId, biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion, competitionDate, decisionDate);
+        redirectAttributes.addFlashAttribute("editMessage", "Успешно променет реферат!");
+        return "redirect:/Criteria/MyReports";
     }
 }

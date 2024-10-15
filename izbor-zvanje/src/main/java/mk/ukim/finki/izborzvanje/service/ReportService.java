@@ -14,6 +14,7 @@ public interface ReportService {
     Report findById(Long id);
 
     Report create(String biography, String teaching, String research, List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion, LocalDate dateCompetition, LocalDate dateDecision, User user);
-    Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList,Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion);
+    Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList,Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion, LocalDate dateCompetition, LocalDate dateDecision);
 
+    Report delete(Long reportId);
 }

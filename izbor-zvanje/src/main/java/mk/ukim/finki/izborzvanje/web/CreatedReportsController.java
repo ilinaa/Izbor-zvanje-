@@ -8,6 +8,8 @@ import mk.ukim.finki.izborzvanje.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -37,11 +39,19 @@ public class CreatedReportsController {
                 .max(Comparator.comparing(Report::getDateCreated))
                 .orElse(null);
 
-        redirectAttributes.addFlashAttribute("successMessage", "Рефератот е успешно креиран!");
         model.addAttribute("userReports", reportService.findByUser(user));
         model.addAttribute("newestReportId", newestReport != null ? newestReport.getId() : null);
 
 
         return "final-template/myreports.html";
+    }
+
+    @PostMapping("/deleteReport/{reportId}")
+    public String deleteReport(@PathVariable Long reportId,
+                                 RedirectAttributes redirectAttributes){
+
+        reportService.delete(reportId);
+        redirectAttributes.addFlashAttribute("deleteMessage", "Успешно избришан реферат!");
+        return "redirect:/Criteria/MyReports";
     }
 }

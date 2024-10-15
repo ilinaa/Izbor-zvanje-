@@ -45,7 +45,7 @@ public class ReportServiceImpl implements ReportService {
 
 
     @Override
-    public Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion) {
+    public Report edit(Long reportId, String biography, String teaching, String research,  List<Publications> publicationsList, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion,  LocalDate dateCompetition, LocalDate dateDecision) {
         Report report = this.findById(reportId);
 
         report.setBiography(biography);
@@ -57,7 +57,16 @@ public class ReportServiceImpl implements ReportService {
         report.setThirdCommitteeMember(thirdCommitteeMember);
         report.setProfessionalWork(professionalWork);
         report.setConclusion(conclusion);
+        report.setDateCompetition(dateCompetition);
+        report.setDateDecision(dateDecision);
 
         return reportRepository.save(report);
+    }
+
+    @Override
+    public Report delete(Long reportId) {
+        Report report = this.findById(reportId);
+        reportRepository.delete(report);
+        return report;
     }
 }
