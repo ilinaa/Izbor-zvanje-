@@ -1,5 +1,4 @@
 package mk.ukim.finki.izborzvanje.web;
-
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.Enumerations.NIEnumeration;

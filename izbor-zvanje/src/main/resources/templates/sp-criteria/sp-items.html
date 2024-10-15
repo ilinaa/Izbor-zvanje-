@@ -139,7 +139,8 @@
             <td th:text="${key.points}"></td>
             <td class="action-column">
                 <div class="action-container">
-                    <form th:action="@{'/Criteria/NO/deleteItem/' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
+                    <form th:action="@{'/Criteria/SP/delete/
+                    ' + ${item.getCriteria().getId()} + '/' + ${item.getId()}}" th:method="DELETE" style="display: inline;">
                         <button type="submit" class="delete-button">
                             <i class="fa-solid fa-trash fa-l delete-icon"></i>
                         </button>
