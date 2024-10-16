@@ -22,11 +22,11 @@ public class Report {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long Id;
-
+    @Column(columnDefinition="text", length=10485760)
     private String biography;
-
+    @Column(columnDefinition="text", length=10485760)
     private String teaching;
-
+    @Column(columnDefinition="text", length=10485760)
     private  String research;
 
     @ManyToMany
@@ -40,8 +40,9 @@ public class Report {
 
     @ManyToOne
     private Professor thirdCommitteeMember;
-
+    @Column(columnDefinition="text", length=10485760)
     private String professionalWork;
+    @Column(columnDefinition="text", length=10485760)
     private String conclusion;
 
     @ManyToOne
