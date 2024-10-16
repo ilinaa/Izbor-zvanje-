@@ -49,6 +49,10 @@ public class ReportController {
             model.addAttribute("report", report );
           //  model.addAttribute("paperDesc", report.getPublicationsList().getFirst().getDescription());
         }
+        else {
+            Report report = new Report();
+            model.addAttribute("reportId", report.getId());
+        }
 
         return "final-template/report.html";
     }
