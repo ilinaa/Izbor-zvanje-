@@ -6,5 +6,5 @@ import mk.ukim.finki.izborzvanje.model.Report;
 import mk.ukim.finki.izborzvanje.repository.GeneralTermsByReportRepository;
 
 public interface GeneralTermsByReportService {
-    public GeneralTermByReport create(GeneralTerm term, Report report, String description);
+    public GeneralTermByReport create(GeneralTerm term, Report report, String description, boolean meetsCondition);
 }

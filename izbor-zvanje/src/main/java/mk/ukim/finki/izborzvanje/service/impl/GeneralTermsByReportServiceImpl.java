@@ -16,8 +16,8 @@ public class GeneralTermsByReportServiceImpl implements GeneralTermsByReportServ
     }
 
     @Override
-    public GeneralTermByReport create(GeneralTerm term, Report report, String description) {
-        GeneralTermByReport termByReport = new GeneralTermByReport(term,report,description);
+    public GeneralTermByReport create(GeneralTerm term, Report report, String description, boolean meetsCondition) {
+        GeneralTermByReport termByReport = new GeneralTermByReport(term,report,description, meetsCondition);
         return generalTermsByReportRepository.save(termByReport);
     }
 }

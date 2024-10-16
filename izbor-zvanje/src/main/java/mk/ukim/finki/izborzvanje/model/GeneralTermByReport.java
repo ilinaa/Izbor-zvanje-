@@ -20,9 +20,12 @@ public class GeneralTermByReport {
 
     String description;
 
-    public GeneralTermByReport(GeneralTerm term, Report report, String description) {
+    boolean meetsCondition;
+
+    public GeneralTermByReport(GeneralTerm term, Report report, String description,boolean meetsCondition) {
         this.term = term;
         this.report = report;
         this.description = description;
+        this.meetsCondition = meetsCondition;
     }
 }
