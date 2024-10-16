@@ -10,7 +10,6 @@ import java.util.List;
 
 @Entity
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
 public class Report {
     @Id
@@ -60,6 +59,10 @@ public class Report {
         this.dateCompetition = dateCompetition;
         this.dateDecision = dateDecision;
         this.user = user;
+        this.dateCreated = LocalDateTime.now();
+    }
+
+    public Report() {
         this.dateCreated = LocalDateTime.now();
     }
 }

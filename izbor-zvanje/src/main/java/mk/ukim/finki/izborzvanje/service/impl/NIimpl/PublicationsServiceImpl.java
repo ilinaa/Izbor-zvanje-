@@ -55,8 +55,8 @@ public class PublicationsServiceImpl implements PublicationsService {
     }
 
     @Override
-    public Publications createDescriptionForPublication(Long criteriaId, String description) {
-        Publications publications = this.publicationsRepository.findById(criteriaId).orElse(null);
+    public Publications createDescriptionForPublication(Long publicationId, String description) {
+        Publications publications = this.publicationsRepository.findById(publicationId).orElse(null);
         publications.setDescription(description);
         return publicationsRepository.save(publications);
     }

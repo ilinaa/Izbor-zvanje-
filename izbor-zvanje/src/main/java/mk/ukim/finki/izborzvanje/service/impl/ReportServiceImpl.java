@@ -37,6 +37,13 @@ public class ReportServiceImpl implements ReportService {
     }
 
     @Override
+    public Report create(User user) {
+        Report report = new Report();
+        report.setUser(user);
+        return reportRepository.save(report);
+    }
+
+    @Override
     public Report create(String biography, String teaching, String research, List<Publications> publicationsList,
                          Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion, LocalDate dateCompetition, LocalDate dateDecision, User user) {
         return reportRepository.save(new Report
@@ -68,5 +75,30 @@ public class ReportServiceImpl implements ReportService {
         Report report = this.findById(reportId);
         reportRepository.delete(report);
         return report;
+    }
+
+    @Override
+    public void addToList(Long reportId, Publications publications) {
+        Report report = this.findById(reportId);
+        List<Publications> publicationsList = report.getPublicationsList();
+        publicationsList.add(publications);
+        report.setPublicationsList(publicationsList);
+        reportRepository.save(report);
+    }
+
+    @Override
+    public void addToReport(Long reportId, String biography, String teaching, String research, Professor firstCommitteeMember, Professor secondCommitteeMember, Professor thirdCommitteeMember, String professionalWork, String conclusion, LocalDate dateCompetition, LocalDate dateDecision, User user) {
+        Report report = this.findById(reportId);
+        report.setBiography(biography);
+        report.setTeaching(teaching);
+        report.setResearch(research);
+        report.setFirstCommitteeMember(firstCommitteeMember);
+        report.setSecondCommitteeMember(secondCommitteeMember);
+        report.setThirdCommitteeMember(thirdCommitteeMember);
+        report.setProfessionalWork(professionalWork);
+        report.setConclusion(conclusion);
+        report.setDateCompetition(dateCompetition);
+        report.setDateDecision(dateDecision);
+        reportRepository.save(report);
     }
 }
