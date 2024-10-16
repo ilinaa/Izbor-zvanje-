@@ -4,9 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.service.*;
-import mk.ukim.finki.izborzvanje.service.*;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -33,11 +31,10 @@ public class ReportController {
         this.noCriteriaService = noCriteriaService;
     }
 
-
-
     @GetMapping()
     public String getReportHomePage(HttpServletRequest req,
                                     @RequestParam(required = false) Long reportId,
+                                    @RequestParam(required = false) Boolean isAssociateProfessor,
                                     Model model) {
 
         String username = req.getRemoteUser();
@@ -47,7 +44,6 @@ public class ReportController {
         if(reportId!=null){
             Report report = reportService.findById(reportId);
             model.addAttribute("report", report );
-          //  model.addAttribute("paperDesc", report.getPublicationsList().getFirst().getDescription());
         }
         else {
             Report report = new Report();

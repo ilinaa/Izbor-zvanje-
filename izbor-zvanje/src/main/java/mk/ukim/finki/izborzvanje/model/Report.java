@@ -3,15 +3,9 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
-import mk.ukim.finki.izborzvanje.model.exceptions.ProfessorNotFoundException;
-import org.springframework.web.bind.annotation.RequestParam;
-
-import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.List;
 
 @Entity

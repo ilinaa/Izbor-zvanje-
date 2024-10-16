@@ -12,8 +12,12 @@ import org.hibernate.Length;
 public class GeneralTerm {
     @Id
     long id;
-    String title;
+
     @Column(length = 370)
+    String title;
+
+
+    @Enumerated(EnumType.STRING)
     TypeTerm typeTerm;
 
     public GeneralTerm(long id, String title, TypeTerm typeTerm) {
