@@ -3,16 +3,10 @@ package mk.ukim.finki.izborzvanje.web;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
+import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
-import mk.ukim.finki.izborzvanje.model.Professor;
-import mk.ukim.finki.izborzvanje.model.ProfessorTitle;
-import mk.ukim.finki.izborzvanje.model.Report;
-import mk.ukim.finki.izborzvanje.model.User;
+import mk.ukim.finki.izborzvanje.service.*;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
-import mk.ukim.finki.izborzvanje.service.ProfessorService;
-import mk.ukim.finki.izborzvanje.service.ReportService;
-import mk.ukim.finki.izborzvanje.service.SPCriteriaService;
-import mk.ukim.finki.izborzvanje.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,13 +24,16 @@ public class ReportController {
     private final UserService userService;
     private final ReportService reportService;
     private final ProfessorService professorService;
+    private final NOCriteriaService noCriteriaService;
 
-    public ReportController(PublicationsService publicationsService, UserService userService, ReportService reportService, ProfessorService professorService) {
+    public ReportController(PublicationsService publicationsService, UserService userService, ReportService reportService, ProfessorService professorService, NOCriteriaService noCriteriaService) {
         this.publicationsService = publicationsService;
         this.userService = userService;
         this.reportService = reportService;
         this.professorService = professorService;
+        this.noCriteriaService = noCriteriaService;
     }
+
 
 
     @GetMapping()
@@ -129,6 +126,28 @@ public class ReportController {
 
     @GetMapping("Export")
     public String ReportToExport(HttpServletRequest req, Model model){
+        model.addAttribute("professorList", professorService.getAllProfessors());
+        Report report = reportService.findById(1L); // example
+        String username = req.getRemoteUser();
+        User user = userService.findById(username);
+
+        Professor professorByUsername = professorService.getProfessorById(username);
+        if(professorByUsername.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
+            model.addAttribute("professor_title", "вон. проф.");
+        else if (professorByUsername.getTitle() == ProfessorTitle.PROFESSOR)
+            model.addAttribute("professor_title", "проф.");
+
+        List<NOCriteria> noCriteriaList = noCriteriaService.findByUser(user);
+        List<NOCriteria> firstCycleCriteriaList = null;
+        List<NOCriteria> secondCycleCriteriaList = null;
+        firstCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() ==1L ).toList();
+        model.addAttribute("firstCycleCriteriaList", firstCycleCriteriaList);
+        secondCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() == 2L ).toList();
+        model.addAttribute("secondCycleCriteriaList", secondCycleCriteriaList);
+
+
+        model.addAttribute("professor_name", professorByUsername.getName());
+        model.addAttribute("report", report);
         return "final-template/ReportToExport.html";
     }
 }
