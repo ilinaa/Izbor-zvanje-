@@ -6,7 +6,10 @@ import jakarta.annotation.PostConstruct;
 import mk.ukim.finki.izborzvanje.model.Criteria;
 import mk.ukim.finki.izborzvanje.model.Enumerations.Field;
 import mk.ukim.finki.izborzvanje.model.Enumerations.NIEnumeration;
+import mk.ukim.finki.izborzvanje.model.Enumerations.TypeTerm;
+import mk.ukim.finki.izborzvanje.model.GeneralTerm;
 import mk.ukim.finki.izborzvanje.repository.CriteriaRepository;
+import mk.ukim.finki.izborzvanje.repository.GeneralTermRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +23,8 @@ public class CsvService {
 
     @Autowired
     private CriteriaRepository criteriaRepository;
+    @Autowired
+    GeneralTermRepository generalTermRepository;
 
     @PostConstruct
     @Transactional
@@ -45,6 +50,22 @@ public class CsvService {
 
                 criteriaRepository.save(criteria);
 
+            }
+        } catch (IOException | CsvValidationException e) {
+            e.printStackTrace();
+        }
+
+        String filePathTerms = "src/main/resources/terms.csv";
+        try (CSVReader reader = new CSVReader(new FileReader(filePathTerms))) {
+            String[] nextLine;
+            while ((nextLine = reader.readNext()) != null) {
+                GeneralTerm generalTerm = new GeneralTerm();
+                long id = Long.parseLong(nextLine[0]);
+                generalTerm.setId(id);
+                generalTerm.setTitle(nextLine[1]);
+                generalTerm.setTypeTerm(TypeTerm.valueOf(nextLine[2]));
+
+                generalTermRepository.save(generalTerm);
             }
         } catch (IOException | CsvValidationException e) {
             e.printStackTrace();
