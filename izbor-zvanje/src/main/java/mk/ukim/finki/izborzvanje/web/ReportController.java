@@ -1,17 +1,15 @@
 package mk.ukim.finki.izborzvanje.web;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
+import mk.ukim.finki.izborzvanje.service.*;
 import mk.ukim.finki.izborzvanje.service.*;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
