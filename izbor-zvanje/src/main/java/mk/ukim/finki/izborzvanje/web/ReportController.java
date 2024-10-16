@@ -51,7 +51,7 @@ public class ReportController {
         if(reportId!=null){
             Report report = reportService.findById(reportId);
             model.addAttribute("report", report );
-            model.addAttribute("paperDesc", report.getPublicationsList().getFirst().getDescription());
+          //  model.addAttribute("paperDesc", report.getPublicationsList().getFirst().getDescription());
         }
 
         return "final-template/report.html";
