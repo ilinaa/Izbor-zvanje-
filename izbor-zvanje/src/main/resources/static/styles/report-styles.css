@@ -1,0 +1,62 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+textarea, input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.section-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+/* Submit button css */
+.btn-submit {
+    background-color: #478CCF;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    width: 180px;
+    height: 35px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-submit:hover {
+    background-color: #1677e3;
+    color: #fff;
+}
+
+.btn-submit:focus, .btn-submit:active {
+    background-color: #478CCF;
+    outline: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#titleDropdown{
+    margin: 70px 0;
+    display: inline-block;
+    float: right;
+    width: 180px;
+    height: 35px;
+}

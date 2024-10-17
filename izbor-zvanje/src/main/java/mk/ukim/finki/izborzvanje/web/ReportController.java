@@ -37,33 +37,51 @@ public class ReportController {
         this.noCriteriaService = noCriteriaService;
     }
 
-
-
     @GetMapping()
     public String getReportHomePage(HttpServletRequest req,
                                     @RequestParam(required = false) Long reportId,
+                                    @RequestParam(required = false) Boolean isAssociateProfessor,
                                     Model model) {
 
         String username = req.getRemoteUser();
         User user = userService.findById(username);
         model.addAttribute("niPaperList", publicationsService.findAllPublicationsByUser(user));
         model.addAttribute("professorList", professorService.getAllProfessors());
+        Report report;
         if(reportId!=null){
-            Report report = reportService.findById(reportId);
-            model.addAttribute("report", report );
-          //  model.addAttribute("paperDesc", report.getPublicationsList().getFirst().getDescription());
+            report = reportService.findById(reportId);
+            model.addAttribute("report", reportService.findById(reportId));
         }
-
+        else{
+            report = reportService.create(user);
+        }
+        model.addAttribute("reportId", report.getId());
         return "final-template/report.html";
     }
 
-    @PostMapping("/createReport")
+    @PostMapping("/Papers/{reportId}")
+    public String submitPaperWithDescription(HttpServletRequest req,
+                               @RequestParam Long paperId,
+                               @PathVariable Long reportId,
+                               @RequestParam String paperDescription,
+                               RedirectAttributes redirectAttributes,
+                               Model model) {
+
+        publicationsService.createDescriptionForPublication(paperId,paperDescription);
+        Publications publication = publicationsService.findById(paperId);
+        reportService.addToList(reportId,publication);
+
+        redirectAttributes.addFlashAttribute("successMessage", "Успешно внесовте труд со опис во рефератот!");
+
+        return "redirect:/Criteria/Report?reportId=" + reportId; // return to the same form with a success message
+    }
+
+    @PostMapping("/createReport/{reportId}")
     public String submitReport(HttpServletRequest req,
+            @PathVariable Long reportId,
             @RequestParam String biography,
             @RequestParam String teaching,
             @RequestParam String research,
-            @RequestParam Long paperId,
-            @RequestParam String paperDescription,
             @RequestParam String firstProfessorId,
             @RequestParam String secondProfessorId,
             @RequestParam String thirdProfessorId,
@@ -72,12 +90,6 @@ public class ReportController {
                                @RequestParam("dateCompetition") String dateCompetition,
                                @RequestParam("dateDecision") String dateDecision,
                                RedirectAttributes redirectAttributes) {
-
-        List<Publications> publicationsList = new ArrayList<>();
-
-        Publications publication = publicationsService.findById(paperId);
-        publication.setDescription(paperDescription);
-        publicationsList.add(publication);
 
         Professor firstProfessor = professorService.getProfessorById(firstProfessorId);
         Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
@@ -88,10 +100,10 @@ public class ReportController {
 
         LocalDate competitionDate = LocalDate.parse(dateCompetition);
         LocalDate decisionDate = LocalDate.parse(dateDecision);
-        reportService.create(biography, teaching, research, publicationsList, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion, competitionDate, decisionDate, user);
+        reportService.addToReport(reportId, biography, teaching, research, firstProfessor, secondProfessor, thirdProfessor, professionalWork, conclusion, competitionDate, decisionDate, user);
 
         redirectAttributes.addFlashAttribute("successMessage", "Успешно поднесен реферат!");
-        return "redirect:/Criteria/MyReports"; // return to the same form with a success message
+        return "redirect:/Criteria/MyReports";
     }
 
     @PostMapping("/editReport/{reportId}")
@@ -99,8 +111,6 @@ public class ReportController {
                              @RequestParam String biography,
                              @RequestParam String teaching,
                              @RequestParam String research,
-                             @RequestParam Long paperId,
-                             @RequestParam String paperDescription,
                              @RequestParam String firstProfessorId,
                              @RequestParam String secondProfessorId,
                              @RequestParam String thirdProfessorId,
@@ -110,10 +120,6 @@ public class ReportController {
                              @RequestParam String dateDecision,
                            RedirectAttributes redirectAttributes){
         List<Publications> publicationsList = new ArrayList<>();
-
-        Publications publication = publicationsService.findById(paperId);
-        publication.setDescription(paperDescription);
-        publicationsList.add(publication);
 
         Professor firstProfessor = professorService.getProfessorById(firstProfessorId);
         Professor secondProfessor = professorService.getProfessorById(secondProfessorId);
@@ -192,6 +198,7 @@ public class ReportController {
         /*model.addAttribute("niPoints", Math.round(niPoints* 100.0) / 100.0);*/
         model.addAttribute("professor_name", professorByUsername.getName());
         model.addAttribute("report", report);
+
         return "final-template/ReportToExport.html";
     }
 
