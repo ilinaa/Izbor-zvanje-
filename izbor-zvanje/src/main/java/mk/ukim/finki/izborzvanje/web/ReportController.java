@@ -22,15 +22,17 @@ public class ReportController {
     private final MentoringService mentoringService;
     private final PublicationsService publicationsService;
     private final ProjectsService projectsService;
+    private final SPCriteriaService spCriteriaService;
     private final UserService userService;
     private final ReportService reportService;
     private final ProfessorService professorService;
     private final NOCriteriaService noCriteriaService;
 
-    public ReportController(MentoringService mentoringService, PublicationsService publicationsService, ProjectsService projectsService, UserService userService, ReportService reportService, ProfessorService professorService, NOCriteriaService noCriteriaService) {
+    public ReportController(MentoringService mentoringService, PublicationsService publicationsService, ProjectsService projectsService, SPCriteriaService spCriteriaService, UserService userService, ReportService reportService, ProfessorService professorService, NOCriteriaService noCriteriaService) {
         this.mentoringService = mentoringService;
         this.publicationsService = publicationsService;
         this.projectsService = projectsService;
+        this.spCriteriaService = spCriteriaService;
         this.userService = userService;
         this.reportService = reportService;
         this.professorService = professorService;
@@ -137,21 +139,25 @@ public class ReportController {
     public String ReportToExport(@PathVariable("id") Long reportId, HttpServletRequest req, Model model) {
         model.addAttribute("professorList", professorService.getAllProfessors());
 
-        // Find the specific report by its ID
         Report report = reportService.findById(reportId);
         String username = req.getRemoteUser();
         User user = userService.findById(username);
         double spPoints = 0, noPoints = 0, niPoints = 0;
 
-        // NO
-        List<CriteriaDto> noCriteriaListP = noCriteriaService.calculateCriteriaPointsByUser(username); //.reversed();
+        List<CriteriaDto> noCriteriaListP = noCriteriaService.calculateCriteriaPointsByUser(username);
         noPoints = noCriteriaListP.stream().mapToDouble(p -> p.points).sum();
 
-        /*// NI
         List<CriteriaDto> niCriteriaListP = mentoringService.calculateCriteriaPointsByUser(username);
         niCriteriaListP.addAll(publicationsService.calculatePublishingPoints(username));
         niCriteriaListP.addAll(projectsService.calculateProjectPoints(username));
-        niPoints = niCriteriaListP.stream().mapToDouble(p -> p.points).sum();*/
+        niPoints = niCriteriaListP.stream().mapToDouble(p -> p.points).sum();
+
+        List<CriteriaDto> spCriteriaListFalse = spCriteriaService.calculateCriteriaPointsByUser(username)
+                .stream().filter(s -> !s.activitiesOfWiderInterest).toList();
+
+        List<CriteriaDto> spCriteriaListTrue = spCriteriaService.calculateCriteriaPointsByUser(username)
+                .stream().filter(s -> s.activitiesOfWiderInterest).toList();
+        spPoints = spCriteriaService.calculateCriteriaPointsByUser(username).stream().mapToDouble(p -> p.points).sum();
 
         Professor firstCommitteeMembertitle = report.getFirstCommitteeMember();
         if (firstCommitteeMembertitle.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
@@ -193,9 +199,13 @@ public class ReportController {
         model.addAttribute("secondCycleCriteriaList", secondCycleCriteriaList);
 
         model.addAttribute("noCriteriaList", noCriteriaListP);
-        /*model.addAttribute("niCriteriaList", niCriteriaListP);*/
+        model.addAttribute("niCriteriaList", niCriteriaListP);
+        model.addAttribute("spCriteriaListFalse", spCriteriaListFalse);
+        model.addAttribute("spCriteriaListTrue", spCriteriaListTrue);
         model.addAttribute("noPoints", Math.round(noPoints * 100.0) / 100.0);
-        /*model.addAttribute("niPoints", Math.round(niPoints* 100.0) / 100.0);*/
+        model.addAttribute("niPoints", Math.round(niPoints* 100.0) / 100.0);
+        model.addAttribute("spPoints", Math.round(spPoints* 100.0) / 100.0);
+        model.addAttribute("totalPoints", Math.round((noPoints+niPoints+spPoints)* 100.0) / 100.0);
         model.addAttribute("professor_name", professorByUsername.getName());
         model.addAttribute("report", report);
 
