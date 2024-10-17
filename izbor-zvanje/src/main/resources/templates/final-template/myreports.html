@@ -106,7 +106,9 @@
         </thead>
         <tbody>
         <tr th:each="u : ${userReports}">
-            <td class="criteria-column first-table" th:text="${u.dateCreated}"></td>
+            <td class="criteria-column first-table">
+                <a th:href="@{'/Criteria/Report/Export/' + ${u.getId()}}" th:text="${u.dateCreated}"></a>
+            </td>
             <td class="action-column-custom">
                 <div class="action-container">
                     <a class="edit-button"

@@ -93,6 +93,8 @@
         margin-bottom: 15px;
         line-height: 1.5;
     }
+
+
 </style>
 <body>
 <div id="content">
@@ -105,11 +107,11 @@
     <br>
     <p class="indent">Врз основа на конкурсот на Универзитетот „Св. Кирил и Методиј“ во Скопје/Факултет за информатички науки и компјутерско инженерство, објавен во весникот „Нова Македонија“ од <span th:text="${report.dateCompetition}"></span>,
         за избор на еден наставник во сите наставно научни звања во сите наставно научни области од наставно научните полиња информатика и компјутерска техника и информатика, и врз основа на Одлуката на
-        Наставно-научниот совет, бр. 20, донесена на <span th:text="${report.dateDecision}"></span>, формирана е Рецензентска комисија во состав: <span th:text="${report.firstCommitteeMember.name}"></span>, <span th:text="${report.firstCommitteeMember.title}"></span>
+        Наставно-научниот совет, бр. 20, донесена на <span th:text="${report.dateDecision}"></span>, формирана е Рецензентска комисија во состав: <span th:text="${report.firstCommitteeMember.name}"></span>, <span th:text="${firstCommitteeMember_title}"></span>
         на Факултетот за информатички науки и компјутерско инженерство, Универзитет „Св. Кирил и Методиј“ во Скопје,
-        <span th:text="${report.secondCommitteeMember.name}"></span>,<span th:text="${report.secondCommitteeMember.title}"></span>на Факултетот за информатички науки и компјутерско инженерство, Универзитет „Св. Кирил и Методиј“ во Скопје и
+        <span th:text="${report.secondCommitteeMember.name}"></span>,<span th:text="${secondCommitteeMember_title}"></span> на Факултетот за информатички науки и компјутерско инженерство, Универзитет „Св. Кирил и Методиј“ во Скопје и
         <span th:text="${report.thirdCommitteeMember.name}"></span>,
-        <span th:text="${report.thirdCommitteeMember.title}"></span>на Факултетот за информатички науки и компјутерско инженерство, Универзитет „Св. Кирил и Методиј“ во Скопје.</p>
+        <span th:text="${thirdCommitteeMember_title}"></span> на Факултетот за информатички науки и компјутерско инженерство, Универзитет „Св. Кирил и Методиј“ во Скопје.</p>
     <p class="indent">Како членови на Рецензентската комисија, извршивме преглед на доставената документација и го поднесуваме следниов</p>
     <br>
     <div class="content-section">
@@ -149,15 +151,168 @@
         <h2>РЕЦЕНЗЕНТСКА КОМИСИЈА</h2>
         <ol class="professor-list">
             <li class="professor-item">
-                <strong>Проф. д-р <span th:text="${report.firstCommitteeMember.name}"></span>,<span th:text="${report.firstCommitteeMember.title}"></span>,</strong><br>
+                <strong>Проф. д-р <span th:text="${report.firstCommitteeMember.name}"></span>,<span th:text="${firstCommitteeMember_title}"></span>,</strong><br>
                 ФИНКИ, УКИМ, Скопје
             </li>
             <li class="professor-item">
-                <strong>Проф. д-р <span th:text="${report.secondCommitteeMember.name}"></span>,<span th:text="${report.secondCommitteeMember.title}"></span>,</strong><br>
+                <strong>Проф. д-р <span th:text="${report.secondCommitteeMember.name}"></span>,<span th:text="${secondCommitteeMember_title}"></span>,</strong><br>
                 ФИНКИ, УКИМ, Скопје
             </li>
             <li class="professor-item">
-                <strong>Проф. д-р <span th:text="${report.thirdCommitteeMember.name}"></span>,<span th:text="${report.thirdCommitteeMember.title}"></span>,</strong><br>
+                <strong>Проф. д-р <span th:text="${report.thirdCommitteeMember.name}"></span>,<span th:text="${thirdCommitteeMember_title}"></span>,</strong><br>
+                ФИНКИ, УКИМ, Скопје
+            </li>
+        </ol>
+    </div>
+
+
+    <h2>ОБРАЗЕЦ 2</h2>
+    <h2> КОН ИЗВЕШТАЈОТ ЗА ИЗБОР ВО НАСТАВНО-НАУЧНО, НАУЧНО,
+        НАСТАВНО-СТРУЧНО И СОРАБОТНИЧКО ЗВАЊЕ</h2>
+    <div class="candidate-info">
+        <p><strong>Кандидат:</strong> <span th:text="${professor_name}"></span><br>
+            <strong>Институција:</strong> Факултет за информатички науки и компјутерско инженерство - Скопје<br>
+                <strong>Научна област:</strong> Сите наставно научни области од наставно научните полиња информатика и компјутерска техника и информатика</p>
+    </div>
+    <div id="no">
+        <h4>НАСТАВНО-ОБРАЗОВНА ДЕЈНОСТ </h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="index-column">Ред. број</th>
+                <th class="criteria-column">Назив на активноста:</th>
+                <th class="fixed-width">Поени</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="criteria, i: ${noCriteriaList}">
+                <td th:text="${i.index + 1}"></td>
+                <td th:text="${criteria.name}"></td>
+                <td th:text="${criteria.points}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <td class="text-blue" style="border: 1px solid  #ddd; font-size: 20px; font-weight: bold;"
+                    th:text="'ВКУПНО:&nbsp;&nbsp;&nbsp;' + ${noPoints}"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div id="ni">
+        <h4>НАУЧНОИСТРАЖУВАЧКА ДЕЈНОСТ</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="index-column">Ред. број</th>
+                <th class="criteria-column">Назив на активноста:</th>
+                <th class="fixed-width">Поени</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="criteria, i: ${niCriteriaList}">
+                <td th:text="${i.index + 1}"></td>
+                <td th:text="${criteria.name}"></td>
+                <td th:text="${criteria.points}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <td class="text-blue" style="border: 1px solid  #ddd; font-size: 20px; font-weight: bold;"
+                    th:text="'ВКУПНО:&nbsp;&nbsp;&nbsp;' + ${niPoints}"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div id="sp">
+        <h4>СТРУЧНО-ПРИМЕНУВАЧКА ДЕЈНОСТ</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="index-column">Ред. број</th>
+                <th class="criteria-column">Назив на активноста:</th>
+                <th class="fixed-width">Поени</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="criteria, i: ${spCriteriaListFalse}">
+                <td th:text="${i.index + 1}"></td>
+                <td th:text="${criteria.name}"></td>
+                <td th:text="${criteria.points}"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="border-right: none; border-left: none; font-weight: bold; font-size: 20px;">Дејности од поширок интерес</td>
+                <td></td>
+            </tr>
+            <tr th:each="criteria, i: ${spCriteriaListTrue}">
+                <td th:text="${i.index + 1}"></td>
+                <td th:text="${criteria.name}"></td>
+                <td th:text="${criteria.points}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <td class="text-blue" style="border: 1px solid  #ddd; font-size: 20px; font-weight: bold;"
+                    th:text="'ВКУПНО:&nbsp;&nbsp;&nbsp;' + ${spPoints}"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="criteria-column">ПРОФЕСИОНАЛНИ РЕФЕРЕНЦИ НА КАНДИДАТОТ ЗА ИЗБОР ВО ЗВАЊЕ</th>
+                <th class="fixed-width">Поени</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>НАСТАВНО-ОБРАЗОВНА ДЕЈНОСТ</td>
+                <td th:text="${noPoints}"></td>
+            </tr>
+            <tr>
+                <td>НАУЧНОИСТРАЖУВАЧКА ДЕЈНОСТ</td>
+                <td th:text="${niPoints}"></td>
+            </tr>
+            <tr>
+                <td>СТРУЧНО-ПРИМЕНУВАЧКА ДЕЈНОСТ</td>
+                <td th:text="${spPoints}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td></td>
+                <td class="text-blue" style="border: 1px solid  #ddd; font-size: 20px; font-weight: bold;"
+                    th:text="'ВКУПНО:&nbsp;&nbsp;&nbsp;' + ${totalPoints}"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+    <br>
+    <div class="committee">
+        <h2>РЕЦЕНЗЕНТСКА КОМИСИЈА</h2>
+        <ol class="professor-list">
+            <li class="professor-item">
+                <strong>Проф. д-р <span th:text="${report.firstCommitteeMember.name}"></span>,<span th:text="${firstCommitteeMember_title}"></span>,</strong><br>
+                ФИНКИ, УКИМ, Скопје
+            </li>
+            <li class="professor-item">
+                <strong>Проф. д-р <span th:text="${report.secondCommitteeMember.name}"></span>,<span th:text="${secondCommitteeMember_title}"></span>,</strong><br>
+                ФИНКИ, УКИМ, Скопје
+            </li>
+            <li class="professor-item">
+                <strong>Проф. д-р <span th:text="${report.thirdCommitteeMember.name}"></span>,<span th:text="${thirdCommitteeMember_title}"></span>,</strong><br>
                 ФИНКИ, УКИМ, Скопје
             </li>
         </ol>
@@ -225,76 +380,8 @@
             </tr>
             </tbody>
         </table>
-
-
-
     </div>
-</div>
 
-
-    <p class="p-centered"><b>Наставно-образовна дејност</b> </p>
-    <p class="p-centered">Ангажираност во наставниот процес по семестри и предмети на <span th:text="${professor_title}">
-    </span> <span th:text="${professor_name}"></span> во периодот</p>
-    <div class="cycleTables">
-        <h4>Критериуми за прв циклус</h4>
-        <table>
-            <thead>
-            <tr class="table-header">
-            <tr>
-                <th scope="col" class="year-column">Година</th>
-                <th scope="col" class="subject-column">Предмет</th>
-                <th scope="col" class="type-column">Тип (П/А/Л)</th>
-                <th scope="col" class="classes-column">Број на часови</th>
-                <th scope="col" class="students-column">Број на студенти</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="item, iterStat: ${firstCycleCriteriaList}">
-
-                <!-- Display Data -->
-                <td class="year-column"  th:text="${item.getSchoolYear()}"></td>
-                <td class="subject-column" th:text="${item.getSubject()}"></td>
-                <td class="type-column">
-                    <span th:if="${item.getTypeOfClass().name() == 'LECTURE'}">П</span>
-                    <span th:if="${item.getTypeOfClass().name() == 'AUDITORY'}">А</span>
-                    <span th:if="${item.getTypeOfClass().name() == 'LABORATORY'}">Л</span>
-                </td>
-                <td class="classes-column" th:text="${item.getNumberOfClasses()}"></td>
-                <td class="students-column" th:text="${item.getStudents()}"></td>
-
-            </tr>
-            </tbody>
-        </table></div>
-    <div class="cycleTables">
-        <h4>Критериуми за втор циклус</h4>
-        <table>
-            <thead>
-            <tr class="table-header">
-            <tr>
-                <th scope="col" class="year-column" >Година</th>
-                <th scope="col" class="subject-column">Предмет</th>
-                <th scope="col" class="type-column">Тип (П/А/Л)</th>
-                <th scope="col" class="classes-column">Број на часови</th>
-                <th scope="col" class="students-column">Број на студенти</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="item, iterStat : ${secondCycleCriteriaList}">
-                <!-- Display Data -->
-                <td class="year-column" th:text="${item.getSchoolYear()}"></td>
-                <td class="subject-column" th:text="${item.getSubject()}"></td>
-                <td class="type-column">
-                    <span th:if="${item.getTypeOfClass().name() == 'LECTURE'}">П</span>
-                    <span th:if="${item.getTypeOfClass().name() == 'AUDITORY'}">А</span>
-                    <span th:if="${item.getTypeOfClass().name() == 'LABORATORY'}">Л</span>
-                </td>
-                <td class="classes-column"  th:text="${item.getNumberOfClasses()}"></td>
-                <td class="students-column" th:text="${item.getStudents()}"></td>
-
-            </tr>
-            </tbody>
-        </table>
-    </div>
 
 </div>
 
@@ -313,7 +400,8 @@
                 margin: 1,
                 filename: 'export.pdf',
                 html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
             })
             .save();
     }

@@ -4,6 +4,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.service.*;
+import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
+import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,14 +19,20 @@ import java.util.List;
 @Controller
 @RequestMapping("/Criteria/Report")
 public class ReportController {
+    private final MentoringService mentoringService;
     private final PublicationsService publicationsService;
+    private final ProjectsService projectsService;
+    private final SPCriteriaService spCriteriaService;
     private final UserService userService;
     private final ReportService reportService;
     private final ProfessorService professorService;
     private final NOCriteriaService noCriteriaService;
 
-    public ReportController(PublicationsService publicationsService, UserService userService, ReportService reportService, ProfessorService professorService, NOCriteriaService noCriteriaService) {
+    public ReportController(MentoringService mentoringService, PublicationsService publicationsService, ProjectsService projectsService, SPCriteriaService spCriteriaService, UserService userService, ReportService reportService, ProfessorService professorService, NOCriteriaService noCriteriaService) {
+        this.mentoringService = mentoringService;
         this.publicationsService = publicationsService;
+        this.projectsService = projectsService;
+        this.spCriteriaService = spCriteriaService;
         this.userService = userService;
         this.reportService = reportService;
         this.professorService = professorService;
@@ -127,31 +135,81 @@ public class ReportController {
         return "redirect:/Criteria/MyReports";
     }
 
-    @GetMapping("Export")
-    public String ReportToExport(HttpServletRequest req, Model model){
+    @GetMapping("/Export/{id}")
+    public String ReportToExport(@PathVariable("id") Long reportId, HttpServletRequest req, Model model) {
         model.addAttribute("professorList", professorService.getAllProfessors());
-        Report report = reportService.findById(1L); // example
+
+        Report report = reportService.findById(reportId);
         String username = req.getRemoteUser();
         User user = userService.findById(username);
+        double spPoints = 0, noPoints = 0, niPoints = 0;
+
+        List<CriteriaDto> noCriteriaListP = noCriteriaService.calculateCriteriaPointsByUser(username);
+        noPoints = noCriteriaListP.stream().mapToDouble(p -> p.points).sum();
+
+        List<CriteriaDto> niCriteriaListP = mentoringService.calculateCriteriaPointsByUser(username);
+        niCriteriaListP.addAll(publicationsService.calculatePublishingPoints(username));
+        niCriteriaListP.addAll(projectsService.calculateProjectPoints(username));
+        niPoints = niCriteriaListP.stream().mapToDouble(p -> p.points).sum();
+
+        List<CriteriaDto> spCriteriaListFalse = spCriteriaService.calculateCriteriaPointsByUser(username)
+                .stream().filter(s -> !s.activitiesOfWiderInterest).toList();
+
+        List<CriteriaDto> spCriteriaListTrue = spCriteriaService.calculateCriteriaPointsByUser(username)
+                .stream().filter(s -> s.activitiesOfWiderInterest).toList();
+        spPoints = spCriteriaService.calculateCriteriaPointsByUser(username).stream().mapToDouble(p -> p.points).sum();
+
+        Professor firstCommitteeMembertitle = report.getFirstCommitteeMember();
+        if (firstCommitteeMembertitle.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
+            model.addAttribute("firstCommitteeMember_title", "вондреден професор");
+        else if (firstCommitteeMembertitle.getTitle() == ProfessorTitle.PROFESSOR)
+            model.addAttribute("firstCommitteeMember_title", "професор");
+        else if (firstCommitteeMembertitle.getTitle() == ProfessorTitle.ASSISTANT_PROFESSOR)
+            model.addAttribute("firstCommitteeMember_title", "асистент");
+
+        Professor secondCommitteeMembertitle = report.getSecondCommitteeMember();
+        if (secondCommitteeMembertitle.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
+            model.addAttribute("secondCommitteeMember_title", "вондреден професор");
+        else if (secondCommitteeMembertitle.getTitle() == ProfessorTitle.PROFESSOR)
+            model.addAttribute("secondCommitteeMember_title", "професор");
+        else if (secondCommitteeMembertitle.getTitle() == ProfessorTitle.ASSISTANT_PROFESSOR)
+            model.addAttribute("secondCommitteeMember_title", "асистент");
+
+        Professor thirdCommitteeMembertitle = report.getThirdCommitteeMember();
+        if (thirdCommitteeMembertitle.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
+            model.addAttribute("thirdCommitteeMember_title", "вондреден професор");
+        else if (thirdCommitteeMembertitle.getTitle() == ProfessorTitle.PROFESSOR)
+            model.addAttribute("thirdCommitteeMember_title", "професор");
+        else if (thirdCommitteeMembertitle.getTitle() == ProfessorTitle.ASSISTANT_PROFESSOR)
+            model.addAttribute("thirdCommitteeMember_title", "асистент");
 
         Professor professorByUsername = professorService.getProfessorById(username);
-        if(professorByUsername.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
+        if (professorByUsername.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
             model.addAttribute("professor_title", "вон. проф.");
         else if (professorByUsername.getTitle() == ProfessorTitle.PROFESSOR)
             model.addAttribute("professor_title", "проф.");
 
         List<NOCriteria> noCriteriaList = noCriteriaService.findByUser(user);
-        List<NOCriteria> firstCycleCriteriaList = null;
-        List<NOCriteria> secondCycleCriteriaList = null;
-        firstCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() ==1L ).toList();
+        List<NOCriteria> firstCycleCriteriaList = noCriteriaList.stream()
+                .filter(noCriteria -> noCriteria.getCriteria().getId() == 1L).toList();
         model.addAttribute("firstCycleCriteriaList", firstCycleCriteriaList);
-        secondCycleCriteriaList = noCriteriaList.stream().filter(noCriteria -> noCriteria.getCriteria().getId() == 2L ).toList();
+
+        List<NOCriteria> secondCycleCriteriaList = noCriteriaList.stream()
+                .filter(noCriteria -> noCriteria.getCriteria().getId() == 2L).toList();
         model.addAttribute("secondCycleCriteriaList", secondCycleCriteriaList);
 
-
+        model.addAttribute("noCriteriaList", noCriteriaListP);
+        model.addAttribute("niCriteriaList", niCriteriaListP);
+        model.addAttribute("spCriteriaListFalse", spCriteriaListFalse);
+        model.addAttribute("spCriteriaListTrue", spCriteriaListTrue);
+        model.addAttribute("noPoints", Math.round(noPoints * 100.0) / 100.0);
+        model.addAttribute("niPoints", Math.round(niPoints* 100.0) / 100.0);
+        model.addAttribute("spPoints", Math.round(spPoints* 100.0) / 100.0);
+        model.addAttribute("totalPoints", Math.round((noPoints+niPoints+spPoints)* 100.0) / 100.0);
         model.addAttribute("professor_name", professorByUsername.getName());
         model.addAttribute("report", report);
 
         return "final-template/ReportToExport.html";
     }
+
 }
