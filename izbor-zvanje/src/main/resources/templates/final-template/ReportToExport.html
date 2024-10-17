@@ -263,6 +263,34 @@
         </table>
     </div>
 
+    <!--<div id="ni">
+        <h4>НАУЧНОИСТРАЖУВАЧКА ДЕЈНОСТ</h4>
+        <table>
+            <thead>
+            <tr class="table-header">
+                <th class="index-column">Ред. број</th>
+                <th class="criteria-column">Назив на активноста:</th>
+                <th class="fixed-width">Поени</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="criteria, i: ${niCriteriaList}">
+                <td th:text="${i.index + 1}"></td>
+                <td th:text="${criteria.name}"></td>
+                <td th:text="${criteria.points}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <td class="text-blue" style="border: 1px solid  #ddd; font-size: 20px; font-weight: bold;"
+                    th:text="'ВКУПНО:&nbsp;&nbsp;&nbsp;' + ${niPoints}"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>-->
+
 </div>
 
 <br>

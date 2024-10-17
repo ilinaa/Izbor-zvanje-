@@ -4,9 +4,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.izborzvanje.model.*;
 import mk.ukim.finki.izborzvanje.model.NICriteria.Publications;
 import mk.ukim.finki.izborzvanje.service.*;
-import mk.ukim.finki.izborzvanje.service.*;
+import mk.ukim.finki.izborzvanje.service.NI.MentoringService;
+import mk.ukim.finki.izborzvanje.service.NI.ProjectsService;
 import mk.ukim.finki.izborzvanje.service.NI.PublicationsService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -19,14 +19,18 @@ import java.util.List;
 @Controller
 @RequestMapping("/Criteria/Report")
 public class ReportController {
+    private final MentoringService mentoringService;
     private final PublicationsService publicationsService;
+    private final ProjectsService projectsService;
     private final UserService userService;
     private final ReportService reportService;
     private final ProfessorService professorService;
     private final NOCriteriaService noCriteriaService;
 
-    public ReportController(PublicationsService publicationsService, UserService userService, ReportService reportService, ProfessorService professorService, NOCriteriaService noCriteriaService) {
+    public ReportController(MentoringService mentoringService, PublicationsService publicationsService, ProjectsService projectsService, UserService userService, ReportService reportService, ProfessorService professorService, NOCriteriaService noCriteriaService) {
+        this.mentoringService = mentoringService;
         this.publicationsService = publicationsService;
+        this.projectsService = projectsService;
         this.userService = userService;
         this.reportService = reportService;
         this.professorService = professorService;
@@ -137,6 +141,12 @@ public class ReportController {
         List<CriteriaDto> noCriteriaListP = noCriteriaService.calculateCriteriaPointsByUser(username); //.reversed();
         noPoints = noCriteriaListP.stream().mapToDouble(p -> p.points).sum();
 
+        /*// NI
+        List<CriteriaDto> niCriteriaListP = mentoringService.calculateCriteriaPointsByUser(username);
+        niCriteriaListP.addAll(publicationsService.calculatePublishingPoints(username));
+        niCriteriaListP.addAll(projectsService.calculateProjectPoints(username));
+        niPoints = niCriteriaListP.stream().mapToDouble(p -> p.points).sum();*/
+
         Professor firstCommitteeMembertitle = report.getFirstCommitteeMember();
         if (firstCommitteeMembertitle.getTitle() == ProfessorTitle.ASSOCIATE_PROFESSOR)
             model.addAttribute("firstCommitteeMember_title", "вондреден професор");
@@ -177,7 +187,9 @@ public class ReportController {
         model.addAttribute("secondCycleCriteriaList", secondCycleCriteriaList);
 
         model.addAttribute("noCriteriaList", noCriteriaListP);
+        /*model.addAttribute("niCriteriaList", niCriteriaListP);*/
         model.addAttribute("noPoints", Math.round(noPoints * 100.0) / 100.0);
+        /*model.addAttribute("niPoints", Math.round(niPoints* 100.0) / 100.0);*/
         model.addAttribute("professor_name", professorByUsername.getName());
         model.addAttribute("report", report);
         return "final-template/ReportToExport.html";
